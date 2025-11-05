@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin CMS - Aplikasi Pembelajaran</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root{
+            --primary:#4361ee; --success:#4cc9f0; --warning:#f8961e; --info:#4895ef; --danger:#f72585;
+        }
+        /* Light mode modern gradient */
+        body{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(180deg,#f7fafc 0%, #eef2ff 60%, #e2e8f0 100%); color:#333; display:flex; min-height:100vh; }
+        .sidebar{ width:280px; background:#fff; box-shadow:2px 0 10px rgba(0,0,0,.08); padding:20px 0; }
+        .logo{ padding:0 25px 25px; border-bottom:1px solid #eee; text-align:center; }
+        .logo h1{ color:var(--primary); font-size:1.5rem; margin-bottom:5px; }
+        .nav-item{ padding:15px 25px; display:flex; align-items:center; color:#666; text-decoration:none; border-left:4px solid transparent; cursor:pointer; }
+        .nav-item i{ margin-right:12px; width:20px; text-align:center; }
+        .nav-item:hover, .nav-item.active{ background:#4361ee11; color:var(--primary); border-left-color:var(--primary); }
+        .main-content{ flex:1; display:flex; flex-direction:column; overflow:auto; }
+        .top-header{ background: linear-gradient(135deg,#ffffff 0%, #f5f7ff 60%, #eef2ff 100%); padding:15px 30px; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; justify-content:space-between; align-items:center; }
+        .user-profile{ display:flex; align-items:center; gap:15px; }
+        .user-avatar{ width:45px; height:45px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.2rem; }
+        .content-wrapper{ padding:30px; flex:1; }
+        .page-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+        .stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; margin-bottom:30px; }
+        .stat-card{ background: linear-gradient(180deg,#ffffff 0%, #fafbff 100%); padding:25px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,.06); border-left:5px solid var(--primary); }
+        .stat-card h3{ color:#666; font-size:.9rem; margin-bottom:10px; text-transform:uppercase; }
+        .stat-card .number{ font-size:2.5rem; font-weight:700; color:var(--primary); }
+        .content-section{ background:white; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,.06); margin-bottom:30px; overflow:hidden; display:none; }
+        .content-section.active{ display:block; }
+        .section-header{ padding:25px 30px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; background:#f8f9fa; }
+        .section-body{ padding:30px; }
+        .table-container{ overflow-x:auto; border-radius:10px; border:1px solid #eee; }
+        .table{ width:100%; border-collapse:collapse; min-width:800px; }
+        .table th,.table td{ padding:15px 20px; text-align:left; border-bottom:1px solid #eee; }
+        .table th{ background:#f8f9fa; position:sticky; top:0; }
+        .btn{ padding:12px 18px; border:none; border-radius:8px; cursor:pointer; font-weight:600; display:inline-flex; gap:8px; align-items:center; }
+        .btn-primary{ background: linear-gradient(135deg,#4f46e5,#3b82f6); color:#fff; } .btn-success{ background: linear-gradient(135deg,#06b6d4,#22d3ee); color:#fff; } .btn-danger{ background: linear-gradient(135deg,#ec4899,#f43f5e); color:#fff; }
+        .btn-outline{ background:transparent; border:1px solid #ddd; color:#666; }
+        .form-control{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid #ddd; }
+        .modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; align-items:center; justify-content:center; }
+        .modal-content{ background:#fff; border-radius:12px; max-width:900px; width:95%; max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+        .modal-header{ padding:20px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+        .modal-body{ padding:20px; } .modal-footer{ padding:15px 20px; border-top:1px solid #eee; display:flex; gap:10px; justify-content:flex-end; }
+        .preview-image{ max-width:200px; max-height:150px; border-radius:8px; display:none; margin-top:10px; }
+        .file-upload{ border:2px dashed #ddd; padding:18px; border-radius:8px; text-align:center; cursor:pointer; }
+        /* Responsiveness */
+        @media (max-width:1024px){
+            .sidebar{ width:220px }
+            .content-wrapper{ padding:22px }
+        }
+        @media (max-width:768px){ .sidebar{ width:80px } .sidebar .logo .brand-row, .sidebar .nav-item span{ display:none } .nav-item{ justify-content:center } .nav-item i{ margin-right:0 } .top-header{ padding:12px 16px } .user-profile .user-info{ display:none } }
+        @media (max-width:480px){
+            .stats-grid{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
+            .stat-card .number{ font-size:1.8rem }
+            .section-body{ padding:18px }
+            .section-header{ padding:16px }
+            .top-header{ flex-direction:column; align-items:flex-start; gap:8px }
+        }
+
+        /* ===== Dark Mode ===== */
+        body.dark-mode{ background:#0f172a; color:#e5e7eb; }
+        .dark-mode .sidebar{ background:#111827; box-shadow:2px 0 10px rgba(0,0,0,.4); }
+        .dark-mode .logo h1{ color:#93c5fd; }
+        .dark-mode .nav-item{ color:#cbd5e1; }
+        .dark-mode .nav-item:hover, .dark-mode .nav-item.active{ background:#1f29374d; color:#93c5fd; border-left-color:#93c5fd; }
+        .dark-mode .top-header{ background:#1f2937; box-shadow:0 2px 10px rgba(0,0,0,.4); }
+        .dark-mode .content-section, .dark-mode .stat-card{ background:#111827; border-left-color:var(--primary); box-shadow:0 4px 15px rgba(0,0,0,.35); }
+        .dark-mode .section-header{ background:#1b2430; border-bottom-color:#2a3444; }
+        .dark-mode .table-container{ border-color:#2a3444; }
+        .dark-mode .table th{ background:#1f2937; color:#cbd5e1; }
+        .dark-mode .table td{ border-bottom-color:#2a3444; color:#e5e7eb; }
+        .dark-mode .btn-outline{ border-color:#394867; color:#cbd5e1; }
+        .dark-mode .form-control{ background:#0b1220; border-color:#2a3444; color:#e5e7eb; }
+        .dark-mode .user-avatar{ background:#3b82f6; }
+        .dark-mode .logo small{ color:#94a3b8; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="brand-row" style="display:flex;align-items:center;justify-content:center;gap:10px;">
+                <img src="/uploads/products/time-track.png" alt="Time Track" style="width:32px;height:32px;border-radius:6px;object-fit:contain" onerror="this.style.display='none';document.getElementById('tt-logo-fallback').style.display='inline'">
+                <h1 id="tt-logo-fallback" style="display:none;background:linear-gradient(135deg,#7c3aed,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0;font-size:1.5rem">Time Track</h1>
+            </div>
+            <small>Panel Admin</small>
+        </div>
+        <nav>
+            <a class="nav-item active" data-target="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+            <a class="nav-item" data-target="admins"><i class="fas fa-user-shield"></i><span>Admin</span></a>
+            <a class="nav-item" data-target="categories"><i class="fas fa-tags"></i><span>Kategori</span></a>
+            <a class="nav-item" data-target="profiles"><i class="fas fa-users"></i><span>Pengguna</span></a>
+            <a class="nav-item" data-target="materi"><i class="fas fa-book"></i><span>Materi</span></a>
+            <a class="nav-item" href="kuis.html"><i class="fas fa-question-circle"></i><span>Kuis</span></a>
+            <a class="nav-item" data-target="quiz-attempts"><i class="fas fa-poll"></i><span>Hasil Kuis</span></a>
+            <a class="nav-item" data-target="quiz-leaderboard"><i class="fas fa-trophy"></i><span>Leaderboard</span></a>
+            <a class="nav-item" data-target="rewards"><i class="fas fa-gift"></i><span>Rewards</span></a>
+            <a class="nav-item" data-target="products"><i class="fas fa-shopping-bag"></i><span>Produk</span></a>
+            <a class="nav-item" data-target="orders"><i class="fas fa-shopping-cart"></i><span>Pesanan</span></a>
+            <a class="nav-item" data-target="user-tasks"><i class="fas fa-tasks"></i><span>Tugas User</span></a>
+            <a class="nav-item" data-target="user-favorites"><i class="fas fa-heart"></i><span>Favorit</span></a>
+            <a class="nav-item" data-target="chat-rooms"><i class="fas fa-comments"></i><span>Forum Chat</span></a>
+            <a class="nav-item" data-target="notifications"><i class="fas fa-bell"></i><span>Notifikasi</span></a>
+            <a class="nav-item" data-target="settings"><i class="fas fa-cog"></i><span>Pengaturan</span></a>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="top-header">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <small id="page-subtitle">Ringkasan dan statistik sistem</small>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div class="user-info">
+                    <h4 id="admin-name">Admin User</h4>
+                    <small id="admin-role">Super Administrator</small>
+                </div>
+                <button class="btn btn-outline" id="theme-toggle" title="Mode Gelap"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-outline" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Kategori</h3>
+                        <div class="number" id="stat-categories">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                    <div class="stat-card success">
+                        <h3>Pengguna Terdaftar</h3>
+                        <div class="number" id="stat-profiles">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3>Total Materi</h3>
+                        <div class="number" id="stat-materi">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                    <div class="stat-card info">
+                        <h3>Total Kuis</h3>
+                        <div class="number" id="stat-quizzes">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <h3>Total Produk</h3>
+                        <div class="number" id="stat-products">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                    <div class="stat-card primary">
+                        <h3>Total Pesanan</h3>
+                        <div class="number" id="stat-orders">0</div>
+                        <div class="trend">--</div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:30px;">
+                    <div class="content-section" style="display:block;">
+                        <div class="section-header"><h3><i class="fas fa-history"></i> Aktivitas Terbaru</h3></div>
+                        <div class="section-body"><div class="activity-list" id="recent-activities"></div></div>
+                    </div>
+                    <div class="content-section" style="display:block;">
+                        <div class="section-header"><h3><i class="fas fa-bolt"></i> Akses Cepat</h3></div>
+                        <div class="section-body">
+                            <div style="display:flex;flex-direction:column;gap:15px;">
+                                <button class="btn btn-primary" onclick="showSection('admins'); showAdminsModal();"><i class="fas fa-plus"></i> Tambah Admin</button>
+                                <button class="btn btn-success" onclick="showSection('materi'); showMateriModal();"><i class="fas fa-file-alt"></i> Tambah Materi</button>
+                                <button class="btn btn-info" onclick="showSection('rewards'); showRewardsModal();"><i class="fas fa-gift"></i> Tambah Reward</button>
+                                <button class="btn btn-warning" onclick="showSection('products'); showProductsModal();"><i class="fas fa-shopping-bag"></i> Tambah Produk</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semua Section Content (admins, categories, profiles, materi, quizzes, quiz-attempts, quiz-leaderboard, rewards, products, orders, user-tasks, user-favorites, chat-rooms, notifications, settings) -->
+            <!-- Admins -->
+            <div id="admins" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-shield"></i> Manajemen Admin</h3>
+                    <button class="btn btn-primary" onclick="showAdminsModal()"><i class="fas fa-plus"></i> Tambah Admin</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Username</th><th>Nama Lengkap</th><th>Email</th><th>Avatar</th><th>No. HP</th><th>Tanggal Daftar</th><th>Aksi</th></tr></thead>
+                            <tbody id="admins-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div id="categories" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-tags"></i> Manajemen Kategori</h3>
+                    <button class="btn btn-primary" onclick="showCategoriesModal()"><i class="fas fa-plus"></i> Tambah Kategori</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>ID</th><th>Nama Kategori</th><th>Aksi</th></tr></thead>
+                            <tbody id="categories-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profiles -->
+            <div id="profiles" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-users"></i> Manajemen Pengguna</h3>
+                    <input id="search-profiles" class="form-control" placeholder="Cari pengguna..." oninput="renderProfilesTable()" style="margin-left:auto;max-width:240px">
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Username</th><th>Nama Lengkap</th><th>Avatar</th><th>Points</th><th>Level</th><th>No. HP</th><th>Tanggal Daftar</th><th>Aksi</th></tr></thead>
+                            <tbody id="profiles-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materi -->
+            <div id="materi" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-book"></i> Manajemen Materi</h3>
+                    <input id="search-materi" class="form-control" placeholder="Cari materi..." oninput="renderMateriTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showMateriModal()"><i class="fas fa-plus"></i> Tambah Materi</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Judul</th><th>Subtitle</th><th>Kategori</th><th>Gambar</th><th>Video</th><th>Audio</th><th>Likes</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+                            <tbody id="materi-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes -->
+            <div id="quizzes" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-question-circle"></i> Manajemen Kuis</h3>
+                    <input id="search-quizzes" class="form-control" placeholder="Cari kuis..." oninput="renderQuizzesTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showQuizzesModal()"><i class="fas fa-plus"></i> Tambah Kuis</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Judul</th><th>Durasi</th><th>Jumlah Pertanyaan</th><th>Rating</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+                            <tbody id="quizzes-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Attempts -->
+            <div id="quiz-attempts" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-poll"></i> Hasil Kuis</h3>
+                    <input id="search-quiz-attempts" class="form-control" placeholder="Cari hasil kuis..." oninput="renderQuizAttemptsTable()" style="margin-left:auto;max-width:240px">
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>ID Attempt</th><th>Pengguna</th><th>Kuis</th><th>Skor</th><th>Total Pertanyaan</th><th>Points Earned</th><th>Tanggal Selesai</th><th>Aksi</th></tr></thead>
+                            <tbody id="quiz-attempts-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Leaderboard -->
+            <div id="quiz-leaderboard" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-trophy"></i> Leaderboard Kuis</h3>
+                    <input id="search-quiz-leaderboard" class="form-control" placeholder="Cari leaderboard..." oninput="renderQuizLeaderboardTable()" style="margin-left:auto;max-width:240px">
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Peringkat</th><th>Pengguna</th><th>Total Skor</th><th>Kuis Diselesaikan</th><th>Points Total</th><th>Aksi</th></tr></thead>
+                            <tbody id="quiz-leaderboard-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards -->
+            <div id="rewards" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-gift"></i> Manajemen Rewards</h3>
+                    <input id="search-rewards" class="form-control" placeholder="Cari rewards..." oninput="renderRewardsTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showRewardsModal()"><i class="fas fa-plus"></i> Tambah Reward</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Judul</th><th>Subtitle</th><th>Points Cost</th><th>Logo</th><th>BG</th><th>Btn</th><th>Tipe</th><th>Stock</th><th>Aksi</th></tr></thead>
+                            <tbody id="rewards-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div id="products" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-shopping-bag"></i> Manajemen Produk</h3>
+                    <input id="search-products" class="form-control" placeholder="Cari produk..." oninput="renderProductsTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showProductsModal()"><i class="fas fa-plus"></i> Tambah Produk</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Nama Produk</th><th>Deskripsi</th><th>Harga</th><th>Stok</th><th>Kategori</th><th>Gambar</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+                            <tbody id="products-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div id="orders" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-shopping-cart"></i> Manajemen Pesanan</h3>
+                    <input id="search-orders" class="form-control" placeholder="Cari pesanan..." oninput="renderOrdersTable()" style="margin-left:auto;max-width:240px">
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>ID Pesanan</th><th>Pengguna</th><th>Total Amount</th><th>Status</th><th>Metode Bayar</th><th>Tanggal Pesan</th><th>Aksi</th></tr></thead>
+                            <tbody id="orders-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Tasks -->
+            <div id="user-tasks" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-tasks"></i> Tugas Pengguna</h3>
+                    <input id="search-user-tasks" class="form-control" placeholder="Cari tugas..." oninput="renderUserTasksTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showUserTasksModal()"><i class="fas fa-plus"></i> Tambah Tugas</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Pengguna</th><th>Judul Tugas</th><th>Deskripsi</th><th>Status</th><th>Tanggal Dibuat</th><th>Deadline</th><th>Aksi</th></tr></thead>
+                            <tbody id="user-tasks-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Favorites -->
+            <div id="user-favorites" class="content-section">
+                <div class="section-header"><h3><i class="fas fa-heart"></i> Favorit Pengguna</h3></div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Pengguna</th><th>Materi Favorit</th><th>Tanggal Ditambahkan</th><th>Aksi</th></tr></thead>
+                            <tbody id="user-favorites-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Rooms -->
+            <div id="chat-rooms" class="content-section">
+                <div class="section-header"><h3><i class="fas fa-comments"></i> Forum Chat</h3><button class="btn btn-primary" onclick="showChatRoomsModal()"><i class="fas fa-plus"></i> Tambah Room</button></div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Judul</th><th>Deskripsi</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+                            <tbody id="chat-rooms-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifications" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-bell"></i> Notifikasi</h3>
+                    <input id="search-notifications" class="form-control" placeholder="Cari notifikasi..." oninput="renderNotificationsTable()" style="margin-left:auto;max-width:240px">
+                    <button class="btn btn-primary" onclick="showNotificationsModal()"><i class="fas fa-plus"></i> Tambah Notifikasi</button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>Pengguna</th><th>Tipe</th><th>Judul</th><th>Pesan</th><th>Badge</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+                            <tbody id="notifications-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings" class="content-section">
+                <div class="section-header"><h3><i class="fas fa-cog"></i> Pengaturan Sistem</h3></div>
+                <div class="section-body">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+                        <div><label>Nama Platform</label><input class="form-control" value="Time Track Learning Platform"></div>
+                        <div><label>Email Admin</label><input class="form-control" value="admin@timetrack.com"></div>
+                        <div><label>Timezone</label><select class="form-control"><option>Asia/Jakarta (WIB)</option><option>Asia/Makassar (WITA)</option></select></div>
+                    </div>
+                    <div style="margin-top:15px"><label>Deskripsi Platform</label><textarea class="form-control" rows="4">Platform pembelajaran online terbaik untuk semua kalangan</textarea></div>
+                    <div style="margin-top:15px"><button class="btn btn-primary"><i class="fas fa-save"></i> Simpan Pengaturan</button></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========== MODALS ========== -->
+    <!-- Semua Modal (admins, categories, materi, quizzes, rewards, products, user-tasks, chat-rooms, notifications, profile, confirm) -->
+    <!-- Admins Modal -->
+    <div id="admins-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="admins-modal-title">Tambah Admin Baru</h3><button class="btn btn-outline btn-sm" onclick="closeAdminsModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="admins-form">
+                <input type="hidden" id="admins-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div><label>Username *</label><input class="form-control" name="username" required></div>
+                    <div><label>Nama Lengkap *</label><input class="form-control" name="full_name" required></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px">
+                    <div><label>Email *</label><input class="form-control" name="email" type="email" required></div>
+                    <div><label>Password *</label><input class="form-control" name="password" type="password" required></div>
+                </div>
+                <div style="margin-top:12px"><label>Nomor Telepon</label><input class="form-control" name="mobile_no"></div>
+                <div style="margin-top:12px"><label>Foto Profil</label>
+                    <div class="file-upload" onclick="document.getElementById('admins-avatar-upload').click()"><i class="fas fa-camera"></i><p>Klik untuk upload foto profil</p><small>Max 2MB</small><img id="admins-avatar-preview" class="preview-image"></div>
+                    <input type="file" id="admins-avatar-upload" accept="image/*" style="display:none" onchange="previewImage(this,'admins-avatar-preview')">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveAdmins()"><i class="fas fa-save"></i> Simpan Admin</button><button class="btn btn-outline" onclick="closeAdminsModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Categories Modal -->
+    <div id="categories-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="categories-modal-title">Tambah Kategori Baru</h3><button class="btn btn-outline btn-sm" onclick="closeCategoriesModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="categories-form">
+                <input type="hidden" id="categories-id" name="id">
+                <div><label>Nama Kategori *</label><input class="form-control" name="name" required></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveCategories()"><i class="fas fa-save"></i> Simpan Kategori</button><button class="btn btn-outline" onclick="closeCategoriesModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Materi Modal -->
+    <div id="materi-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="materi-modal-title">Tambah Materi Baru</h3><button class="btn btn-outline btn-sm" onclick="closeMateriModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="materi-form">
+                <input type="hidden" id="materi-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div><label>Judul Materi *</label><input class="form-control" name="title" required></div>
+                    <div><label>Kategori *</label><select class="form-control" name="category_id" required><option value="">Pilih Kategori</option></select></div>
+                </div>
+                <div style="margin-top:8px"><label>Subtitle</label><input class="form-control" name="subtitle"></div>
+                <div style="margin-top:8px"><label>Summary</label><textarea class="form-control" name="summary" rows="3"></textarea></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+                    <div><label>Gambar</label><div class="file-upload" onclick="document.getElementById('materi-image-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload</p><img id="materi-image-preview" class="preview-image"></div><input id="materi-image-upload" type="file" accept="image/*" style="display:none" onchange="previewImage(this,'materi-image-preview')"></div>
+                    <div><label>Video</label><div class="file-upload" onclick="document.getElementById('materi-video-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload</p><video id="materi-video-preview" class="preview-image" controls style="display:none"></video></div><input id="materi-video-upload" type="file" accept="video/*" style="display:none" onchange="previewVideo(this,'materi-video-preview')"></div>
+                </div>
+                                <div style="margin-top:8px">
+                    <label>Audio</label>
+                    <div class="file-upload" onclick="document.getElementById('materi-audio-upload').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik untuk upload</p>
+                        <audio id="materi-audio-preview" class="preview-image" controls style="display:none"></audio>
+                    </div>
+                    <input id="materi-audio-upload" type="file" accept="audio/*" style="display:none" onchange="previewAudio(this,'materi-audio-preview')">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveMateri()"><i class="fas fa-save"></i> Simpan Materi</button><button class="btn btn-outline" onclick="closeMateriModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Quizzes Modal -->
+    <div id="quizzes-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="quizzes-modal-title">Tambah Kuis Baru</h3><button class="btn btn-outline btn-sm" onclick="closeQuizzesModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="quizzes-form">
+                <input type="hidden" id="quizzes-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div><label>Judul</label><input class="form-control" name="title" required></div>
+                    <div><label>Durasi</label><input class="form-control" name="duration"></div>
+                </div>
+                <div style="margin-top:8px"><label>Gambar</label><div class="file-upload" onclick="document.getElementById('quizzes-image-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload</p><img id="quizzes-image-preview" class="preview-image"></div><input id="quizzes-image-upload" type="file" accept="image/*" style="display:none" onchange="previewImage(this,'quizzes-image-preview')"></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveQuizzes()"><i class="fas fa-save"></i> Simpan Kuis</button><button class="btn btn-outline" onclick="closeQuizzesModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Rewards Modal -->
+    <div id="rewards-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="rewards-modal-title">Tambah Reward Baru</h3><button class="btn btn-outline btn-sm" onclick="closeRewardsModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="rewards-form">
+                <input type="hidden" id="rewards-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div><label>Judul</label><input class="form-control" name="title" required></div>
+                    <div><label>Subtitle</label><input class="form-control" name="subtitle" required></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+                    <div><label>Points Cost</label><input class="form-control" name="points_cost" type="number" min="0" required></div>
+                    <div><label>Stock</label><input class="form-control" name="stock" type="number" min="0" required></div>
+                </div>
+                <div style="margin-top:8px"><label>Logo</label><div class="file-upload" onclick="document.getElementById('rewards-logo-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Upload logo</p><img id="rewards-logo-preview" class="preview-image"></div><input id="rewards-logo-upload" type="file" accept="image/*" style="display:none" onchange="previewImage(this,'rewards-logo-preview')"></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveRewards()"><i class="fas fa-save"></i> Simpan Reward</button><button class="btn btn-outline" onclick="closeRewardsModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Products Modal -->
+    <div id="products-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="products-modal-title">Tambah Produk Baru</h3><button class="btn btn-outline btn-sm" onclick="closeProductsModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="products-form">
+                <input type="hidden" id="products-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div><label>Nama Produk *</label><input class="form-control" name="name" required></div>
+                    <div><label>Harga *</label><input class="form-control" name="price" type="number" step="0.01" required></div>
+                </div>
+                <div style="margin-top:8px"><label>Deskripsi</label><textarea class="form-control" name="description" rows="3"></textarea></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+                    <div><label>Stok</label><input class="form-control" name="stock" type="number" value="0"></div>
+                    <div><label>Kategori</label><input class="form-control" name="category"></div>
+                </div>
+                <div style="margin-top:8px"><label>Gambar Produk</label>
+                    <div class="file-upload" onclick="document.getElementById('products-image-upload').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik untuk upload gambar produk</p>
+                        <img id="products-image-preview" class="preview-image">
+                    </div>
+                    <input type="file" id="products-image-upload" accept="image/*" style="display:none" onchange="previewImage(this,'products-image-preview')">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="saveProducts()"><i class="fas fa-save"></i> Simpan Produk</button>
+            <button class="btn btn-outline" onclick="closeProductsModal()">Batal</button>
+        </div>
+    </div></div>
+
+    <!-- User Tasks Modal -->
+    <div id="user-tasks-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="user-tasks-modal-title">Tambah Tugas Baru</h3><button class="btn btn-outline btn-sm" onclick="closeUserTasksModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="user-tasks-form">
+                <input type="hidden" id="user-tasks-id" name="id">
+                <div><label>Pengguna *</label>
+                    <select class="form-control" name="user_id" required>
+                        <option value="">Pilih Pengguna</option>
+                    </select>
+                </div>
+                <div style="margin-top:8px"><label>Judul Tugas *</label><input class="form-control" name="title" required></div>
+                <div style="margin-top:8px"><label>Deskripsi</label><textarea class="form-control" name="description" rows="3"></textarea></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+                    <div><label>Status</label>
+                        <select class="form-control" name="status">
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div><label>Deadline</label><input class="form-control" name="deadline" type="datetime-local"></div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="saveUserTasks()"><i class="fas fa-save"></i> Simpan Tugas</button>
+            <button class="btn btn-outline" onclick="closeUserTasksModal()">Batal</button>
+        </div>
+    </div></div>
+
+    <!-- Chat Rooms Modal -->
+    <div id="chat-rooms-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="chat-rooms-modal-title">Tambah Room Chat Baru</h3><button class="btn btn-outline btn-sm" onclick="closeChatRoomsModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="chat-rooms-form"><input type="hidden" id="chat-rooms-id" name="id"><div><label>Judul Room *</label><input class="form-control" name="title" required></div><div style="margin-top:8px"><label>Deskripsi</label><textarea class="form-control" name="description" rows="3"></textarea></div></form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveChatRooms()"><i class="fas fa-save"></i> Simpan Room</button><button class="btn btn-outline" onclick="closeChatRoomsModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Notifications Modal -->
+    <div id="notifications-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3 id="notifications-modal-title">Tambah Notifikasi Baru</h3><button class="btn btn-outline btn-sm" onclick="closeNotificationsModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="notifications-form"><input type="hidden" id="notifications-id" name="id">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div><label>Pengguna</label><select class="form-control" name="user_id"><option value="">Pilih Pengguna</option></select></div><div><label>Tipe</label><select class="form-control" name="type"><option value="info">Info</option><option value="warning">Warning</option><option value="success">Success</option><option value="error">Error</option></select></div></div>
+                <div style="margin-top:8px"><label>Judul</label><input class="form-control" name="title" required></div>
+                <div style="margin-top:8px"><label>Pesan</label><textarea class="form-control" name="message" rows="3"></textarea></div>
+            </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveNotifications()"><i class="fas fa-save"></i> Simpan Notifikasi</button><button class="btn btn-outline" onclick="closeNotificationsModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal"><div class="modal-content">
+        <div class="modal-header"><h3>Edit Profil Admin</h3><button class="btn btn-outline btn-sm" onclick="closeProfileModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <form id="profile-form"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div><label>Nama Lengkap *</label><input class="form-control" name="full_name" required></div><div><label>Email *</label><input class="form-control" name="email" type="email" required></div></div>
+            <div style="margin-top:8px"><label>Foto Profil</label><div class="file-upload" onclick="document.getElementById('avatar-upload').click()"><i class="fas fa-camera"></i><p>Klik untuk upload</p><img id="avatar-preview" class="preview-image"></div><input id="avatar-upload" type="file" accept="image/*" style="display:none" onchange="previewImage(this,'avatar-preview')"></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px"><div><label>Nomor Telepon</label><input class="form-control" name="phone"></div><div><label>Peran</label><select class="form-control" name="role" disabled><option value="admin">Administrator</option></select></div></div></form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Simpan Perubahan</button><button class="btn btn-outline" onclick="closeProfileModal()">Batal</button></div>
+    </div></div>
+
+    <!-- Attempt Details Modal -->
+    <div id="attempt-modal" class="modal"><div class="modal-content" style="max-width:600px;">
+        <div class="modal-header"><h3>Detail Attempt</h3><button class="btn btn-outline btn-sm" onclick="closeAttemptModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body" id="attempt-modal-body"></div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeAttemptModal()">Tutup</button></div>
+    </div></div>
+
+    <!-- User Progress Modal -->
+    <div id="user-progress-modal" class="modal"><div class="modal-content" style="max-width:700px;">
+        <div class="modal-header"><h3>Progress Pengguna</h3><button class="btn btn-outline btn-sm" onclick="closeUserProgressModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body" id="user-progress-body"></div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeUserProgressModal()">Tutup</button></div>
+    </div></div>
+
+    <!-- Confirm Delete -->
+    <div id="confirm-modal" class="modal"><div class="modal-content" style="max-width:400px"><div class="modal-header"><h3>Konfirmasi Hapus</h3></div><div class="modal-body"><p id="confirm-message">Apakah Anda yakin ingin menghapus item ini?</p></div><div class="modal-footer"><button class="btn btn-danger" id="confirm-delete-btn"><i class="fas fa-trash"></i> Ya, Hapus</button><button class="btn btn-outline" onclick="closeConfirmModal()">Batal</button></div></div></div>
+
+    <!-- ======= SCRIPTS ======= -->
+    <script>
+// ----------------- KONFIG -----------------
+const API_BASE = '/api';
+
+// ====== THEME (Light/Dark) ======
+(function(){
+    function applyTheme(theme){
+        const isDark = theme === 'dark';
+        document.body.classList.toggle('dark-mode', isDark);
+        const btn = document.getElementById('theme-toggle');
+        if (btn){
+            btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            btn.title = isDark ? 'Mode Terang' : 'Mode Gelap';
+        }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+
+    document.addEventListener('click', function(e){
+        const toggle = e.target.closest('#theme-toggle');
+        if (!toggle) return;
+        const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+    });
+})();
+
+// Helper untuk menormalkan URL file agar tidak mengarah ke domain salah
+function normalizeFileUrl(url) {
+    if (!url) return '';
+    try {
+        // Tangani path relatif ke /uploads/: double-encode '%' agar cocok dengan nama file lama yang sudah di-encode
+        if (typeof url === 'string' && url.startsWith('/uploads/')) {
+            const [pathOnly, query = ''] = url.split('?');
+            const safePath = pathOnly.replace(/%/g, '%25');
+            return `${window.location.origin}${safePath}${query ? '?' + query : ''}`;
+        }
+
+        // Bangun URL absolut berdasarkan origin saat ini
+        const u = new URL(url, window.location.origin);
+
+        // Jika menuju folder uploads, pastikan '%' di path di-double-encode
+        if (u.pathname.startsWith('/uploads/')) {
+            const safePath = u.pathname.replace(/%/g, '%25');
+            return `${u.origin}${safePath}${u.search || ''}`;
+        }
+
+        // Khusus placeholder domain example.com: paksa ke origin saat ini
+        if (u.hostname === 'example.com' && u.pathname.startsWith('/uploads/')) {
+            const safePath = u.pathname.replace(/%/g, '%25');
+            return `${window.location.origin}${safePath}${u.search || ''}`;
+        }
+
+        return u.href;
+    } catch (e) {
+        return url;
+    }
+}
+
+// ----------------- STATE -----------------
+let admins = [], categories = [], profiles = [], materi = [], quizzes = [], questions = [], options = [], quiz_attempts = [], rewards = [], chat_rooms = [], notifications = [];
+let products = [], orders = [], user_tasks = [], user_favorites = [];
+// Global variables for editing
+// Variabel ini sudah dideklarasikan di tempat lain, jadi tidak perlu dideklarasikan ulang
+// let currentEditingItem = null, currentEditingType = null;
+currentEditingItem = null;
+currentEditingType = null;
+
+// ----------------- UTILITY FUNCTIONS -----------------
+function previewImage(input, previewId) {
+    const preview = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function previewVideo(input, previewId) {
+    const preview = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function previewAudio(input, previewId) {
+    const preview = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function formatDate(d){
+    if(!d) return '-';
+    try {
+        return new Date(d).toLocaleDateString('id-ID', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    } catch(e){
+        return d;
+    }
+}
+
+function showNotification(message, type='info'){
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;top:20px;right:20px;padding:12px 16px;background:${
+        type==='success'? '#28a745': type==='warning'? '#ffc107': type==='danger'? '#dc3545':'#17a2b8'
+    };color:#fff;border-radius:8px;z-index:1100;box-shadow:0 4px 12px rgba(0,0,0,0.3);`;
+    el.innerHTML = `<i class="fas fa-${type==='success'?'check':type==='warning'?'exclamation-triangle':type==='danger'?'times':'info'}-circle"></i> ${message}`;
+    document.body.appendChild(el);
+    setTimeout(()=> el.remove(), 3000);
+}
+
+// ----------------- API FUNCTIONS -----------------
+async function handleFetch(url, opts = {}) {
+    const response = await fetch(url, opts);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+}
+
+async function safeGet(table) {
+    try {
+        return await handleFetch(`${API_BASE}/${table}`);
+    } catch (err) {
+        console.warn(`Failed to fetch ${table}:`, err);
+        return [];
+    }
+}
+
+async function safePost(table, body) {
+    try {
+        return await handleFetch(`${API_BASE}/${table}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body)
+        });
+    } catch (err) {
+        console.warn(`POST failed for ${table}:`, err);
+        throw err;
+    }
+}
+
+async function safePut(table, id, body) {
+    try {
+        // Hindari mengirim created_at saat update
+        const updateBody = { ...body };
+        delete updateBody.created_at;
+
+        const url = `${API_BASE}/${table}/${id}`;
+        const resp = await fetch(url, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(updateBody)
+        });
+
+        if (resp.status === 404) {
+            console.warn(`PUT ${table}/${id} returned 404; attempting POST to create`);
+            // Coba buat item baru
+            const postResp = await fetch(`${API_BASE}/${table}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(body)
+            });
+            if (!postResp.ok) throw new Error('HTTP ' + postResp.status);
+            return await postResp.json();
+        }
+
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return await resp.json();
+    } catch (err) {
+        console.warn(`PUT failed for ${table}:`, err);
+        throw err;
+    }
+}
+
+async function safeDelete(table, id) {
+    try {
+        return await handleFetch(`${API_BASE}/${table}/${id}`, {
+            method: 'DELETE'
+        });
+    } catch (err) {
+        console.warn(`DELETE failed for ${table}:`, err);
+        throw err;
+    }
+}
+
+async function safeUpload(table, file) {
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+        const response = await fetch(`${API_BASE.replace('/api','')}/upload/${table}`, {
+            method: 'POST',
+            body: fd
+        });
+        if (!response.ok) throw new Error('Upload failed');
+        return await response.json();
+    } catch (err) {
+        console.warn('Upload failed:', err);
+        throw err;
+    }
+}
+
+// ----------------- NAVIGATION -----------------
+document.querySelectorAll('.nav-item').forEach(a=>{
+    a.addEventListener('click', ()=> {
+        const t = a.getAttribute('data-target');
+        if (t) {
+            showSection(t);
+            document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+            a.classList.add('active');
+        }
+    });
+});
+
+function showSection(id){
+    document.querySelectorAll('.content-section').forEach(s=> s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    
+    const titles = {
+        'dashboard':'Dashboard',
+        'admins':'Manajemen Admin',
+        'categories':'Manajemen Kategori',
+        'profiles':'Manajemen Pengguna',
+        'materi':'Manajemen Materi',
+        'quizzes':'Manajemen Kuis',
+        'quiz-attempts':'Hasil Kuis',
+        'quiz-leaderboard':'Leaderboard Kuis',
+        'rewards':'Manajemen Rewards',
+        'products':'Manajemen Produk',
+        'orders':'Manajemen Pesanan',
+        'user-tasks':'Tugas Pengguna',
+        'user-favorites':'Favorit Pengguna',
+        'chat-rooms':'Forum Chat',
+        'notifications':'Notifikasi',
+        'settings':'Pengaturan Sistem'
+    };
+    
+    document.getElementById('page-title').textContent = titles[id] || 'Dashboard';
+    document.getElementById('page-subtitle').textContent = 'Kelola ' + (titles[id] || 'Dashboard');
+}
+
+// ----------------- MODAL HANDLERS -----------------
+function showAdminsModal() { document.getElementById('admins-modal').style.display = 'flex'; }
+function closeAdminsModal() { document.getElementById('admins-modal').style.display = 'none'; }
+
+function showCategoriesModal() { document.getElementById('categories-modal').style.display = 'flex'; }
+function closeCategoriesModal() { document.getElementById('categories-modal').style.display = 'none'; }
+
+function showMateriModal() { 
+    populateCategoriesDropdown();
+    document.getElementById('materi-modal').style.display = 'flex'; 
+}
+function closeMateriModal() { document.getElementById('materi-modal').style.display = 'none'; }
+
+function showQuizzesModal() { document.getElementById('quizzes-modal').style.display = 'flex'; }
+function closeQuizzesModal() { document.getElementById('quizzes-modal').style.display = 'none'; }
+
+function showRewardsModal() { document.getElementById('rewards-modal').style.display = 'flex'; }
+function closeRewardsModal() { document.getElementById('rewards-modal').style.display = 'none'; }
+
+function showProductsModal() { document.getElementById('products-modal').style.display = 'flex'; }
+function closeProductsModal() { document.getElementById('products-modal').style.display = 'none'; }
+
+function showUserTasksModal() { 
+    populateUsersDropdown();
+    document.getElementById('user-tasks-modal').style.display = 'flex'; 
+}
+function closeUserTasksModal() { document.getElementById('user-tasks-modal').style.display = 'none'; }
+
+function showChatRoomsModal() { document.getElementById('chat-rooms-modal').style.display = 'flex'; }
+function closeChatRoomsModal() { document.getElementById('chat-rooms-modal').style.display = 'none'; }
+
+function showNotificationsModal() { 
+    // Pastikan dropdown pengguna terisi sebelum modal tampil
+    populateNotificationsUsersDropdown();
+    document.getElementById('notifications-modal').style.display = 'flex'; 
+}
+function closeNotificationsModal() { document.getElementById('notifications-modal').style.display = 'none'; }
+
+function showProfileModal() { document.getElementById('profile-modal').style.display = 'flex'; }
+function closeProfileModal() { document.getElementById('profile-modal').style.display = 'none'; }
+
+function closeConfirmModal() { document.getElementById('confirm-modal').style.display = 'none'; }
+
+// Close modals when clicking outside
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+});
+
+// ----------------- CRUD OPERATIONS -----------------
+// Admins CRUD
+async function saveAdmins(){
+    const form = document.getElementById('admins-form');
+    const formData = new FormData(form);
+    const avatarFile = document.getElementById('admins-avatar-upload').files[0];
+    
+    const adminData = {
+        username: formData.get('username'),
+        full_name: formData.get('full_name'),
+        email: formData.get('email'),
+        mobile_no: formData.get('mobile_no')
+    };
+    
+    // Validasi required fields
+    if (!adminData.username || !adminData.full_name || !adminData.email) {
+        showNotification('Username, nama lengkap, dan email wajib diisi', 'warning');
+        return;
+    }
+    
+    try {
+        // Handle avatar upload
+        if (avatarFile) {
+            try {
+                const uploadResult = await safeUpload('admins', avatarFile);
+                adminData.avatar_url = uploadResult.url;
+            } catch (uploadErr) {
+                console.warn('Upload failed, continuing without avatar');
+            }
+        }
+        
+        if (currentEditingItem) {
+            // Gunakan fetch langsung untuk PUT
+            const response = await fetch(`${API_BASE}/admins/${currentEditingItem.id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(adminData)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            showNotification('Admin berhasil diperbarui', 'success');
+        } else {
+            // Gunakan fetch langsung untuk POST
+            const response = await fetch(`${API_BASE}/admins`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(adminData)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            showNotification('Admin berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeAdminsModal();
+        
+    } catch (err) {
+        console.error('Error saving admin:', err);
+        showNotification('Gagal menyimpan admin: ' + err.message, 'danger');
+    }
+}
+
+function editAdmins(id){
+    const admin = admins.find(a => a.id === id);
+    if (!admin) return;
+    
+    document.getElementById('admins-modal-title').textContent = 'Edit Admin';
+    document.getElementById('admins-id').value = admin.id;
+    document.querySelector('#admins-form [name="username"]').value = admin.username || '';
+    document.querySelector('#admins-form [name="full_name"]').value = admin.full_name || '';
+    document.querySelector('#admins-form [name="email"]').value = admin.email || '';
+    document.querySelector('#admins-form [name="mobile_no"]').value = admin.mobile_no || '';
+    document.querySelector('#admins-form [name="password"]').value = '';
+    
+    if (admin.avatar_url) {
+        const preview = document.getElementById('admins-avatar-preview');
+        preview.src = admin.avatar_url;
+        preview.style.display = 'block';
+    }
+    
+    currentEditingItem = admin;
+    currentEditingType = 'admins';
+    document.getElementById('admins-modal').style.display = 'flex';
+}
+
+// Categories CRUD
+async function saveCategories(){
+    const form = document.getElementById('categories-form');
+    const formData = new FormData(form);
+    const name = (formData.get('name') || '').trim();
+    
+    if (!name) {
+        showNotification('Nama kategori wajib diisi', 'warning');
+        return;
+    }
+    
+    const categoryData = { name };
+    
+    try {
+        if (currentEditingItem) {
+            await safePut('categories', currentEditingItem.id, categoryData);
+            showNotification('Kategori berhasil diperbarui', 'success');
+        } else {
+            await safePost('categories', categoryData);
+            showNotification('Kategori berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeCategoriesModal();
+        
+    } catch (err) {
+        console.error('Error saving category:', err);
+        const msg = String(err.message || '').toUpperCase();
+        if (msg.includes('HTTP 409')) {
+            showNotification('Nama kategori sudah digunakan', 'danger');
+        } else if (msg.includes('HTTP 400')) {
+            showNotification('Nama kategori wajib diisi', 'danger');
+        } else if (msg.includes('HTTP 404')) {
+            showNotification('Tabel categories belum tersedia di server', 'danger');
+        } else {
+            showNotification('Gagal menyimpan kategori: ' + err.message, 'danger');
+        }
+    }
+}
+
+function editCategories(id){
+    const category = categories.find(c => c.id == id);
+    if (!category) return;
+    
+    document.getElementById('categories-modal-title').textContent = 'Edit Kategori';
+    document.getElementById('categories-id').value = category.id;
+    document.querySelector('#categories-form [name="name"]').value = category.name;
+    
+    currentEditingItem = category;
+    currentEditingType = 'categories';
+    document.getElementById('categories-modal').style.display = 'flex';
+}
+
+// Materi CRUD
+async function saveMateri(){
+    const form = document.getElementById('materi-form');
+    const formData = new FormData(form);
+    
+    const materiData = {
+        title: formData.get('title'),
+        subtitle: formData.get('subtitle'),
+        summary: formData.get('summary'),
+        category_id: formData.get('category_id'),
+        created_at: new Date().toISOString()
+    };
+    
+    try {
+        // Handle file uploads
+        const imageFile = document.getElementById('materi-image-upload').files[0];
+        const videoFile = document.getElementById('materi-video-upload').files[0];
+        const audioFile = document.getElementById('materi-audio-upload').files[0];
+        
+        if (imageFile) {
+            try {
+                const uploadResult = await safeUpload('materi', imageFile);
+                materiData.image_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Image upload failed');
+            }
+        }
+        
+        if (videoFile) {
+            try {
+                const uploadResult = await safeUpload('materi', videoFile);
+                materiData.video_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Video upload failed');
+            }
+        }
+        
+        if (audioFile) {
+            try {
+                const uploadResult = await safeUpload('materi', audioFile);
+                materiData.audio_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Audio upload failed');
+            }
+        }
+        
+        if (currentEditingItem) {
+            await safePut('materi', currentEditingItem.id, materiData);
+            showNotification('Materi berhasil diperbarui', 'success');
+        } else {
+            await safePost('materi', materiData);
+            showNotification('Materi berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeMateriModal();
+        
+    } catch (err) {
+        console.error('Error saving materi:', err);
+        showNotification('Gagal menyimpan materi: ' + err.message, 'danger');
+    }
+}
+
+function editMateri(id){
+    const item = materi.find(m => m.id == id);
+    if (!item) return;
+    
+    document.getElementById('materi-modal-title').textContent = 'Edit Materi';
+    document.getElementById('materi-id').value = item.id;
+    document.querySelector('#materi-form [name="title"]').value = item.title || '';
+    document.querySelector('#materi-form [name="subtitle"]').value = item.subtitle || '';
+    document.querySelector('#materi-form [name="summary"]').value = item.summary || '';
+    document.querySelector('#materi-form [name="category_id"]').value = item.category_id || '';
+    
+    if (item.image_url) {
+        const preview = document.getElementById('materi-image-preview');
+        preview.src = normalizeFileUrl(item.image_url);
+        preview.style.display = 'block';
+    }
+    
+    currentEditingItem = item;
+    currentEditingType = 'materi';
+    populateCategoriesDropdown();
+    document.getElementById('materi-modal').style.display = 'flex';
+}
+
+// Rewards CRUD
+async function saveRewards(){
+    const form = document.getElementById('rewards-form');
+    const formData = new FormData(form);
+    
+    const rewardData = {
+        title: formData.get('title'),
+        subtitle: formData.get('subtitle'),
+        points_cost: parseInt(formData.get('points_cost')) || 0,
+        stock: parseInt(formData.get('stock')) || 0
+    };
+    
+    // Validasi
+    if (!rewardData.title || rewardData.points_cost === undefined) {
+        showNotification('Judul dan points cost wajib diisi', 'warning');
+        return;
+    }
+    
+    try {
+        const logoFile = document.getElementById('rewards-logo-upload').files[0];
+        if (logoFile) {
+            try {
+                const uploadResult = await safeUpload('rewards', logoFile);
+                rewardData.logo_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Logo upload failed');
+            }
+        }
+        
+        if (currentEditingItem) {
+            await safePut('rewards', currentEditingItem.id, rewardData);
+            showNotification('Reward berhasil diperbarui', 'success');
+        } else {
+            await safePost('rewards', rewardData);
+            showNotification('Reward berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeRewardsModal();
+        
+    } catch (err) {
+        console.error('Error saving reward:', err);
+        showNotification('Gagal menyimpan reward: ' + err.message, 'danger');
+    }
+}
+
+function editRewards(id){
+    const item = rewards.find(r => r.id == id);
+    if (!item) return;
+    
+    document.getElementById('rewards-modal-title').textContent = 'Edit Reward';
+    document.getElementById('rewards-id').value = item.id;
+    document.querySelector('#rewards-form [name="title"]').value = item.title || '';
+    document.querySelector('#rewards-form [name="subtitle"]').value = item.subtitle || '';
+    document.querySelector('#rewards-form [name="points_cost"]').value = item.points_cost || 0;
+    document.querySelector('#rewards-form [name="stock"]').value = item.stock || 0;
+    
+    if (item.logo_url) {
+        const preview = document.getElementById('rewards-logo-preview');
+        preview.src = normalizeFileUrl(item.logo_url);
+        preview.style.display = 'block';
+    }
+    
+    currentEditingItem = item;
+    currentEditingType = 'rewards';
+    document.getElementById('rewards-modal').style.display = 'flex';
+}
+
+// Products CRUD
+async function saveProducts(){
+    const form = document.getElementById('products-form');
+    const formData = new FormData(form);
+    
+    const productData = {
+        name: formData.get('name'),
+        description: formData.get('description'),
+        price: parseFloat(formData.get('price')) || 0,
+        stock: parseInt(formData.get('stock')) || 0,
+        category: formData.get('category'),
+        created_at: new Date().toISOString()
+    };
+    
+    try {
+        const imageFile = document.getElementById('products-image-upload').files[0];
+        if (imageFile) {
+            try {
+                const uploadResult = await safeUpload('products', imageFile);
+                productData.image_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Product image upload failed');
+            }
+        }
+        
+        if (currentEditingItem) {
+            await safePut('products', currentEditingItem.id, productData);
+            showNotification('Produk berhasil diperbarui', 'success');
+        } else {
+            await safePost('products', productData);
+            showNotification('Produk berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeProductsModal();
+        
+    } catch (err) {
+        console.error('Error saving product:', err);
+        showNotification('Gagal menyimpan produk: ' + err.message, 'danger');
+    }
+}
+
+function editProducts(id){
+    const item = products.find(p => p.id == id);
+    if (!item) return;
+    
+    document.getElementById('products-modal-title').textContent = 'Edit Produk';
+    document.getElementById('products-id').value = item.id;
+    document.querySelector('#products-form [name="name"]').value = item.name || '';
+    document.querySelector('#products-form [name="description"]').value = item.description || '';
+    document.querySelector('#products-form [name="price"]').value = item.price || 0;
+    document.querySelector('#products-form [name="stock"]').value = item.stock || 0;
+    document.querySelector('#products-form [name="category"]').value = item.category || '';
+    
+    if (item.image_url) {
+        const preview = document.getElementById('products-image-preview');
+        preview.src = normalizeFileUrl(item.image_url);
+        preview.style.display = 'block';
+    }
+    
+    currentEditingItem = item;
+    currentEditingType = 'products';
+    document.getElementById('products-modal').style.display = 'flex';
+}
+
+// User Tasks CRUD
+async function saveUserTasks(){
+    const form = document.getElementById('user-tasks-form');
+    const formData = new FormData(form);
+    
+    const taskData = {
+        user_id: formData.get('user_id'),
+        title: formData.get('title'),
+        description: formData.get('description'),
+        status: formData.get('status') || 'pending',
+        deadline: formData.get('deadline'),
+        created_at: new Date().toISOString()
+    };
+    
+    try {
+        if (currentEditingItem) {
+            await safePut('tasks', currentEditingItem.id, taskData);
+            showNotification('Tugas berhasil diperbarui', 'success');
+        } else {
+            await safePost('tasks', taskData);
+            showNotification('Tugas berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeUserTasksModal();
+        
+    } catch (err) {
+        console.error('Error saving user task:', err);
+        showNotification('Gagal menyimpan tugas: ' + err.message, 'danger');
+    }
+}
+
+function editUserTasks(id){
+    const item = user_tasks.find(t => t.id == id);
+    if (!item) return;
+    
+    document.getElementById('user-tasks-modal-title').textContent = 'Edit Tugas';
+    document.getElementById('user-tasks-id').value = item.id;
+    document.querySelector('#user-tasks-form [name="title"]').value = item.title || '';
+    document.querySelector('#user-tasks-form [name="description"]').value = item.description || '';
+    document.querySelector('#user-tasks-form [name="status"]').value = item.status || 'pending';
+    document.querySelector('#user-tasks-form [name="deadline"]').value = item.deadline || '';
+    document.querySelector('#user-tasks-form [name="user_id"]').value = item.user_id || '';
+    
+    currentEditingItem = item;
+    currentEditingType = 'tasks';
+    populateUsersDropdown();
+    document.getElementById('user-tasks-modal').style.display = 'flex';
+}
+
+// Chat Rooms CRUD
+async function saveChatRooms(){
+    const form = document.getElementById('chat-rooms-form');
+    const formData = new FormData(form);
+    
+    const chatData = {
+        title: formData.get('title'),
+        description: formData.get('description'),
+        created_at: new Date().toISOString()
+    };
+    
+    try {
+        if (currentEditingItem) {
+            await safePut('chat_rooms', currentEditingItem.id, chatData);
+            showNotification('Room berhasil diperbarui', 'success');
+        } else {
+            await safePost('chat_rooms', chatData);
+            showNotification('Room berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeChatRoomsModal();
+        
+    } catch (err) {
+        console.error('Error saving chat room:', err);
+        showNotification('Gagal menyimpan room: ' + err.message, 'danger');
+    }
+}
+
+function editChatRooms(id){
+    const item = chat_rooms.find(c => c.id == id);
+    if (!item) return;
+    
+    document.getElementById('chat-rooms-modal-title').textContent = 'Edit Room';
+    document.getElementById('chat-rooms-id').value = item.id;
+    document.querySelector('#chat-rooms-form [name="title"]').value = item.title || '';
+    document.querySelector('#chat-rooms-form [name="description"]').value = item.description || '';
+    
+    currentEditingItem = item;
+    currentEditingType = 'chat_rooms';
+    document.getElementById('chat-rooms-modal').style.display = 'flex';
+}
+
+// Notifications CRUD
+async function saveNotifications(){
+    const form = document.getElementById('notifications-form');
+    const formData = new FormData(form);
+    
+    const notifData = {
+        title: formData.get('title'),
+        message: formData.get('message'),
+        type: formData.get('type'),
+        user_id: formData.get('user_id') || null,
+        created_at: new Date().toISOString()
+    };
+    
+    try {
+        if (currentEditingItem) {
+            await safePut('notifications', currentEditingItem.id, notifData);
+            showNotification('Notifikasi berhasil diperbarui', 'success');
+        } else {
+            await safePost('notifications', notifData);
+            showNotification('Notifikasi berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeNotificationsModal();
+        
+    } catch (err) {
+        console.error('Error saving notification:', err);
+        showNotification('Gagal menyimpan notifikasi: ' + err.message, 'danger');
+    }
+}
+
+function editNotifications(id){
+    const item = notifications.find(n => n.id == id);
+    if (!item) return;
+    
+    document.getElementById('notifications-modal-title').textContent = 'Edit Notifikasi';
+    document.getElementById('notifications-id').value = item.id;
+    document.querySelector('#notifications-form [name="title"]').value = item.title || '';
+    document.querySelector('#notifications-form [name="message"]').value = item.message || '';
+    document.querySelector('#notifications-form [name="type"]').value = item.type || 'info';
+    document.querySelector('#notifications-form [name="user_id"]').value = item.user_id || '';
+    
+    currentEditingItem = item;
+    currentEditingType = 'notifications';
+    document.getElementById('notifications-modal').style.display = 'flex';
+}
+
+// Profile CRUD
+async function saveProfile(){
+    const form = document.getElementById('profile-form');
+    const formData = new FormData(form);
+    
+    const profileData = {
+        full_name: formData.get('full_name'),
+        email: formData.get('email'),
+        // Map ke kolom yang umum digunakan di backend
+        mobile_no: formData.get('phone')
+    };
+    
+    try {
+        const avatarFile = document.getElementById('avatar-upload').files[0];
+        if (avatarFile) {
+            try {
+                const uploadResult = await safeUpload('profiles', avatarFile);
+                profileData.avatar_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Avatar upload failed');
+            }
+        }
+        
+        // Jika sedang edit, lakukan PUT, kalau tidak lakukan POST
+        if (currentEditingItem && currentEditingItem.id) {
+            await safePut('profiles', currentEditingItem.id, profileData);
+            showNotification('Profil berhasil diperbarui', 'success');
+        } else {
+            await safePost('profiles', profileData);
+            showNotification('Profil berhasil ditambahkan', 'success');
+        }
+        
+        await loadAllData();
+        closeProfileModal();
+        
+    } catch (err) {
+        console.error('Error saving profile:', err);
+        showNotification('Gagal menyimpan profil: ' + err.message, 'danger');
+    }
+}
+
+// ----------------- DELETE OPERATIONS -----------------
+async function confirmDelete(table, id) {
+    if (!confirm('Apakah Anda yakin ingin menghapus item ini?')) return;
+
+    try {
+        await safeDelete(table, id);
+        showNotification(`Data ${table} berhasil dihapus`, 'success');
+        await loadAllData();
+    } catch (err) {
+        console.error(`Gagal menghapus ${table}:`, err);
+        showNotification(`Gagal menghapus ${table}: ` + err.message, 'danger');
+    }
+}
+
+// ----------------- RENDER FUNCTIONS -----------------
+function renderAdminsTable(){
+    const tbody = document.getElementById('admins-table');
+    tbody.innerHTML = '';
+    
+    admins.forEach(a => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${a.username || '-'}</td>
+            <td>${a.full_name || '-'}</td>
+            <td>${a.email || '-'}</td>
+            <td>${a.avatar_url ? `<img src="${normalizeFileUrl(a.avatar_url)}" style="width:30px;height:30px;border-radius:50%">` : 
+                `<div style="width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center">
+                    ${(a.full_name || 'A').charAt(0).toUpperCase()}
+                </div>`}
+            </td>
+            <td>${a.mobile_no || '-'}</td>
+            <td>${formatDate(a.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editAdmins('${a.id}')">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('admins','${a.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderCategoriesTable(){
+    const tbody = document.getElementById('categories-table');
+    tbody.innerHTML = '';
+    
+    categories.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${c.id}</td>
+            <td>${c.name}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editCategories(${c.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('categories','${c.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderProfilesTable(){
+    const tbody = document.getElementById('profiles-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-profiles')?.value || '').toLowerCase();
+    const data = term ? profiles.filter(p => {
+        return [p.username, p.full_name, p.mobile_no, p.email]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : profiles;
+
+    data.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${p.username || '-'}</td>
+            <td>${p.full_name || '-'}</td>
+            <td>${p.avatar_url ? `<img src="${normalizeFileUrl(p.avatar_url)}" style="width:30px;height:30px;border-radius:50%">` : 
+                `<div style="width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center">
+                    ${(p.full_name || 'U').charAt(0).toUpperCase()}
+                </div>`}
+            </td>
+            <td>${p.points || 0}</td>
+            <td>${p.level || 1}</td>
+            <td>${p.mobile_no || '-'}</td>
+            <td>${formatDate(p.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editProfiles('${p.id}')">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('profiles','${p.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderMateriTable(){
+    const tbody = document.getElementById('materi-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-materi')?.value || '').toLowerCase();
+    const data = term ? materi.filter(m => {
+        const catName = (categories.find(c => c.id === m.category_id)?.name || m.kategori || '').toLowerCase();
+        return [m.title, m.subtitle, catName]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : materi;
+
+    data.forEach(m => {
+        const category = categories.find(c => c.id === m.category_id) || { name: '-' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${m.title}</td>
+            <td>${m.subtitle || '-'}</td>
+            <td>${category.name}</td>
+            <td>${m.image_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+            <td>${m.video_url ? '<i class="fas fa-video text-success"></i>' : '-'}</td>
+            <td>${m.audio_url ? '<i class="fas fa-volume-up text-success"></i>' : '-'}</td>
+            <td>${m.likes || 0}</td>
+            <td>${formatDate(m.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editMateri(${m.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('materi','${m.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderQuizzesTable(){
+    const tbody = document.getElementById('quizzes-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-quizzes')?.value || '').toLowerCase();
+    const data = term ? quizzes.filter(q => {
+        return [q.title, q.duration, q.rating]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : quizzes;
+
+    data.forEach(q => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${q.title}</td>
+            <td>${q.duration || '-'}</td>
+            <td>${q.question_count || 0}</td>
+            <td>${q.rating || 0}</td>
+            <td>${formatDate(q.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editQuizzes(${q.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('quizzes','${q.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderQuizAttemptsTable(){
+    const tbody = document.getElementById('quiz-attempts-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-quiz-attempts')?.value || '').toLowerCase();
+    const data = term ? quiz_attempts.filter(qa => {
+        const userName = (qa.profiles?.full_name || qa.profiles?.username || '').toLowerCase();
+        const quizTitle = (qa.quizzes?.title || '').toLowerCase();
+        const score = `${qa.score || 0}/${qa.total_questions || 0}`.toLowerCase();
+        return [userName, quizTitle, score, qa.id]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : quiz_attempts;
+
+    data.forEach(qa => {
+        const user = qa.profiles || { full_name: '-' };
+        const quiz = qa.quizzes || { title: '-' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${(qa.id || '').toString().substring(0,8)}...</td>
+            <td>${user.full_name}</td>
+            <td>${quiz.title}</td>
+            <td>${qa.score || 0}/${qa.total_questions || 0}</td>
+            <td>${qa.total_questions || 0}</td>
+            <td>${qa.points_earned || 0}</td>
+            <td>${formatDate(qa.completed_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="viewQuizAttemptDetails('${qa.id}')">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('quiz_attempts','${qa.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderQuizLeaderboardTable(){
+    const tbody = document.getElementById('quiz-leaderboard-table');
+    tbody.innerHTML = '';
+    const leaderboardDataAll = generateLeaderboard();
+    const term = (document.getElementById('search-quiz-leaderboard')?.value || '').toLowerCase();
+    const leaderboardData = term ? leaderboardDataAll.filter(item => {
+        return [item.user_name, item.total_score, item.total_points, item.quizzes_completed]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : leaderboardDataAll;
+    
+    leaderboardData.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${item.user_name}</td>
+            <td>${item.total_score}</td>
+            <td>${item.quizzes_completed}</td>
+            <td>${item.total_points}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="viewUserProgress('${item.user_id}')">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderRewardsTable(){
+    const tbody = document.getElementById('rewards-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-rewards')?.value || '').toLowerCase();
+    const data = term ? rewards.filter(r => {
+        return [r.title, r.subtitle, r.type]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : rewards;
+
+    data.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${r.title}</td>
+            <td>${r.subtitle}</td>
+            <td>${r.points_cost}</td>
+            <td>${r.logo_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+            <td><div style="width:20px;height:20px;background:${r.bg_color || '#eee'};border-radius:4px"></div></td>
+            <td><div style="width:20px;height:20px;background:${r.button_color || '#aaa'};border-radius:4px"></div></td>
+            <td>${r.type}</td>
+            <td>${r.stock}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editRewards(${r.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('rewards','${r.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderProductsTable(){
+    const tbody = document.getElementById('products-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-products')?.value || '').toLowerCase();
+    const data = term ? products.filter(p => {
+        return [p.name, p.description, p.category]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : products;
+
+    data.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${p.name || '-'}</td>
+            <td>${p.description || '-'}</td>
+            <td>Rp ${(p.price || 0).toLocaleString('id-ID')}</td>
+            <td>${p.stock || 0}</td>
+            <td>${p.category || '-'}</td>
+            <td>${p.image_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+            <td>${formatDate(p.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editProducts(${p.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('products','${p.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderOrdersTable(){
+    const tbody = document.getElementById('orders-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-orders')?.value || '').toLowerCase();
+    const data = term ? orders.filter(o => {
+        const userName = (o.profiles?.full_name || o.profiles?.username || '').toLowerCase();
+        return [o.id, userName, o.status, o.payment_method_name]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : orders;
+
+    data.forEach(o => {
+        const user = o.profiles || { full_name: '-' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${(o.id || '').toString().substring(0,8)}...</td>
+            <td>${user.full_name}</td>
+            <td>Rp ${(o.total_amount || 0).toLocaleString('id-ID')}</td>
+            <td><span class="badge badge-${getOrderStatusBadge(o.status)}">${o.status || '-'}</span></td>
+            <td>${o.payment_method_name || '-'}</td>
+            <td>${formatDate(o.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="viewOrderDetails('${o.id}')">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('orders','${o.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderUserTasksTable(){
+    const tbody = document.getElementById('user-tasks-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-user-tasks')?.value || '').toLowerCase();
+    const data = term ? user_tasks.filter(t => {
+        const userName = (profiles.find(p => String(p.id) === String(t.user_id))?.full_name || '').toLowerCase();
+        return [userName, t.title, t.status]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : user_tasks;
+
+    data.forEach(t => {
+        const user = profiles.find(p => String(p.id) === String(t.user_id)) || { full_name: '-' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${user.full_name}</td>
+            <td>${t.title || '-'}</td>
+            <td>${t.description || '-'}</td>
+            <td><span class="badge badge-${getTaskStatusBadge(t.status)}">${t.status || 'pending'}</span></td>
+            <td>${formatDate(t.created_at)}</td>
+            <td>${formatDate(t.deadline)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editUserTasks(${t.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('tasks','${t.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderUserFavoritesTable(){
+    const tbody = document.getElementById('user-favorites-table');
+    tbody.innerHTML = '';
+    
+    user_favorites.forEach(f => {
+        const user = f.profiles || { full_name: '-' };
+        const materiItem = f.materi || { title: '-' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${user.full_name}</td>
+            <td>${materiItem.title}</td>
+            <td>${formatDate(f.created_at)}</td>
+            <td>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('user_favorites','${f.user_id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderChatRoomsTable(){
+    const tbody = document.getElementById('chat-rooms-table');
+    tbody.innerHTML = '';
+    
+    chat_rooms.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${c.title}</td>
+            <td>${c.description || '-'}</td>
+            <td>${formatDate(c.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editChatRooms(${c.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('chat_rooms','${c.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderNotificationsTable(){
+    const tbody = document.getElementById('notifications-table');
+    tbody.innerHTML = '';
+    const term = (document.getElementById('search-notifications')?.value || '').toLowerCase();
+    const data = term ? notifications.filter(n => {
+        const userName = (profiles.find(p => String(p.id) === String(n.user_id))?.full_name || 'System').toLowerCase();
+        return [userName, n.type, n.title, n.message]
+            .some(v => (v || '').toString().toLowerCase().includes(term));
+    }) : notifications;
+
+    data.forEach(n => {
+        const user = profiles.find(p => String(p.id) === String(n.user_id)) || { full_name: 'System' };
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${user.full_name}</td>
+            <td><span class="badge badge-${n.type || 'info'}">${n.type || 'info'}</span></td>
+            <td>${n.title}</td>
+            <td>${n.message || '-'}</td>
+            <td>${n.badge_count || 0}</td>
+            <td>${n.is_read ? '<span class="badge badge-success">Dibaca</span>' : '<span class="badge badge-warning">Belum</span>'}</td>
+            <td>${formatDate(n.created_at)}</td>
+            <td>
+                <button class="btn btn-outline btn-sm" onclick="editNotifications(${n.id})">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete('notifications','${n.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderRecentActivities(){
+    const container = document.getElementById('recent-activities');
+    container.innerHTML = '';
+    
+    const activities = [];
+    
+    if (profiles.length > 0) {
+        const latestUser = profiles[0];
+        activities.push({
+            type: 'success',
+            icon: 'fas fa-user-plus',
+            text: `Pengguna baru: ${latestUser.full_name || latestUser.username}`,
+            time: formatDate(latestUser.created_at)
+        });
+    }
+    
+    if (materi.length > 0) {
+        const latestMateri = materi[0];
+        activities.push({
+            type: 'info',
+            icon: 'fas fa-book',
+            text: `Materi baru: ${latestMateri.title}`,
+            time: formatDate(latestMateri.created_at)
+        });
+    }
+    
+    if (quizzes.length > 0) {
+        const latestQuiz = quizzes[0];
+        activities.push({
+            type: 'warning',
+            icon: 'fas fa-question-circle',
+            text: `Kuis baru: ${latestQuiz.title}`,
+            time: formatDate(latestQuiz.created_at)
+        });
+    }
+    
+    if (products.length > 0) {
+        const latestProduct = products[0];
+        activities.push({
+            type: 'danger',
+            icon: 'fas fa-shopping-bag',
+            text: `Produk baru: ${latestProduct.name}`,
+            time: formatDate(latestProduct.created_at)
+        });
+    }
+    
+    if (activities.length === 0) {
+        activities.push(
+            {
+                type: 'info',
+                icon: 'fas fa-info-circle',
+                text: 'Selamat datang di Time Track Admin Panel',
+                time: 'Sekarang'
+            }
+        );
+    }
+    
+    activities.forEach(a => {
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        item.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px;background:#f8f9fa;border-radius:8px;margin-bottom:10px';
+        item.innerHTML = `
+            <div style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${
+                a.type==='success'? 'var(--success)': a.type==='warning'? 'var(--warning)': a.type==='danger'? 'var(--danger)': 'var(--info)'
+            };color:#fff">
+                <i class="${a.icon}"></i>
+            </div>
+            <div style="flex:1">
+                <p style="margin:0;font-weight:600">${a.text}</p>
+                <small style="color:#666">${a.time}</small>
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+function populateCategoriesDropdown() {
+    const select = document.querySelector('#materi-form select[name="category_id"]');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Pilih Kategori</option>';
+    categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = cat.name;
+        select.appendChild(opt);
+    });
+}
+
+function populateUsersDropdown() {
+    const select = document.querySelector('#user-tasks-form select[name="user_id"]');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Pilih Pengguna</option>';
+    profiles.forEach(user => {
+        const opt = document.createElement('option');
+        opt.value = user.id;
+        opt.textContent = user.full_name || user.username;
+        select.appendChild(opt);
+    });
+}
+
+// Dropdown pengguna untuk Notifikasi
+function populateNotificationsUsersDropdown(){
+    const select = document.querySelector('#notifications-form select[name="user_id"]');
+    if (!select) return;
+
+    const fillFromProfiles = () => {
+        select.innerHTML = '<option value="">Pilih Pengguna</option>';
+        (profiles || []).forEach(user => {
+            const opt = document.createElement('option');
+            opt.value = user.id;
+            opt.textContent = user.full_name || user.username || user.email || 'Tanpa Nama';
+            select.appendChild(opt);
+        });
+    };
+
+    // Jika data profiles sudah ada, langsung gunakan
+    if (Array.isArray(profiles) && profiles.length > 0) {
+        fillFromProfiles();
+        return;
+    }
+
+    // Fallback: ambil dari endpoint /api/users (sinkron dengan kuis.html)
+    handleFetch(`${API_BASE}/users`)
+        .then(users => {
+            profiles = users; // sinkronisasi agar konsisten dengan halaman lain
+            fillFromProfiles();
+        })
+        .catch(err => {
+            console.warn('Gagal memuat daftar pengguna untuk notifikasi:', err);
+            // Tetap tampilkan opsi default agar UI tidak blank
+            select.innerHTML = '<option value="">Pilih Pengguna</option>';
+        });
+}
+
+// ----------------- HELPER FUNCTIONS -----------------
+function getOrderStatusBadge(status) {
+    const statusMap = {
+        'pending_payment': 'warning',
+        'paid': 'info',
+        'processing': 'primary',
+        'shipped': 'success',
+        'delivered': 'success',
+        'cancelled': 'danger'
+    };
+    return statusMap[status] || 'secondary';
+}
+
+function getTaskStatusBadge(status) {
+    const statusMap = {
+        'pending': 'warning',
+        'in_progress': 'info',
+        'completed': 'success'
+    };
+    return statusMap[status] || 'secondary';
+}
+
+function generateLeaderboard() {
+    const userStats = {};
+    
+    quiz_attempts.forEach(attempt => {
+        if (!userStats[attempt.user_id]) {
+            const user = profiles.find(p => p.id === attempt.user_id) || { full_name: 'Unknown' };
+            userStats[attempt.user_id] = {
+                user_id: attempt.user_id,
+                user_name: user.full_name,
+                total_score: 0,
+                quizzes_completed: 0,
+                total_points: 0
+            };
+        }
+        
+        userStats[attempt.user_id].total_score += attempt.score || 0;
+        userStats[attempt.user_id].quizzes_completed += 1;
+        userStats[attempt.user_id].total_points += attempt.points_earned || 0;
+    });
+    
+    return Object.values(userStats)
+        .sort((a, b) => b.total_points - a.total_points)
+        .slice(0, 50);
+}
+
+// ----------------- DASHBOARD FUNCTIONS -----------------
+async function updateDashboardStats(){
+    try {
+        const stats = await handleFetch(`${API_BASE}/dashboard/stats`);
+        
+        document.getElementById('stat-categories').textContent = stats.categories;
+        document.getElementById('stat-profiles').textContent = stats.profiles;
+        document.getElementById('stat-materi').textContent = stats.materi;
+        document.getElementById('stat-quizzes').textContent = stats.quizzes;
+        document.getElementById('stat-products').textContent = stats.products;
+        document.getElementById('stat-orders').textContent = stats.orders;
+        
+    } catch (err) {
+        console.warn('Failed to fetch dashboard stats:', err);
+        updateDashboardStatsFromState();
+    }
+}
+
+function updateDashboardStatsFromState(){
+    document.getElementById('stat-categories').textContent = categories.length;
+    document.getElementById('stat-profiles').textContent = profiles.length;
+    document.getElementById('stat-materi').textContent = materi.length;
+    document.getElementById('stat-quizzes').textContent = quizzes.length;
+    document.getElementById('stat-products').textContent = products.length;
+    document.getElementById('stat-orders').textContent = orders.length;
+}
+
+// ----------------- LOAD ALL DATA -----------------
+async function loadAllData(){
+    try {
+        console.log('Loading data from Supabase...');
+        
+        const [
+            categoriesData,
+            profilesData, 
+            materiData,
+            quizzesData,
+            questionsData,
+            optionsData,
+            quizAttemptsData,
+            rewardsData,
+            chatRoomsData,
+            notificationsData,
+            adminsData,
+            productsData,
+            ordersData,
+            userTasksData,
+            userFavoritesData
+        ] = await Promise.all([
+            safeGet('categories'),
+            safeGet('profiles'),
+            safeGet('materi'),
+            safeGet('quizzes'),
+            safeGet('questions'),
+            safeGet('options'),
+            safeGet('quiz_attempts'),
+            safeGet('rewards'),
+            safeGet('chat_rooms'),
+            safeGet('notifications'),
+            safeGet('admins'),
+            safeGet('products'),
+            safeGet('orders'),
+            safeGet('tasks'),
+            safeGet('user_favorites')
+        ]);
+
+        categories = categoriesData;
+        profiles = profilesData;
+        materi = materiData;
+        quizzes = quizzesData;
+        questions = questionsData;
+        options = optionsData;
+        quiz_attempts = quizAttemptsData;
+        rewards = rewardsData;
+        chat_rooms = chatRoomsData;
+        notifications = notificationsData;
+        admins = adminsData;
+        products = productsData;
+        orders = ordersData;
+        user_tasks = userTasksData;
+        user_favorites = userFavoritesData;
+
+        // Update UI
+        updateDashboardStats();
+        renderAdminsTable();
+        renderCategoriesTable();
+        renderProfilesTable();
+        renderMateriTable();
+        renderQuizzesTable();
+        renderQuizAttemptsTable();
+        renderQuizLeaderboardTable();
+        renderRewardsTable();
+        renderProductsTable();
+        renderOrdersTable();
+        renderUserTasksTable();
+        renderUserFavoritesTable();
+        renderChatRoomsTable();
+        renderNotificationsTable();
+        renderRecentActivities();
+        
+        console.log('Data loaded successfully');
+        
+    } catch (err) {
+        console.error('Error loading data:', err);
+        showNotification('Gagal memuat data dari database: ' + err.message, 'danger');
+    }
+}
+
+// ----------------- AUTHENTICATION CHECK -----------------
+function checkAuthentication() {
+    const adminSession = localStorage.getItem('adminSession');
+    if (!adminSession) {
+        window.location.href = 'login.html';
+        return null;
+    }
+    
+    try {
+        const admin = JSON.parse(adminSession);
+        updateAdminProfile(admin);
+        return admin;
+    } catch (err) {
+        console.error('Invalid session data:', err);
+        localStorage.removeItem('adminSession');
+        window.location.href = 'login.html';
+        return null;
+    }
+}
+
+function updateAdminProfile(admin) {
+    // Update avatar dengan inisial nama
+    const avatar = document.getElementById('user-avatar');
+    if (avatar && admin.username) {
+        avatar.textContent = admin.username.charAt(0).toUpperCase();
+    }
+    
+    // Update nama admin
+    const adminName = document.getElementById('admin-name');
+    if (adminName) {
+        adminName.textContent = admin.username || 'Admin User';
+    }
+    
+    // Update email admin (ganti role dengan email)
+    const adminRole = document.getElementById('admin-role');
+    if (adminRole) {
+        adminRole.textContent = admin.email || 'admin@example.com';
+    }
+}
+
+function logout() {
+    localStorage.removeItem('adminSession');
+    window.location.href = 'login.html';
+}
+
+// ----------------- INITIALIZATION -----------------
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log('Initializing Time Track Admin...');
+    
+    // Check authentication first
+    const admin = checkAuthentication();
+    if (!admin) return;
+    
+    // Add CSS for badges
+    const style = document.createElement('style');
+    style.textContent = `
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .badge-primary { background: #cce7ff; color: #004085; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Test connection
+    try {
+        const health = await handleFetch(`${API_BASE}/health`);
+        console.log('Server health:', health);
+        showNotification('Terhubung ke database Supabase', 'success');
+    } catch (err) {
+        console.error('Server connection failed:', err);
+        showNotification('Koneksi ke server gagal: ' + err.message, 'danger');
+        return;
+    }
+    
+    // Load data
+    await loadAllData();
+});
+
+// Export functions untuk akses global
+window.loadAllData = loadAllData;
+window.showSection = showSection;
+window.previewImage = previewImage;
+window.previewVideo = previewVideo;
+window.populateCategoriesDropdown = populateCategoriesDropdown;
+window.populateUsersDropdown = populateUsersDropdown;
+
+// Implementations
+function editProfiles(id) {
+    const item = profiles.find(p => String(p.id) === String(id));
+    if (!item) { showNotification('Pengguna tidak ditemukan', 'danger'); return; }
+    const form = document.getElementById('profile-form');
+    form.full_name.value = item.full_name || '';
+    form.email.value = item.email || '';
+    form.phone.value = item.mobile_no || item.phone || '';
+    const preview = document.getElementById('avatar-preview');
+    if (item.avatar_url) {
+        preview.src = normalizeFileUrl(item.avatar_url);
+        preview.style.display = 'block';
+    } else {
+        preview.style.display = 'none';
+    }
+    currentEditingItem = item;
+    currentEditingType = 'profiles';
+    showProfileModal();
+}
+
+function editQuizzes(id) {
+    const item = quizzes.find(q => String(q.id) === String(id));
+    if (!item) { showNotification('Kuis tidak ditemukan', 'danger'); return; }
+    document.getElementById('quizzes-modal-title').textContent = 'Edit Kuis';
+    document.getElementById('quizzes-id').value = item.id;
+    const form = document.getElementById('quizzes-form');
+    form.title.value = item.title || '';
+    form.duration.value = item.duration || '';
+    const preview = document.getElementById('quizzes-image-preview');
+    if (item.image_url) {
+        preview.src = normalizeFileUrl(item.image_url);
+        preview.style.display = 'block';
+    } else {
+        preview.style.display = 'none';
+    }
+    currentEditingItem = item;
+    currentEditingType = 'quizzes';
+    showQuizzesModal();
+}
+
+function viewQuizAttemptDetails(id) {
+    const qa = quiz_attempts.find(a => String(a.id) === String(id));
+    if (!qa) { showNotification('Attempt tidak ditemukan', 'danger'); return; }
+    const user = qa.profiles || profiles.find(p => String(p.id) === String(qa.user_id)) || { full_name: '-' };
+    const quiz = qa.quizzes || quizzes.find(q => String(q.id) === String(qa.quiz_id)) || { title: '-' };
+    const body = document.getElementById('attempt-modal-body');
+    body.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+            <div><strong>Pengguna</strong><div>${user.full_name || '-'}</div></div>
+            <div><strong>Kuis</strong><div>${quiz.title || '-'}</div></div>
+            <div><strong>Skor</strong><div>${qa.score || 0}/${qa.total_questions || 0}</div></div>
+            <div><strong>Poin</strong><div>${qa.points_earned || 0}</div></div>
+            <div><strong>Selesai</strong><div>${formatDate(qa.completed_at)}</div></div>
+        </div>
+        ${qa.duration ? `<div style="margin-top:12px"><strong>Durasi Attempt</strong><div>${qa.duration} menit</div></div>` : ''}
+    `;
+    document.getElementById('attempt-modal').style.display = 'flex';
+}
+
+function closeAttemptModal(){ document.getElementById('attempt-modal').style.display = 'none'; }
+
+function viewOrderDetails(id) { showNotification('Detail pesanan belum diimplementasikan', 'warning'); }
+
+function viewUserProgress(id) {
+    const user = profiles.find(p => String(p.id) === String(id)) || { full_name: '-' };
+    const attempts = quiz_attempts.filter(a => String(a.user_id) === String(id));
+    const totalAttempts = attempts.length;
+    const totalPoints = attempts.reduce((s,a)=> s + (a.points_earned || 0), 0);
+    const totalScore = attempts.reduce((s,a)=> s + (a.score || 0), 0);
+    const totalQuestions = attempts.reduce((s,a)=> s + (a.total_questions || 0), 0);
+    const avgScore = totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;
+    const body = document.getElementById('user-progress-body');
+    body.innerHTML = `
+        <div style="margin-bottom:12px"><strong>Pengguna:</strong> ${user.full_name}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+            <div class="stat-card info"><h3>Total Attempt</h3><div class="number">${totalAttempts}</div></div>
+            <div class="stat-card success"><h3>Total Poin</h3><div class="number">${totalPoints}</div></div>
+            <div class="stat-card warning"><h3>Rata-rata Skor</h3><div class="number">${avgScore}%</div></div>
+        </div>
+        <div style="margin-top:16px">
+            <h4>Riwayat Attempt Terakhir</h4>
+            <div class="table-container"><table class="table"><thead><tr><th>Kuis</th><th>Skor</th><th>Poin</th><th>Selesai</th></tr></thead><tbody>
+            ${attempts.slice(0,10).map(a=>{
+                const q = a.quizzes || quizzes.find(qz => String(qz.id) === String(a.quiz_id)) || { title: '-' };
+                return `<tr><td>${q.title}</td><td>${a.score || 0}/${a.total_questions || 0}</td><td>${a.points_earned || 0}</td><td>${formatDate(a.completed_at)}</td></tr>`;
+            }).join('')}
+            </tbody></table></div>
+        </div>
+    `;
+    document.getElementById('user-progress-modal').style.display = 'flex';
+}
+
+function closeUserProgressModal(){ document.getElementById('user-progress-modal').style.display = 'none'; }
+
+async function saveQuizzes() {
+    const form = document.getElementById('quizzes-form');
+    const formData = new FormData(form);
+    const data = {
+        title: formData.get('title'),
+        duration: formData.get('duration') || null
+    };
+    try {
+        const imageFile = document.getElementById('quizzes-image-upload')?.files?.[0];
+        if (imageFile) {
+            try {
+                const uploadResult = await safeUpload('quizzes', imageFile);
+                data.image_url = uploadResult.url;
+            } catch (err) {
+                console.warn('Upload gambar kuis gagal');
+            }
+        }
+
+        if (currentEditingItem && currentEditingItem.id) {
+            await safePut('quizzes', currentEditingItem.id, data);
+            showNotification('Kuis berhasil diperbarui', 'success');
+        } else {
+            data.created_at = new Date().toISOString();
+            await safePost('quizzes', data);
+            showNotification('Kuis berhasil ditambahkan', 'success');
+        }
+        await loadAllData();
+        closeQuizzesModal();
+    } catch (err) {
+        console.error('Error saving quiz:', err);
+        showNotification('Gagal menyimpan kuis: ' + err.message, 'danger');
+    }
+}
+
+function saveQuestions() { showNotification('Simpan pertanyaan belum diimplementasikan', 'warning'); }
+function addOption() { showNotification('Tambah opsi belum diimplementasikan', 'warning'); }
+
+    </script>
+</body>
+</html>
