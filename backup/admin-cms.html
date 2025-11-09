@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin CMS - Aplikasi Pembelajaran</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f5f7fb; 
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            transition: all 0.3s;
+        }
+        .logo {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #4361ee11;
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        .nav-item i { 
+            margin-right: 12px; 
+            width: 20px; 
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Top Header */
+        .top-header {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .user-info h4 { margin: 0; color: #333; }
+        .user-info small { color: #666; }
+        
+        /* Content Area */
+        .content-wrapper {
+            padding: 30px;
+            flex: 1;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .page-header h2 { color: #333; font-size: 1.8rem; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card.success { border-left-color: var(--success); }
+        .stat-card.warning { border-left-color: var(--warning); }
+        .stat-card.info { border-left-color: var(--info); }
+        .stat-card h3 { color: #666; font-size: 0.9rem; margin-bottom: 10px; text-transform: uppercase; }
+        .stat-card .number { font-size: 2.5rem; font-weight: bold; color: var(--primary); margin-bottom: 5px; }
+        .stat-card.success .number { color: var(--success); }
+        .stat-card.warning .number { color: var(--warning); }
+        .stat-card.info .number { color: var(--info); }
+        .stat-card .trend { color: #28a745; font-size: 0.9rem; }
+        
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+            display: none;
+        }
+        .content-section.active { display: block; }
+        
+        .section-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+        }
+        .section-body { padding: 30px; }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        .table { 
+            width: 100%; 
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        .table th, .table td { 
+            padding: 15px 20px; 
+            text-align: left; 
+            border-bottom: 1px solid #eee; 
+        }
+        .table th { 
+            background: #f8f9fa; 
+            font-weight: 600; 
+            color: #555;
+            position: sticky;
+            top: 0;
+        }
+        .table tr:hover { background: #f8f9fa; }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .btn-sm { padding: 8px 16px; font-size: 0.8rem; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #555;
+            font-size: 0.9rem;
+        }
+        .form-control { 
+            width: 100%; 
+            padding: 12px 16px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-control:focus { 
+            outline: none; 
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        textarea.form-control { min-height: 120px; resize: vertical; }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+        .file-upload:hover { border-color: var(--primary); }
+        .file-upload i { font-size: 2rem; color: #666; margin-bottom: 10px; }
+        .file-input { display: none; }
+        .preview-image, .preview-video {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        .preview-video {
+            max-width: 300px;
+            max-height: 200px;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .badge-primary { background: #cce7ff; color: #004085; }
+        
+        /* Tabs */
+        .tabs { 
+            display: flex; 
+            border-bottom: 1px solid #eee; 
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        .tab { 
+            padding: 15px 25px; 
+            cursor: pointer; 
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .tab.active { 
+            border-bottom-color: var(--primary); 
+            color: var(--primary);
+            background: #f8f9fa;
+        }
+        .tab:hover { background: #f8f9fa; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body { padding: 30px; }
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        /* Course Cards */
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .course-card:hover { transform: translateY(-5px); }
+        .course-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        .course-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .course-content { padding: 25px; }
+        .course-title { 
+            font-size: 1.3rem; 
+            margin-bottom: 10px; 
+            color: #333;
+            line-height: 1.4;
+        }
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Activity List */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .activity-icon.success { background: var(--success); }
+        .activity-icon.warning { background: var(--warning); }
+        .activity-icon.info { background: var(--info); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { width: 80px; }
+            .sidebar .logo h1, .sidebar .nav-item span { display: none; }
+            .sidebar .nav-item { justify-content: center; padding: 15px; }
+            .sidebar .nav-item i { margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>🎓 EduCMS</h1>
+            <small>Panel Admin</small>
+        </div>
+        <nav>
+            <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#courses" class="nav-item" onclick="showSection('courses')">
+                <i class="fas fa-book"></i>
+                <span>Manajemen Kursus</span>
+            </a>
+            <a href="#categories" class="nav-item" onclick="showSection('categories')">
+                <i class="fas fa-tags"></i>
+                <span>Kategori</span>
+            </a>
+            <a href="#lessons" class="nav-item" onclick="showSection('lessons')">
+                <i class="fas fa-play-circle"></i>
+                <span>Pelajaran</span>
+            </a>
+            <a href="#users" class="nav-item" onclick="showSection('users')">
+                <i class="fas fa-users"></i>
+                <span>Manajemen User</span>
+            </a>
+            <a href="#enrollments" class="nav-item" onclick="showSection('enrollments')">
+                <i class="fas fa-user-graduate"></i>
+                <span>Pendaftaran</span>
+            </a>
+            <a href="#quizzes" class="nav-item" onclick="showSection('quizzes')">
+                <i class="fas fa-question-circle"></i>
+                <span>Kuis & Soal</span>
+            </a>
+            <a href="#assignments" class="nav-item" onclick="showSection('assignments')">
+                <i class="fas fa-tasks"></i>
+                <span>Tugas</span>
+            </a>
+            <a href="#reviews" class="nav-item" onclick="showSection('reviews')">
+                <i class="fas fa-star"></i>
+                <span>Ulasan</span>
+            </a>
+            <a href="#analytics" class="nav-item" onclick="showSection('analytics')">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Top Header dengan Profile Admin -->
+        <div class="top-header">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <small id="page-subtitle">Ringkasan dan statistik sistem</small>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="user-avatar">
+                    <!-- Avatar akan diisi oleh JavaScript -->
+                </div>
+                <div class="user-info">
+                    <h4 id="admin-name">Admin User</h4>
+                    <small id="admin-role">Super Administrator</small>
+                </div>
+                <button class="btn btn-outline" onclick="showProfileModal()">
+                    <i class="fas fa-user-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Kursus</h3>
+                        <div class="number" id="stat-courses">0</div>
+                        <div class="trend">+5 bulan ini</div>
+                    </div>
+                    <div class="stat-card success">
+                        <h3>User Terdaftar</h3>
+                        <div class="number" id="stat-users">0</div>
+                        <div class="trend">+45 minggu ini</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3>Pendaftaran Aktif</h3>
+                        <div class="number" id="stat-enrollments">0</div>
+                        <div class="trend">+12 hari ini</div>
+                    </div>
+                    <div class="stat-card info">
+                        <h3>Pendapatan</h3>
+                        <div class="number" id="stat-revenue">Rp 0</div>
+                        <div class="trend">+15% dari bulan lalu</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Quick Actions -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                    <!-- Aktivitas Terbaru -->
+                    <div class="content-section" style="display: block;">
+                        <div class="section-header">
+                            <h3><i class="fas fa-history"></i> Aktivitas Terbaru</h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="activity-list" id="recent-activities">
+                                <!-- Aktivitas akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="content-section" style="display: block;">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bolt"></i> Akses Cepat</h3>
+                        </div>
+                        <div class="section-body">
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <button class="btn btn-primary" onclick="showSection('courses'); showCourseModal();">
+                                    <i class="fas fa-plus"></i> Kursus Baru
+                                </button>
+                                <button class="btn btn-success" onclick="showSection('users'); showUserModal();">
+                                    <i class="fas fa-user-plus"></i> Tambah User
+                                </button>
+                                <button class="btn btn-warning" onclick="showSection('categories'); showCategoryModal();">
+                                    <i class="fas fa-tag"></i> Kelola Kategori
+                                </button>
+                                <button class="btn btn-info" onclick="showSection('analytics')">
+                                    <i class="fas fa-chart-line"></i> Lihat Laporan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div id="courses" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-book"></i> Manajemen Kursus</h3>
+                    <button class="btn btn-primary" onclick="showCourseModal()">
+                        <i class="fas fa-plus"></i> Tambah Kursus
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="tabs">
+                        <div class="tab active" onclick="showCourseTab('all')">Semua Kursus</div>
+                        <div class="tab" onclick="showCourseTab('published')">Published</div>
+                        <div class="tab" onclick="showCourseTab('draft')">Draft</div>
+                    </div>
+                    <div class="course-cards" id="courses-list">
+                        <!-- Daftar kursus akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categories" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-tags"></i> Manajemen Kategori</h3>
+                    <button class="btn btn-primary" onclick="showCategoryModal()">
+                        <i class="fas fa-plus"></i> Tambah Kategori
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Kategori</th>
+                                    <th>Deskripsi</th>
+                                    <th>Jumlah Kursus</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categories-table">
+                                <!-- Data kategori akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Section -->
+            <div id="lessons" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-play-circle"></i> Manajemen Pelajaran</h3>
+                    <button class="btn btn-primary" onclick="showLessonModal()">
+                        <i class="fas fa-plus"></i> Tambah Pelajaran
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Judul Pelajaran</th>
+                                    <th>Kursus</th>
+                                    <th>Durasi</th>
+                                    <th>Tipe</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lessons-table">
+                                <!-- Data pelajaran akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-users"></i> Manajemen User</h3>
+                    <button class="btn btn-primary" onclick="showUserModal()">
+                        <i class="fas fa-plus"></i> Tambah User
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama User</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table">
+                                <!-- Data user akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrollments Section -->
+            <div id="enrollments" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-graduate"></i> Data Pendaftaran</h3>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Kursus</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enrollments-table">
+                                <!-- Data pendaftaran akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes Section -->
+            <div id="quizzes" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-question-circle"></i> Kuis & Soal</h3>
+                    <button class="btn btn-primary" onclick="showQuizModal()">
+                        <i class="fas fa-plus"></i> Tambah Kuis
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Judul Kuis</th>
+                                    <th>Kursus</th>
+                                    <th>Jumlah Soal</th>
+                                    <th>Durasi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quizzes-table">
+                                <!-- Data kuis akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignments Section -->
+            <div id="assignments" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-tasks"></i> Manajemen Tugas</h3>
+                    <button class="btn btn-primary" onclick="showAssignmentModal()">
+                        <i class="fas fa-plus"></i> Tambah Tugas
+                    </button>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Judul Tugas</th>
+                                    <th>Kursus</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                    <th>Jumlah Submit</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assignments-table">
+                                <!-- Data tugas akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div id="reviews" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-star"></i> Ulasan & Rating</h3>
+                </div>
+                <div class="section-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Kursus</th>
+                                    <th>Rating</th>
+                                    <th>Ulasan</th>
+                                    <th>Tanggal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reviews-table">
+                                <!-- Data ulasan akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-chart-bar"></i> Analytics & Laporan</h3>
+                </div>
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Pengunjung</h3>
+                            <div class="number">1,245</div>
+                            <div class="trend">+23% dari bulan lalu</div>
+                        </div>
+                        <div class="stat-card success">
+                            <h3>Completion Rate</h3>
+                            <div class="number">78%</div>
+                            <div class="trend">+8% dari bulan lalu</div>
+                        </div>
+                        <div class="stat-card warning">
+                            <h3>Rata-rata Rating</h3>
+                            <div class="number">4.7</div>
+                            <div class="trend">+0.2 dari bulan lalu</div>
+                        </div>
+                        <div class="stat-card info">
+                            <h3>Active Users</h3>
+                            <div class="number">892</div>
+                            <div class="trend">+15% dari bulan lalu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-cog"></i> Pengaturan Sistem</h3>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Platform</label>
+                            <input type="text" class="form-control" value="EduCMS Learning Platform">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Admin</label>
+                            <input type="email" class="form-control" value="admin@educms.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Currency</label>
+                            <select class="form-control">
+                                <option>IDR (Rupiah)</option>
+                                <option>USD (Dollar)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Timezone</label>
+                            <select class="form-control">
+                                <option>Asia/Jakarta (WIB)</option>
+                                <option>Asia/Makassar (WITA)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Platform</label>
+                        <textarea class="form-control" rows="4">Platform pembelajaran online terbaik untuk semua kalangan</textarea>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-save"></i> Simpan Pengaturan
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Kursus -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="course-modal-title">Tambah Kursus Baru</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeCourseModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="course-form">
+                    <input type="hidden" id="course-id" name="id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Judul Kursus *</label>
+                            <input type="text" class="form-control" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-control" name="category_id" required>
+                                <option value="">Pilih Kategori</option>
+                                <!-- Options akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Level</label>
+                            <select class="form-control" name="level" required>
+                                <option value="pemula">Pemula</option>
+                                <option value="menengah">Menengah</option>
+                                <option value="lanjutan">Lanjutan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Harga (Rp)</label>
+                            <input type="number" class="form-control" name="price" min="0" step="1000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea class="form-control" name="description" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Thumbnail Kursus</label>
+                        <div class="file-upload" onclick="document.getElementById('thumbnail-upload').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Klik untuk upload thumbnail</p>
+                            <small>Format: JPG, PNG, GIF (Max 2MB)</small>
+                            <img id="thumbnail-preview" class="preview-image" alt="Preview">
+                        </div>
+                        <input type="file" id="thumbnail-upload" class="file-input" accept="image/*" onchange="previewThumbnail(this)">
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input type="checkbox" name="is_published"> Publikasikan kursus
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input type="checkbox" name="featured"> Tandai sebagai featured
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveCourse()">
+                    <i class="fas fa-save"></i> Simpan Kursus
+                </button>
+                <button class="btn btn-outline" onclick="closeCourseModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Pelajaran -->
+    <div id="lesson-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="lesson-modal-title">Tambah Pelajaran Baru</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeLessonModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="lesson-form">
+                    <input type="hidden" id="lesson-id" name="id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Judul Pelajaran *</label>
+                            <input type="text" class="form-control" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kursus</label>
+                            <select class="form-control" name="course_id" required>
+                                <option value="">Pilih Kursus</option>
+                                <!-- Options akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tipe Konten</label>
+                            <select class="form-control" name="type" required onchange="toggleLessonMedia(this.value)">
+                                <option value="video">Video</option>
+                                <option value="text">Teks</option>
+                                <option value="pdf">PDF</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Durasi (menit)</label>
+                            <input type="number" class="form-control" name="duration" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="lesson-content-group">
+                        <label class="form-label">Konten</label>
+                        <textarea class="form-control" name="content" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group" id="lesson-video-group">
+                        <label class="form-label">Video Pelajaran</label>
+                        <div class="file-upload" onclick="document.getElementById('video-upload').click()">
+                            <i class="fas fa-video"></i>
+                            <p>Klik untuk upload video</p>
+                            <small>Format: MP4, WebM (Max 50MB)</small>
+                            <video id="video-preview" class="preview-video" controls></video>
+                        </div>
+                        <input type="file" id="video-upload" class="file-input" accept="video/*" onchange="previewVideo(this)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <input type="checkbox" name="is_published"> Publikasikan pelajaran
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveLesson()">
+                    <i class="fas fa-save"></i> Simpan Pelajaran
+                </button>
+                <button class="btn btn-outline" onclick="closeLessonModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Kategori -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="category-modal-title">Tambah Kategori Baru</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeCategoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="category-form">
+                    <input type="hidden" id="category-id" name="id">
+                    <div class="form-group">
+                        <label class="form-label">Nama Kategori *</label>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea class="form-control" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <input type="checkbox" name="is_active" checked> Aktif
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveCategory()">
+                    <i class="fas fa-save"></i> Simpan Kategori
+                </button>
+                <button class="btn btn-outline" onclick="closeCategoryModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit User -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Tambah User Baru</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeUserModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="user-form">
+                    <input type="hidden" id="user-id" name="id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap *</label>
+                            <input type="text" class="form-control" name="full_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-control" name="role" required>
+                                <option value="student">Student</option>
+                                <option value="instructor">Instructor</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-control" name="status" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="password-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password">
+                        <small class="text-muted">Kosongkan jika tidak ingin mengubah password</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveUser()">
+                    <i class="fas fa-save"></i> Simpan User
+                </button>
+                <button class="btn btn-outline" onclick="closeUserModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Profile Admin -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profil Admin</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeProfileModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profile-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap *</label>
+                            <input type="text" class="form-control" name="full_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Foto Profil</label>
+                        <div class="file-upload" onclick="document.getElementById('avatar-upload').click()">
+                            <i class="fas fa-camera"></i>
+                            <p>Klik untuk upload foto profil</p>
+                            <img id="avatar-preview" class="preview-image" alt="Preview Avatar">
+                        </div>
+                        <input type="file" id="avatar-upload" class="file-input" accept="image/*" onchange="previewAvatar(this)">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nomor Telepon</label>
+                            <input type="tel" class="form-control" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-control" name="role" disabled>
+                                <option value="admin">Administrator</option>
+                                <option value="instructor">Instruktur</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveProfile()">
+                    <i class="fas fa-save"></i> Simpan Perubahan
+                </button>
+                <button class="btn btn-outline" onclick="closeProfileModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Apakah Anda yakin ingin menghapus item ini?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="confirm-delete-btn">
+                    <i class="fas fa-trash"></i> Ya, Hapus
+                </button>
+                <button class="btn btn-outline" onclick="closeConfirmModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Sample sesuai ERD
+        let adminData = {
+            id: 1,
+            full_name: "Ahmad Wijaya",
+            email: "ahmad@example.com",
+            role: "admin",
+            avatar_url: null,
+            phone: "+628123456789"
+        };
+
+        let courses = [];
+        let categories = [];
+        let users = [];
+        let enrollments = [];
+        let lessons = [];
+        let quizzes = [];
+        let assignments = [];
+        let reviews = [];
+
+        let currentEditingCourse = null;
+        let currentEditingLesson = null;
+        let currentEditingCategory = null;
+        let currentEditingUser = null;
+
+        // Inisialisasi data sample
+        function initializeSampleData() {
+            categories = [
+                { id: 1, name: "Pemrograman", description: "Kursus programming dan development", course_count: 5, is_active: true },
+                { id: 2, name: "Desain", description: "UI/UX dan graphic design", course_count: 3, is_active: true },
+                { id: 3, name: "Bisnis", description: "Entrepreneurship dan management", course_count: 2, is_active: true }
+            ];
+
+            courses = [
+                { 
+                    id: 1, 
+                    title: "Web Development Bootcamp", 
+                    description: "Belajar full-stack web development dari dasar", 
+                    category_id: 1,
+                    level: "pemula",
+                    price: 299000,
+                    thumbnail_url: null,
+                    is_published: true,
+                    featured: true,
+                    instructor_id: 1,
+                    created_at: "2024-01-15"
+                },
+                { 
+                    id: 2, 
+                    title: "UI/UX Design Mastery", 
+                    description: "Kuasai prinsip desain modern untuk aplikasi mobile dan web", 
+                    category_id: 2,
+                    level: "menengah",
+                    price: 399000,
+                    thumbnail_url: null,
+                    is_published: true,
+                    featured: false,
+                    instructor_id: 1,
+                    created_at: "2024-01-20"
+                }
+            ];
+
+            users = [
+                { id: 1, full_name: "Ahmad Wijaya", email: "ahmad@example.com", role: "admin", status: "active", created_at: "2024-01-01" },
+                { id: 2, full_name: "Budi Santoso", email: "budi@example.com", role: "instructor", status: "active", created_at: "2024-01-05" },
+                { id: 3, full_name: "Sari Dewi", email: "sari@example.com", role: "student", status: "active", created_at: "2024-01-10" }
+            ];
+
+            lessons = [
+                { id: 1, title: "Pengenalan HTML", course_id: 1, duration: "30 menit", type: "video", content: "", video_url: null, is_published: true },
+                { id: 2, title: "CSS Dasar", course_id: 1, duration: "45 menit", type: "video", content: "", video_url: null, is_published: true }
+            ];
+
+            quizzes = [
+                { id: 1, title: "Quiz HTML Dasar", course_id: 1, question_count: 10, duration: "30 menit", status: "published" }
+            ];
+
+            assignments = [
+                { id: 1, title: "Buat Website Portfolio", course_id: 1, deadline: "2024-02-15", status: "active", submission_count: 5 }
+            ];
+
+            reviews = [
+                { id: 1, user_name: "Sari Dewi", course_title: "Web Development Bootcamp", rating: 5, review: "Kursus yang sangat bagus!", date: "2024-01-25" }
+            ];
+
+            updateAdminProfile();
+            updateDashboardStats();
+            loadCoursesList();
+            loadCategoriesTable();
+            loadUsersTable();
+            loadLessonsTable();
+            loadQuizzesTable();
+            loadAssignmentsTable();
+            loadEnrollmentsTable();
+            loadReviewsTable();
+            loadRecentActivities();
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Update active nav
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update active content
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update page title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'courses': 'Manajemen Kursus',
+                'categories': 'Kategori Kursus',
+                'lessons': 'Manajemen Pelajaran',
+                'users': 'Manajemen User',
+                'enrollments': 'Data Pendaftaran',
+                'quizzes': 'Kuis & Soal',
+                'assignments': 'Tugas & Assignment',
+                'reviews': 'Ulasan & Rating',
+                'analytics': 'Analytics & Laporan',
+                'settings': 'Pengaturan Sistem'
+            };
+            
+            document.getElementById('page-title').textContent = titles[sectionId] || 'Dashboard';
+            document.getElementById('page-subtitle').textContent = 'Manajemen konten pembelajaran';
+        }
+
+        // Profile Management
+        function updateAdminProfile() {
+            document.getElementById('admin-name').textContent = adminData.full_name;
+            document.getElementById('admin-role').textContent = 'Administrator';
+            
+            const avatar = document.getElementById('user-avatar');
+            if (adminData.avatar_url) {
+                avatar.innerHTML = `<img src="${adminData.avatar_url}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+            } else {
+                const initials = adminData.full_name.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatar.textContent = initials;
+            }
+        }
+
+        function showProfileModal() {
+            const form = document.getElementById('profile-form');
+            form.full_name.value = adminData.full_name;
+            form.email.value = adminData.email;
+            form.phone.value = adminData.phone;
+            form.role.value = adminData.role;
+            
+            if (adminData.avatar_url) {
+                document.getElementById('avatar-preview').src = adminData.avatar_url;
+                document.getElementById('avatar-preview').style.display = 'block';
+            }
+            
+            document.getElementById('profile-modal').style.display = 'flex';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function saveProfile() {
+            const form = document.getElementById('profile-form');
+            adminData.full_name = form.full_name.value;
+            adminData.email = form.email.value;
+            adminData.phone = form.phone.value;
+            
+            updateAdminProfile();
+            closeProfileModal();
+            showNotification('Profil berhasil diperbarui!', 'success');
+        }
+
+        // Course Management
+        function showCourseModal(courseId = null) {
+            const modal = document.getElementById('course-modal');
+            const form = document.getElementById('course-form');
+            const title = document.getElementById('course-modal-title');
+            
+            // Isi dropdown kategori
+            const categorySelect = document.querySelector('#course-form select[name="category_id"]');
+            categorySelect.innerHTML = '<option value="">Pilih Kategori</option>' +
+                categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+            
+            if (courseId) {
+                // Edit mode
+                currentEditingCourse = courses.find(c => c.id === courseId);
+                if (currentEditingCourse) {
+                    title.textContent = 'Edit Kursus';
+                    form.title.value = currentEditingCourse.title;
+                    form.description.value = currentEditingCourse.description;
+                    form.category_id.value = currentEditingCourse.category_id;
+                    form.level.value = currentEditingCourse.level;
+                    form.price.value = currentEditingCourse.price;
+                    form.is_published.checked = currentEditingCourse.is_published;
+                    form.featured.checked = currentEditingCourse.featured;
+                    document.getElementById('course-id').value = currentEditingCourse.id;
+                    
+                    if (currentEditingCourse.thumbnail_url) {
+                        document.getElementById('thumbnail-preview').src = currentEditingCourse.thumbnail_url;
+                        document.getElementById('thumbnail-preview').style.display = 'block';
+                    }
+                }
+            } else {
+                // Add mode
+                title.textContent = 'Tambah Kursus Baru';
+                form.reset();
+                document.getElementById('thumbnail-preview').style.display = 'none';
+                currentEditingCourse = null;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeCourseModal() {
+            document.getElementById('course-modal').style.display = 'none';
+            document.getElementById('course-form').reset();
+            document.getElementById('thumbnail-preview').style.display = 'none';
+            currentEditingCourse = null;
+        }
+
+        function previewThumbnail(input) {
+            const preview = document.getElementById('thumbnail-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function previewAvatar(input) {
+            const preview = document.getElementById('avatar-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function saveCourse() {
+            const form = document.getElementById('course-form');
+            const formData = new FormData(form);
+            const thumbnailFile = document.getElementById('thumbnail-upload').files[0];
+            
+            const saveCourseData = (thumbnailUrl = null) => {
+                const courseData = {
+                    id: currentEditingCourse ? currentEditingCourse.id : courses.length + 1,
+                    title: form.title.value,
+                    description: form.description.value,
+                    category_id: parseInt(form.category_id.value),
+                    level: form.level.value,
+                    price: parseInt(form.price.value) || 0,
+                    thumbnail_url: thumbnailUrl,
+                    is_published: form.is_published.checked,
+                    featured: form.featured.checked,
+                    instructor_id: adminData.id,
+                    created_at: currentEditingCourse ? currentEditingCourse.created_at : new Date().toISOString().split('T')[0]
+                };
+                
+                if (currentEditingCourse) {
+                    // Update existing course
+                    const index = courses.findIndex(c => c.id === currentEditingCourse.id);
+                    courses[index] = courseData;
+                    showNotification('Kursus berhasil diperbarui!', 'success');
+                } else {
+                    // Add new course
+                    courses.push(courseData);
+                    showNotification('Kursus berhasil ditambahkan!', 'success');
+                }
+                
+                loadCoursesList();
+                updateDashboardStats();
+                closeCourseModal();
+            };
+            
+            if (thumbnailFile) {
+                // Simulasi upload gambar
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveCourseData(e.target.result);
+                };
+                reader.readAsDataURL(thumbnailFile);
+            } else if (currentEditingCourse && currentEditingCourse.thumbnail_url) {
+                // Keep existing thumbnail when editing
+                saveCourseData(currentEditingCourse.thumbnail_url);
+            } else {
+                saveCourseData(); // Save without thumbnail
+            }
+        }
+
+        function editCourse(courseId) {
+            showCourseModal(courseId);
+        }
+
+        function deleteCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                showConfirmModal(
+                    `Apakah Anda yakin ingin menghapus kursus "${course.title}"?`,
+                    () => {
+                        courses = courses.filter(c => c.id !== courseId);
+                        loadCoursesList();
+                        updateDashboardStats();
+                        showNotification('Kursus berhasil dihapus!', 'success');
+                    }
+                );
+            }
+        }
+
+        function showCourseTab(tab) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter courses based on tab
+            let filteredCourses = courses;
+            if (tab === 'published') {
+                filteredCourses = courses.filter(c => c.is_published);
+            } else if (tab === 'draft') {
+                filteredCourses = courses.filter(c => !c.is_published);
+            }
+            
+            loadCoursesList(filteredCourses);
+        }
+
+        function loadCoursesList(coursesToShow = courses) {
+            const container = document.getElementById('courses-list');
+            container.innerHTML = coursesToShow.map(course => {
+                const category = categories.find(cat => cat.id === course.category_id);
+                return `
+                    <div class="course-card">
+                        <div class="course-thumbnail">
+                            ${course.thumbnail_url ? 
+                                `<img src="${course.thumbnail_url}" alt="${course.title}">` : 
+                                `<i class="fas fa-book"></i>`
+                            }
+                        </div>
+                        <div class="course-content">
+                            <h4 class="course-title">${course.title}</h4>
+                            <p>${course.description}</p>
+                            <div class="course-meta">
+                                <span class="badge ${course.level === 'pemula' ? 'badge-success' : course.level === 'menengah' ? 'badge-warning' : 'badge-danger'}">
+                                    ${course.level}
+                                </span>
+                                <span><strong>Rp ${course.price.toLocaleString()}</strong></span>
+                            </div>
+                            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                                <button class="btn btn-outline btn-sm" onclick="editCourse(${course.id})">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(${course.id})">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Category Management
+        function showCategoryModal(categoryId = null) {
+            const modal = document.getElementById('category-modal');
+            const form = document.getElementById('category-form');
+            const title = document.getElementById('category-modal-title');
+            
+            if (categoryId) {
+                // Edit mode
+                currentEditingCategory = categories.find(c => c.id === categoryId);
+                if (currentEditingCategory) {
+                    title.textContent = 'Edit Kategori';
+                    form.name.value = currentEditingCategory.name;
+                    form.description.value = currentEditingCategory.description;
+                    form.is_active.checked = currentEditingCategory.is_active;
+                    document.getElementById('category-id').value = currentEditingCategory.id;
+                }
+            } else {
+                // Add mode
+                title.textContent = 'Tambah Kategori Baru';
+                form.reset();
+                currentEditingCategory = null;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('category-modal').style.display = 'none';
+            document.getElementById('category-form').reset();
+            currentEditingCategory = null;
+        }
+
+        function saveCategory() {
+            const form = document.getElementById('category-form');
+            
+            const categoryData = {
+                id: currentEditingCategory ? currentEditingCategory.id : categories.length + 1,
+                name: form.name.value,
+                description: form.description.value,
+                is_active: form.is_active.checked,
+                course_count: currentEditingCategory ? currentEditingCategory.course_count : 0
+            };
+            
+            if (currentEditingCategory) {
+                // Update existing category
+                const index = categories.findIndex(c => c.id === currentEditingCategory.id);
+                categories[index] = categoryData;
+                showNotification('Kategori berhasil diperbarui!', 'success');
+            } else {
+                // Add new category
+                categories.push(categoryData);
+                showNotification('Kategori berhasil ditambahkan!', 'success');
+            }
+            
+            loadCategoriesTable();
+            closeCategoryModal();
+        }
+
+        function editCategory(categoryId) {
+            showCategoryModal(categoryId);
+        }
+
+        function deleteCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (category) {
+                showConfirmModal(
+                    `Apakah Anda yakin ingin menghapus kategori "${category.name}"?`,
+                    () => {
+                        categories = categories.filter(c => c.id !== categoryId);
+                        loadCategoriesTable();
+                        showNotification('Kategori berhasil dihapus!', 'success');
+                    }
+                );
+            }
+        }
+
+        function loadCategoriesTable() {
+            const tbody = document.getElementById('categories-table');
+            tbody.innerHTML = categories.map(cat => `
+                <tr>
+                    <td><strong>${cat.name}</strong></td>
+                    <td>${cat.description}</td>
+                    <td>${cat.course_count} kursus</td>
+                    <td><span class="badge ${cat.is_active ? 'badge-success' : 'badge-danger'}">${cat.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="editCategory(${cat.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteCategory(${cat.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // User Management
+        function showUserModal(userId = null) {
+            const modal = document.getElementById('user-modal');
+            const form = document.getElementById('user-form');
+            const title = document.getElementById('user-modal-title');
+            
+            if (userId) {
+                // Edit mode
+                currentEditingUser = users.find(u => u.id === userId);
+                if (currentEditingUser) {
+                    title.textContent = 'Edit User';
+                    form.full_name.value = currentEditingUser.full_name;
+                    form.email.value = currentEditingUser.email;
+                    form.role.value = currentEditingUser.role;
+                    form.status.value = currentEditingUser.status;
+                    document.getElementById('user-id').value = currentEditingUser.id;
+                }
+            } else {
+                // Add mode
+                title.textContent = 'Tambah User Baru';
+                form.reset();
+                currentEditingUser = null;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeUserModal() {
+            document.getElementById('user-modal').style.display = 'none';
+            document.getElementById('user-form').reset();
+            currentEditingUser = null;
+        }
+
+        function saveUser() {
+            const form = document.getElementById('user-form');
+            
+            const userData = {
+                id: currentEditingUser ? currentEditingUser.id : users.length + 1,
+                full_name: form.full_name.value,
+                email: form.email.value,
+                role: form.role.value,
+                status: form.status.value,
+                created_at: currentEditingUser ? currentEditingUser.created_at : new Date().toISOString().split('T')[0]
+            };
+            
+            if (currentEditingUser) {
+                // Update existing user
+                const index = users.findIndex(u => u.id === currentEditingUser.id);
+                users[index] = userData;
+                showNotification('User berhasil diperbarui!', 'success');
+            } else {
+                // Add new user
+                users.push(userData);
+                showNotification('User berhasil ditambahkan!', 'success');
+            }
+            
+            loadUsersTable();
+            updateDashboardStats();
+            closeUserModal();
+        }
+
+        function editUser(userId) {
+            showUserModal(userId);
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                showConfirmModal(
+                    `Apakah Anda yakin ingin menghapus user "${user.full_name}"?`,
+                    () => {
+                        users = users.filter(u => u.id !== userId);
+                        loadUsersTable();
+                        updateDashboardStats();
+                        showNotification('User berhasil dihapus!', 'success');
+                    }
+                );
+            }
+        }
+
+        function loadUsersTable() {
+            const tbody = document.getElementById('users-table');
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td><strong>${user.full_name}</strong></td>
+                    <td>${user.email}</td>
+                    <td><span class="badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'instructor' ? 'badge-warning' : 'badge-info'}">${user.role}</span></td>
+                    <td><span class="badge ${user.status === 'active' ? 'badge-success' : 'badge-danger'}">${user.status}</span></td>
+                    <td>${user.created_at}</td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="editUser(${user.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteUser(${user.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Lesson Management
+        function showLessonModal(lessonId = null) {
+            const modal = document.getElementById('lesson-modal');
+            const form = document.getElementById('lesson-form');
+            const title = document.getElementById('lesson-modal-title');
+            
+            // Isi dropdown kursus
+            const courseSelect = document.querySelector('#lesson-form select[name="course_id"]');
+            courseSelect.innerHTML = '<option value="">Pilih Kursus</option>' +
+                courses.map(course => `<option value="${course.id}">${course.title}</option>`).join('');
+            
+            if (lessonId) {
+                // Edit mode
+                currentEditingLesson = lessons.find(l => l.id === lessonId);
+                if (currentEditingLesson) {
+                    title.textContent = 'Edit Pelajaran';
+                    form.title.value = currentEditingLesson.title;
+                    form.course_id.value = currentEditingLesson.course_id;
+                    form.type.value = currentEditingLesson.type;
+                    form.duration.value = currentEditingLesson.duration;
+                    form.content.value = currentEditingLesson.content;
+                    form.is_published.checked = currentEditingLesson.is_published;
+                    document.getElementById('lesson-id').value = currentEditingLesson.id;
+                    
+                    toggleLessonMedia(currentEditingLesson.type);
+                    
+                    if (currentEditingLesson.video_url) {
+                        document.getElementById('video-preview').src = currentEditingLesson.video_url;
+                        document.getElementById('video-preview').style.display = 'block';
+                    }
+                }
+            } else {
+                // Add mode
+                title.textContent = 'Tambah Pelajaran Baru';
+                form.reset();
+                document.getElementById('video-preview').style.display = 'none';
+                currentEditingLesson = null;
+                toggleLessonMedia('video');
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeLessonModal() {
+            document.getElementById('lesson-modal').style.display = 'none';
+            document.getElementById('lesson-form').reset();
+            document.getElementById('video-preview').style.display = 'none';
+            currentEditingLesson = null;
+        }
+
+        function toggleLessonMedia(type) {
+            const videoGroup = document.getElementById('lesson-video-group');
+            const contentGroup = document.getElementById('lesson-content-group');
+            
+            if (type === 'video') {
+                videoGroup.style.display = 'block';
+                contentGroup.style.display = 'none';
+            } else {
+                videoGroup.style.display = 'none';
+                contentGroup.style.display = 'block';
+            }
+        }
+
+        function previewVideo(input) {
+            const preview = document.getElementById('video-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function saveLesson() {
+            const form = document.getElementById('lesson-form');
+            const videoFile = document.getElementById('video-upload').files[0];
+            
+            const saveLessonData = (videoUrl = null) => {
+                const lessonData = {
+                    id: currentEditingLesson ? currentEditingLesson.id : lessons.length + 1,
+                    title: form.title.value,
+                    course_id: parseInt(form.course_id.value),
+                    duration: form.duration.value,
+                    type: form.type.value,
+                    content: form.content.value,
+                    video_url: videoUrl,
+                    is_published: form.is_published.checked
+                };
+                
+                if (currentEditingLesson) {
+                    // Update existing lesson
+                    const index = lessons.findIndex(l => l.id === currentEditingLesson.id);
+                    lessons[index] = lessonData;
+                    showNotification('Pelajaran berhasil diperbarui!', 'success');
+                } else {
+                    // Add new lesson
+                    lessons.push(lessonData);
+                    showNotification('Pelajaran berhasil ditambahkan!', 'success');
+                }
+                
+                loadLessonsTable();
+                closeLessonModal();
+            };
+            
+            if (videoFile) {
+                // Simulasi upload video
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveLessonData(e.target.result);
+                };
+                reader.readAsDataURL(videoFile);
+            } else if (currentEditingLesson && currentEditingLesson.video_url) {
+                // Keep existing video when editing
+                saveLessonData(currentEditingLesson.video_url);
+            } else {
+                saveLessonData(); // Save without video
+            }
+        }
+
+        function editLesson(lessonId) {
+            showLessonModal(lessonId);
+        }
+
+        function deleteLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (lesson) {
+                showConfirmModal(
+                    `Apakah Anda yakin ingin menghapus pelajaran "${lesson.title}"?`,
+                    () => {
+                        lessons = lessons.filter(l => l.id !== lessonId);
+                        loadLessonsTable();
+                        showNotification('Pelajaran berhasil dihapus!', 'success');
+                    }
+                );
+            }
+        }
+
+        function loadLessonsTable() {
+            const tbody = document.getElementById('lessons-table');
+            tbody.innerHTML = lessons.map(lesson => {
+                const course = courses.find(c => c.id === lesson.course_id);
+                return `
+                    <tr>
+                        <td><strong>${lesson.title}</strong></td>
+                        <td>${course ? course.title : 'Unknown'}</td>
+                        <td>${lesson.duration}</td>
+                        <td><span class="badge badge-info">${lesson.type}</span></td>
+                        <td><span class="badge ${lesson.is_published ? 'badge-success' : 'badge-warning'}">${lesson.is_published ? 'Published' : 'Draft'}</span></td>
+                        <td>
+                            <button class="btn btn-outline btn-sm" onclick="editLesson(${lesson.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteLesson(${lesson.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadQuizzesTable() {
+            const tbody = document.getElementById('quizzes-table');
+            tbody.innerHTML = quizzes.map(quiz => {
+                const course = courses.find(c => c.id === quiz.course_id);
+                return `
+                    <tr>
+                        <td><strong>${quiz.title}</strong></td>
+                        <td>${course ? course.title : 'Unknown'}</td>
+                        <td>${quiz.question_count} soal</td>
+                        <td>${quiz.duration}</td>
+                        <td><span class="badge badge-success">${quiz.status}</span></td>
+                        <td>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadAssignmentsTable() {
+            const tbody = document.getElementById('assignments-table');
+            tbody.innerHTML = assignments.map(assignment => {
+                const course = courses.find(c => c.id === assignment.course_id);
+                return `
+                    <tr>
+                        <td><strong>${assignment.title}</strong></td>
+                        <td>${course ? course.title : 'Unknown'}</td>
+                        <td>${assignment.deadline}</td>
+                        <td><span class="badge badge-success">${assignment.status}</span></td>
+                        <td>${assignment.submission_count} submissions</td>
+                        <td>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadEnrollmentsTable() {
+            const tbody = document.getElementById('enrollments-table');
+            tbody.innerHTML = `
+                <tr>
+                    <td><strong>Sari Dewi</strong></td>
+                    <td>Web Development Bootcamp</td>
+                    <td>2024-01-20</td>
+                    <td><span class="badge badge-success">Aktif</span></td>
+                    <td>65%</td>
+                    <td>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function loadReviewsTable() {
+            const tbody = document.getElementById('reviews-table');
+            tbody.innerHTML = reviews.map(review => `
+                <tr>
+                    <td><strong>${review.user_name}</strong></td>
+                    <td>${review.course_title}</td>
+                    <td>
+                        <span style="color: #ffc107;">
+                            ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+                        </span>
+                    </td>
+                    <td>${review.review}</td>
+                    <td>${review.date}</td>
+                    <td>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadRecentActivities() {
+            const container = document.getElementById('recent-activities');
+            const activities = [
+                { icon: 'fas fa-book', type: 'success', text: 'Kursus baru "Web Development Bootcamp" ditambahkan', time: '5 menit lalu' },
+                { icon: 'fas fa-user', type: 'info', text: 'User baru "Budi Santoso" terdaftar', time: '1 jam lalu' },
+                { icon: 'fas fa-play-circle', type: 'warning', text: 'Pelajaran "CSS Dasar" dipublikasikan', time: '2 jam lalu' },
+                { icon: 'fas fa-star', type: 'success', text: 'Rating 5 bintang untuk kursus Web Development', time: '3 jam lalu' }
+            ];
+            
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon ${activity.type}">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500;">${activity.text}</div>
+                        <small style="color: #666;">${activity.time}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('stat-courses').textContent = courses.length;
+            document.getElementById('stat-users').textContent = users.length;
+            document.getElementById('stat-enrollments').textContent = enrollments.length;
+            document.getElementById('stat-revenue').textContent = 'Rp ' + 
+                courses.reduce((sum, course) => sum + course.price, 0).toLocaleString();
+        }
+
+        // Modal Konfirmasi
+        function showConfirmModal(message, onConfirm) {
+            document.getElementById('confirm-message').textContent = message;
+            const confirmBtn = document.getElementById('confirm-delete-btn');
+            confirmBtn.onclick = function() {
+                onConfirm();
+                closeConfirmModal();
+            };
+            document.getElementById('confirm-modal').style.display = 'flex';
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').style.display = 'none';
+        }
+
+        function showNotification(message, type = 'info') {
+            // Buat notifikasi sederhana
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'warning' ? '#ffc107' : type === 'danger' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 1001;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'warning' ? 'exclamation-triangle' : type === 'danger' ? 'times' : 'info'}-circle"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Inisialisasi saat page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSampleData();
+            
+            // Tambahkan CSS animation untuk notifikasi
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+    <script src="app.js"></script>
+
+</body>
+</html>

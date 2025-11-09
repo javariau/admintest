@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin - Time Track</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --primary: #7b61ff;
+      --bg1: #0f172a;
+      /* slate-900 */
+      --bg2: #0b1220;
+      /* slate-950 */
+      --card-bg: rgba(15, 23, 42, 0.55);
+      /* kaca gelap sedikit lebih terang */
+      --card-border: rgba(255, 255, 255, 0.25);
+      --text: #ffffff;
+      --muted: #d1d5db;
+      --accent: #b6a6ff;
+      --btn: #ffffff;
+      /* tombol putih */
+      --btn-hover: #f3f4f6;
+      --text-strong: #ffffff;
+      --muted-strong: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      /* Background gradient yang konsisten; logo akan ditampilkan di kartu */
+      background:
+        linear-gradient(180deg, rgba(6, 26, 102, 0.395), rgba(0, 34, 118, 0.35)),
+        linear-gradient(180deg, #1f2a44 0%, #a2abbe 50%, #0b1020 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Overlay untuk fokus area kartu */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60vw 40vw at 50% 30%, rgba(1, 23, 39, 0.458), transparent 65%);
+      pointer-events: none;
+    }
+
+    .container-wrap {
+      width: 100%;
+      max-width: 920px;
+      padding: 24px;
+    }
+
+    .login-card {
+      position: relative;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 32px 28px;
+      border-radius: 14px;
+      box-shadow: 0 40px 120px rgba(17, 140, 222, 0.526);
+      backdrop-filter: blur(20px);
+      color: #fffdfd;
+    }
+
+    /* highlight halus di belakang form */
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: 14% 8% auto 8%;
+      height: 120px;
+      border-radius: 28px;
+      background: radial-gradient(120px 80px at 50% 50%, rgb(194, 186, 186), transparent 65%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .login-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      margin: 8px 0 24px;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(199, 21, 21, 0.45);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: rgba(255, 255, 255, 0.98);
+    }
+
+    .input-wrap i {
+      display: none;
+    }
+
+    .form-control {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 1);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+      padding: 10px 4px;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .form-control:focus {
+      border-bottom-color: #ffffff;
+    }
+
+    .toggle-pass {
+      cursor: pointer;
+      color: rgba(255, 255, 255, 1);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 2px 18px;
+    }
+
+    .row-between label {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 14px;
+    }
+
+    .row-between a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--btn);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .text-center {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: absolute;
+      top: -36px;
+      left: 18px;
+      font-weight: 800;
+      letter-spacing: .6px;
+    }
+
+    .brand i {
+      color: #fff;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 0 1px rgba(249, 249, 249, 0.908) inset;
+    }
+
+    .alt-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .alt {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgb(2, 27, 171);
+      color: #ffffff;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .alt:hover {
+      border-color: rgba(213, 6, 6, 0.45);
+      color: #840a0a;
+    }
+
+    /* Responsive: tablet & phone */
+    @media (max-width: 768px) {
+      .login-card {
+        max-width: 92vw;
+        padding: 24px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container-wrap {
+        padding: 12px;
+      }
+
+      .brand {
+        top: -12px;
+        left: 12px;
+        font-size: 12px;
+      }
+
+      .row-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .btn {
+        font-size: 15px;
+      }
+    }
+
+    /* ===== Dark Mode Overrides (menyesuaikan dengan dashboard) ===== */
+    /* Untuk konsistensi, saat dark-mode dari dashboard aktif tetap gunakan tema malam ini */
+    .dark-mode body {
+      color: #fff;
+    }
+
+    .dark-mode .login-card {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .dark-mode .login-title {
+      color: #fff;
+    }
+
+    .dark-mode .form-label,
+    .dark-mode .input-wrap i,
+    .dark-mode .toggle-pass,
+    .dark-mode .row-between label,
+    .dark-mode .brand {
+      color: #fff;
+    }
+
+    .dark-mode .form-control {
+      color: #fff;
+    }
+
+    .dark-mode .input-wrap {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(9, 6, 170, 0.882);
+    }
+
+    .dark-mode .alt {
+      color: #e5e7eb;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .dark-mode .btn {
+      background: #830f0f6b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container-wrap">
+    <div class="login-card">
+      <span class="brand">
+        <img src="./Logo-Timetrack-removebg-preview(1).png" alt="Time Track"
+          onerror="this.style.display='none';document.getElementById('tt-login-fallback').style.display='inline'">
+        <span id="tt-login-fallback" style="display:none">Time Track</span>
+      </span>
+      <div class="login-title">Login</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email / Username</label>
+          <div class="input-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="text" id="login-username" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
+            <i class="fa-regular fa-eye toggle-pass" id="toggle-pass" title="Tampilkan"></i>
+          </div>
+        </div>
+        <div class="row-between">
+          <label><input type="checkbox" id="remember-me"> Ingat saya</label>
+          <a href="#" id="forgot-link">Lupa password?</a>
+        </div>
+        <button type="submit" class="btn"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+      </form>
+      <div class="alt-row">
+        <div class="alt" onclick="oauthSignIn('google')"><i class="fa-brands fa-google"></i> Google</div>
+        <div class="alt" onclick="oauthSignIn('facebook')"><i class="fa-brands fa-facebook"></i> Facebook</div>
+      </div>
+      <p class="text-center">Belum punya akun? <a href="register.html" class="link">Daftar</a></p>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    // Sinkronkan tema dari localStorage agar warna login sesuai dashboard
+    (function () {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.body.classList.toggle('dark-mode', savedTheme === 'dark');
+    })();
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login gagal');
+
+        // Simpan session hanya objek admin agar header UI menampilkan nama/email yang benar
+        localStorage.setItem('adminSession', JSON.stringify(data.admin));
+        if (document.getElementById('remember-me').checked) {
+          localStorage.setItem('rememberUsername', username);
+        } else {
+          localStorage.removeItem('rememberUsername');
+        }
+        window.location.href = 'index.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    // Toggle password visibility
+    const passInput = document.getElementById('login-password');
+    const toggle = document.getElementById('toggle-pass');
+    toggle.addEventListener('click', () => {
+      const isPwd = passInput.type === 'password';
+      passInput.type = isPwd ? 'text' : 'password';
+      toggle.classList.toggle('fa-eye');
+      toggle.classList.toggle('fa-eye-slash');
+      toggle.title = isPwd ? 'Sembunyikan' : 'Tampilkan';
+    });
+
+    // Autofill remembered username
+    const remembered = localStorage.getItem('rememberUsername');
+    if (remembered) {
+      document.getElementById('login-username').value = remembered;
+      document.getElementById('remember-me').checked = true;
+    }
+
+    // Placeholder handler for forgot password
+    document.getElementById('forgot-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Silakan hubungi admin untuk reset password.');
+    });
+  </script>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+    const SUPABASE_URL = 'https://vbxwnuahsljkvpfrkfcd.supabase.co'
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZieHdudWFoc2xqa3ZwZnJrZmNkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MTczNTc4NiwiZXhwIjoyMDc3MzExNzg2fQ.pB08EhmPqcdPDCYNpnBJO2JQMX0-1HY-FbqtR7Finps'
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+    // Expose OAuth sign-in to window for inline handlers
+    window.oauthSignIn = async function (provider) {
+      try {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo: window.location.origin + '/index.html' }
+        })
+        if (error) throw error
+        // Redirect handled by Supabase
+      } catch (err) {
+        alert('OAuth gagal: ' + (err?.message || err))
+      }
+    }
+  </script>
+</body>
+
+</html>
