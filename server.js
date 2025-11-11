@@ -41,10 +41,13 @@ app.get('/api/categories', async (req, res) => {
 
 app.post('/api/categories', async (req, res) => { 
   try { 
+<<<<<<< HEAD
     // Kunci pembuatan kategori dari dashboard: hindari auto-increment ID baru
     return res.status(403).json({ 
       error: 'Kategori dikunci: pembuatan kategori baru dari dashboard dinonaktifkan. Gunakan ID tetap 2, 3, atau 4.'
     });
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     const { name } = req.body; 
     // Basic validation to avoid 500
     if (!name || String(name).trim() === '') {
@@ -183,12 +186,16 @@ app.get('/api/materi', async (req, res) => {
     }
     const { data, error } = await supabase.from('materi').select('*'); 
     if (error) throw error; 
+<<<<<<< HEAD
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
     const mapped = (data || []).map(item => ({
       ...item,
       video_thumbnail_url: item?.video_thumbnail_url || item?.image_url || placeholderThumb
     }));
     res.json(mapped); 
+=======
+    res.json(data); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } catch (err) { 
     res.status(500).json({ message: err.message }); 
   } 
@@ -197,6 +204,7 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
 app.post('/api/materi', async (req, res) => { 
   try { 
     const body = req.body; 
+<<<<<<< HEAD
     // Normalisasi URL Supabase untuk video/audio agar menggunakan object/public dan bucket 'cms'
     function normalizeSupabaseMediaUrl(url) {
       if (!url || typeof url !== 'string') return url;
@@ -219,10 +227,13 @@ app.post('/api/materi', async (req, res) => {
     // Jangan tulis video_thumbnail_url ke DB bila kolom tidak ada; hanya kirim di respons
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
     const resolvedThumb = body.video_thumbnail_url || body.image_url || placeholderThumb;
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     // Validasi minimal agar tidak 500
     if (!body.title) {
       return res.status(400).json({ error: 'Title is required' });
     }
+<<<<<<< HEAD
     // Validasi category_id: jika kosong, balas 400 (DB tampak mewajibkan NOT NULL)
     if (body.category_id === undefined || body.category_id === null || String(body.category_id).trim() === '') {
       return res.status(400).json({ error: 'category_id is required' });
@@ -236,6 +247,11 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
     const allowedCategories = [2, 3, 4];
     if (!allowedCategories.includes(Number(body.category_id))) {
       return res.status(400).json({ error: 'Invalid category_id. Allowed: 2, 3, 4' });
+=======
+    // Izinkan category_id kosong -> set null agar tidak 400
+    if (body.category_id === undefined || body.category_id === null || String(body.category_id).trim() === '') {
+      body.category_id = null;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     }
     // Pastikan tabel ada
     try {
@@ -257,6 +273,7 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
         await supabase.rpc('exec_sql', { query: createSQL });
       }
     } catch (e) { console.log('⚠️ materi ensure/create failed:', e.message || e); }
+<<<<<<< HEAD
     // Try inserting with video_thumbnail_url if column exists; fall back if undefined column
     let { data, error } = await supabase.from('materi').insert([{ 
       ...body, 
@@ -277,6 +294,11 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
     // Pastikan respons menyertakan thumbnail
     out.video_thumbnail_url = out.video_thumbnail_url || out.image_url || resolvedThumb;
     res.json(out); 
+=======
+    const { data, error } = await supabase.from('materi').insert([body]).select(); 
+    if (error) throw error; 
+    res.json((Array.isArray(data) && data[0]) || body); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } catch (err) { 
     res.status(500).json({ message: err.message }); 
   } 
@@ -290,6 +312,7 @@ app.put('/api/materi/:id', async (req, res) => {
     if (!body.title) {
       return res.status(400).json({ error: 'Title is required' });
     }
+<<<<<<< HEAD
     // Jika category_id kosong saat update, hapus dari payload agar tidak melanggar NOT NULL
     if (body.category_id !== undefined && (body.category_id === null || String(body.category_id).trim() === '')) {
       delete body.category_id;
@@ -305,6 +328,11 @@ app.put('/api/materi/:id', async (req, res) => {
       if (!allowedCategories.includes(cidNum)) {
         return res.status(400).json({ error: 'Invalid category_id. Allowed: 2, 3, 4' });
       }
+=======
+    // Izinkan category_id kosong -> set null
+    if (body.category_id !== undefined && (body.category_id === null || String(body.category_id).trim() === '')) {
+      body.category_id = null;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     }
     // Pastikan tabel ada
     try {
@@ -328,10 +356,14 @@ app.put('/api/materi/:id', async (req, res) => {
     } catch (e) { console.log('⚠️ materi ensure/create failed:', e.message || e); }
     const { data, error } = await supabase.from('materi').update(body).eq('id', id).select(); 
     if (error) throw error; 
+<<<<<<< HEAD
     const out = (Array.isArray(data) && data[0]) || body;
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
     out.video_thumbnail_url = out.video_thumbnail_url || out.image_url || placeholderThumb;
     res.json(out); 
+=======
+    res.json((Array.isArray(data) && data[0]) || body); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } catch (err) { 
     res.status(500).json({ message: err.message }); 
   } 
@@ -339,6 +371,7 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
 
 app.delete('/api/materi/:id', async (req, res) => { 
   try { 
+<<<<<<< HEAD
     const { id } = req.params;
 
     // Validasi ID (dukung numeric dan UUID sebagai string)
@@ -354,6 +387,13 @@ app.delete('/api/materi/:id', async (req, res) => {
     try {
       materiExists = await ensureTableExists('materi');
       if (!materiExists) {
+=======
+    const { id } = req.params; 
+    // Pastikan tabel ada
+    try {
+      const exists = await ensureTableExists('materi');
+      if (!exists) {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         const createSQL = `
           CREATE TABLE IF NOT EXISTS materi (
             id SERIAL PRIMARY KEY,
@@ -368,6 +408,7 @@ app.delete('/api/materi/:id', async (req, res) => {
           );
         `;
         await supabase.rpc('exec_sql', { query: createSQL });
+<<<<<<< HEAD
         materiExists = true;
       }
     } catch (e) { console.log('⚠️ materi ensure/create failed:', e.message || e); }
@@ -436,6 +477,15 @@ app.delete('/api/materi/:id', async (req, res) => {
     res.json({ success: true, message: 'Materi deleted', deletedId: id });
   } catch (err) { 
     res.status(500).json({ error: err.message, details: 'Failed to delete materi' }); 
+=======
+      }
+    } catch (e) { console.log('⚠️ materi ensure/create failed:', e.message || e); }
+    const { error } = await supabase.from('materi').delete().eq('id', id); 
+    if (error) throw error; 
+    res.json({ message: 'Materi deleted' }); 
+  } catch (err) { 
+    res.status(500).json({ message: err.message }); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } 
 }); 
 
@@ -619,6 +669,7 @@ app.post('/api/products', async (req, res) => {
     if (!incoming.name || String(incoming.name).trim() === '') {
       return res.status(400).json({ error: 'Name is required for products' });
     }
+<<<<<<< HEAD
     // Coerce numeric fields to proper types
     if (typeof incoming.price !== 'undefined') incoming.price = Number(incoming.price || 0);
     if (typeof incoming.buy_price !== 'undefined') incoming.buy_price = Number(incoming.buy_price || 0);
@@ -632,6 +683,11 @@ app.post('/api/products', async (req, res) => {
     const { data, error } = await supabase.from('products').insert([product]).select(); 
     if (error) throw error; 
     res.json((Array.isArray(data) && data[0]) || product); 
+=======
+    const { data, error } = await supabase.from('products').insert([incoming]).select(); 
+    if (error) throw error; 
+    res.json((Array.isArray(data) && data[0]) || incoming); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } catch (err) { 
     res.status(500).json({ message: err.message }); 
   } 
@@ -642,6 +698,7 @@ app.put('/api/products/:id', async (req, res) => {
     const { id } = req.params; 
     const incoming = { ...req.body };
     delete incoming.created_at;
+<<<<<<< HEAD
     // Coerce numeric fields to proper types
     if (typeof incoming.price !== 'undefined') incoming.price = Number(incoming.price || 0);
     if (typeof incoming.buy_price !== 'undefined') incoming.buy_price = Number(incoming.buy_price || 0);
@@ -655,6 +712,11 @@ app.put('/api/products/:id', async (req, res) => {
     const { data, error } = await supabase.from('products').update(update).eq('id', id).select(); 
     if (error) throw error; 
     res.json((Array.isArray(data) && data[0]) || update); 
+=======
+    const { data, error } = await supabase.from('products').update(incoming).eq('id', id).select(); 
+    if (error) throw error; 
+    res.json((Array.isArray(data) && data[0]) || incoming); 
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   } catch (err) { 
     res.status(500).json({ message: err.message }); 
   } 
@@ -793,7 +855,11 @@ app.use((req, res, next) => {
 const upload = multer({ 
   storage: multer.memoryStorage(),
   limits: {
+<<<<<<< HEAD
     fileSize: 100 * 1024 * 1024, // 100MB limit untuk dukung video
+=======
+    fileSize: 10 * 1024 * 1024, // 10MB limit
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
   }
 });
 
@@ -813,6 +879,7 @@ const supabase = createClient(
 const uploadsStatic = express.static('uploads');
 app.use('/uploads', async (req, res, next) => {
   try {
+<<<<<<< HEAD
     const envBucket = process.env.SUPABASE_BUCKET || 'cms';
     const bucketsToTry = Array.from(new Set([envBucket, 'educms-storage', 'cms'].filter(Boolean)));
     // req.path sudah tanpa prefix '/uploads', contoh: '/materi/123_file.png'
@@ -919,6 +986,36 @@ app.use('/uploads', async (req, res, next) => {
     }
 
     // Terakhir, fallback ke static handler
+=======
+    const bucketName = process.env.SUPABASE_BUCKET || 'educms-storage';
+    // req.path sudah tanpa prefix '/uploads', contoh: '/materi/123_file.png'
+    const objectPath = (req.path || '').replace(/^\/+/, '');
+
+    // Jika root '/uploads/' atau path kosong, gunakan static lokal (listing/fallback)
+    if (!objectPath) return uploadsStatic(req, res, next);
+
+    // Coba public URL (untuk bucket public)
+    const { data: pub } = supabase
+      .storage
+      .from(bucketName)
+      .getPublicUrl(objectPath);
+
+    if (pub && pub.publicUrl) {
+      return res.redirect(pub.publicUrl);
+    }
+
+    // Jika bukan public, coba signed URL 5 menit (300 detik)
+    const { data: signed } = await supabase
+      .storage
+      .from(bucketName)
+      .createSignedUrl(objectPath, 300);
+
+    if (signed && signed.signedUrl) {
+      return res.redirect(signed.signedUrl);
+    }
+
+    // Jika tidak ditemukan di storage, fallback ke file lokal
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     return uploadsStatic(req, res, next);
   } catch (err) {
     console.warn('⚠️ Uploads proxy error:', err?.message || err);
@@ -1122,7 +1219,10 @@ const createEssentialTables = async () => {
         name TEXT NOT NULL,
         description TEXT,
         price DECIMAL(10, 2) NOT NULL,
+<<<<<<< HEAD
         buy_price DECIMAL(10, 2) DEFAULT 0,
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         image_url TEXT,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
@@ -1162,6 +1262,7 @@ const createEssentialTables = async () => {
     await supabase.rpc('exec_sql', { query: productsQuery });
     await supabase.rpc('exec_sql', { query: notificationsQuery });
     await supabase.rpc('exec_sql', { query: adminsQuery });
+<<<<<<< HEAD
     // Tambah tabel expenses sebagai bagian dari tabel esensial
     try {
       const expensesQuery = `
@@ -1181,6 +1282,8 @@ const createEssentialTables = async () => {
     } catch (e) {
       console.log('⚠️ Failed creating expenses table (essential):', e.message || e);
     }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     // Tambahan tabel penting jika skema gagal: orders, order_items, chat_rooms, materi
     try {
       const ordersQuery = `
@@ -1234,6 +1337,7 @@ const createEssentialTables = async () => {
           created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
         );
       `;
+<<<<<<< HEAD
       const supportMessagesQuery = `
         CREATE TABLE IF NOT EXISTS support_messages (
           id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
@@ -1243,11 +1347,16 @@ const createEssentialTables = async () => {
           created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL
         );
       `;
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       await supabase.rpc('exec_sql', { query: ordersQuery });
       await supabase.rpc('exec_sql', { query: orderItemsQuery });
       await supabase.rpc('exec_sql', { query: chatRoomsQuery });
       await supabase.rpc('exec_sql', { query: materiQuery });
+<<<<<<< HEAD
       await supabase.rpc('exec_sql', { query: supportMessagesQuery });
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     } catch (e) {
       console.log('⚠️ Fallback essential table creation (extra) error:', e.message || e);
     }
@@ -1260,6 +1369,7 @@ const createEssentialTables = async () => {
   }
 };
 
+<<<<<<< HEAD
 // Seed kategori dengan ID tetap sesuai kebutuhan bisnis
 const seedFixedCategories = async () => {
   try {
@@ -1283,6 +1393,8 @@ const seedFixedCategories = async () => {
   }
 };
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // Function to check if table exists
 const ensureTableExists = async (tableName) => {
   try {
@@ -1312,9 +1424,12 @@ checkSupabaseConnection();
 // Ensure essential tables exist at startup (schema.sql or manual fallback)
 createEssentialTables();
 
+<<<<<<< HEAD
 // Seed kategori tetap setelah tabel dibuat
 seedFixedCategories();
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 app.use(express.static("."));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -1327,6 +1442,7 @@ app.use((req, res, next) => {
   next();
 });
 
+<<<<<<< HEAD
 // ====================== PUBLIC ENV (Frontend) ======================
 // Expose safe public keys for frontend usage (Supabase anon key)
 app.get('/api/env/public', (req, res) => {
@@ -1336,6 +1452,8 @@ app.get('/api/env/public', (req, res) => {
   });
 });
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // ====================== HEALTH CHECK ======================
 app.get("/api/health", async (req, res) => {
   try {
@@ -1356,8 +1474,12 @@ app.get("/api/health", async (req, res) => {
         "rewards",
         "chat_rooms",
         "notifications",
+<<<<<<< HEAD
         "admins",
         "support_messages"
+=======
+        "admins"
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       ],
     });
   } catch (err) {
@@ -1365,6 +1487,7 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+<<<<<<< HEAD
 // ====================== SUPPORT MESSAGES (Admin Chat) ======================
 // GET: daftar pesan, opsional filter by user_id
 app.get('/api/support_messages', async (req, res) => {
@@ -1566,6 +1689,8 @@ app.post('/api/support_messages', async (req, res) => {
   }
 });
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // ====================== MAINTENANCE ======================
 // Endpoint to fix sequences for questions/options/quizzes
 app.post('/api/maintenance/fix_sequences', async (req, res) => {
@@ -1794,6 +1919,7 @@ app.post("/upload/:folder", upload.single("file"), async (req, res) => {
       return res.status(500).json({ error: uploadError.message });
     }
 
+<<<<<<< HEAD
     // Build public URL (requires bucket to be public).
     // IMPORTANT: Do NOT pass image transform for non-image files.
     // Supabase will return `/render/image/...` if transform is provided, which breaks for videos.
@@ -1802,6 +1928,13 @@ app.post("/upload/:folder", upload.single("file"), async (req, res) => {
       .storage
       .from(bucketName)
       .getPublicUrl(objectPath, isImage ? undefined : undefined);
+=======
+    // Build public URL (requires bucket to be public). If private, client should use signed URLs.
+    const { data: publicData } = supabase
+      .storage
+      .from(bucketName)
+      .getPublicUrl(objectPath, { transform: { width: 0, height: 0 } });
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
     // Set CORS headers to allow cross-origin requests
     res.header('Access-Control-Allow-Origin', '*');
@@ -1809,8 +1942,12 @@ app.post("/upload/:folder", upload.single("file"), async (req, res) => {
     res.header('Access-Control-Allow-Headers', 'Content-Type');
 
     res.json({
+<<<<<<< HEAD
       // Always prefer `/object/public/...` style; Supabase returns that when no transform is set
       url: publicData?.publicUrl || objectPath,
+=======
+      url: publicData?.publicUrl || objectPath, // Fallback to path if bucket is private
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       fileName: objectPath,
       bucket: bucketName,
       message: "File upload successful"
@@ -1824,6 +1961,7 @@ app.post("/upload/:folder", upload.single("file"), async (req, res) => {
   }
 });
 
+<<<<<<< HEAD
 // Mirror upload endpoint under /api to ensure preview proxy compatibility
 app.post("/api/upload/:folder", upload.single("file"), async (req, res) => {
   try {
@@ -1880,6 +2018,8 @@ app.post("/api/upload/:folder", upload.single("file"), async (req, res) => {
   }
 });
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // ====================== GENERIC CRUD API ======================
 
 // GET a specific item from a table
@@ -1968,7 +2108,10 @@ app.get("/api/:table/:id", async (req, res, next) => {
       'admins': 'admins',
       'products': 'products',
       'orders': 'orders',
+<<<<<<< HEAD
       'expenses': 'expenses',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       'tasks': 'tasks',
       'user_favorites': 'user_favorites',
       'questions': 'questions',
@@ -2030,6 +2173,7 @@ app.get("/api/:table/:id", async (req, res, next) => {
     }
 
     console.log(`✅ Successfully fetched ${actualTable} with ID: ${id}`);
+<<<<<<< HEAD
     if (actualTable === 'materi' && data) {
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
       const enriched = {
@@ -2038,6 +2182,8 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
       };
       return res.json(enriched);
     }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     res.json(data);
   } catch (err) {
     console.error(`Error fetching ${req.params.table} with ID ${req.params.id}:`, err);
@@ -2048,6 +2194,7 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
   }
 });
 
+<<<<<<< HEAD
 // Utility: backfill materi video_thumbnail_url for rows that are NULL/empty
 app.post('/api/materi/backfill-thumbnails', async (req, res) => {
   try {
@@ -2077,6 +2224,8 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
   }
 });
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // CREATE with field mapping fix
 // ====================== AUTHENTICATION ENDPOINTS (EARLY) ======================
 // Put auth routes before generic CRUD to avoid path collisions
@@ -2286,7 +2435,10 @@ app.post("/api/:table", async (req, res, next) => {
       'admins': 'admins',
       'products': 'products',
       'orders': 'orders',
+<<<<<<< HEAD
       'expenses': 'expenses',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       'tasks': 'tasks',
       'user_favorites': 'user_favorites',
       'questions': 'questions',
@@ -2326,7 +2478,11 @@ app.post("/api/:table", async (req, res, next) => {
           } else if (actualTable === 'rewards') {
             createSQL = `CREATE TABLE IF NOT EXISTS rewards (id SERIAL PRIMARY KEY, title TEXT NOT NULL, description TEXT, points INTEGER DEFAULT 0, image_url TEXT, created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW())`;
           } else if (actualTable === 'products') {
+<<<<<<< HEAD
             createSQL = `CREATE TABLE IF NOT EXISTS products (id SERIAL PRIMARY KEY, name TEXT NOT NULL, description TEXT, price NUMERIC(10,2) DEFAULT 0, buy_price NUMERIC(10,2) DEFAULT 0, image_url TEXT, stock INTEGER DEFAULT 0, created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW())`;
+=======
+            createSQL = `CREATE TABLE IF NOT EXISTS products (id SERIAL PRIMARY KEY, name TEXT NOT NULL, description TEXT, price NUMERIC(10,2) DEFAULT 0, image_url TEXT, stock INTEGER DEFAULT 0, created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW())`;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
           }
           if (createSQL) {
             await supabase.rpc('exec_sql', { query: createSQL });
@@ -2399,6 +2555,7 @@ app.post("/api/:table", async (req, res, next) => {
       }
     }
     
+<<<<<<< HEAD
     if (actualTable === 'expenses') {
       if (!itemData.title) {
         return res.status(400).json({ error: "Title is required for expenses" });
@@ -2424,6 +2581,8 @@ app.post("/api/:table", async (req, res, next) => {
       Object.keys(itemData).forEach(k => { if (!allowed.includes(k)) delete itemData[k]; });
     }
     
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     if (actualTable === 'materi') {
       // Normalisasi field legacy -> schema
       if (!itemData.title && itemData.judul) itemData.title = itemData.judul;
@@ -2432,6 +2591,7 @@ app.post("/api/:table", async (req, res, next) => {
       if (!itemData.category_id && itemData.id_category) itemData.category_id = itemData.id_category;
       if (!itemData.category_id && itemData.kategori_id) itemData.category_id = itemData.kategori_id;
       if (!itemData.image_url && itemData.gambar_url) itemData.image_url = itemData.gambar_url;
+<<<<<<< HEAD
       // Pastikan URL media Supabase konsisten: gunakan object/public dan bucket 'cms' untuk video/audio
       function normalizeSupabaseMediaUrl(url) {
         if (!url || typeof url !== 'string') return url;
@@ -2452,6 +2612,8 @@ app.post("/api/:table", async (req, res, next) => {
       if (itemData.video_url) itemData.video_url = normalizeSupabaseMediaUrl(itemData.video_url);
       if (itemData.audio_url) itemData.audio_url = normalizeSupabaseMediaUrl(itemData.audio_url);
       // Jangan tulis video_thumbnail_url ke DB bila kolom tidak ada; akan ditambahkan di respons
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       // Pastikan title terisi
       if (!itemData.title) {
         return res.status(400).json({ error: "Title is required for materi" });
@@ -2599,7 +2761,10 @@ app.post("/api/:table", async (req, res, next) => {
               name TEXT NOT NULL,
               description TEXT,
               price NUMERIC(10,2) DEFAULT 0,
+<<<<<<< HEAD
               buy_price NUMERIC(10,2) DEFAULT 0,
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
               image_url TEXT,
               stock INTEGER DEFAULT 0,
               created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
@@ -2824,6 +2989,7 @@ app.post("/api/:table", async (req, res, next) => {
       delete itemData.created_at;
     }
 
+<<<<<<< HEAD
     // Normalize profiles payload: map email->username and drop unsupported fields
     if (actualTable === 'profiles') {
       if (itemData.email && !itemData.username) {
@@ -2837,6 +3003,8 @@ app.post("/api/:table", async (req, res, next) => {
       }
     }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     if (actualTable === 'rewards') {
       delete itemData.created_at;
     }
@@ -2979,6 +3147,7 @@ app.post("/api/:table", async (req, res, next) => {
     }
 
     console.log(`✅ Successfully created ${actualTable}`);
+<<<<<<< HEAD
     if (actualTable === 'materi') {
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
       const out = Array.isArray(data) ? data : [itemData];
@@ -2988,6 +3157,8 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
       }));
       return res.json(normalizedOut);
     }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     res.json(data || [itemData]);
   } catch (err) {
     console.error(`Error creating ${req.params.table}:`, err);
@@ -3040,7 +3211,10 @@ app.get("/api/:table", async (req, res, next) => {
       'admins': 'admins',
       'products': 'products',
       'orders': 'orders',
+<<<<<<< HEAD
       'expenses': 'expenses',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       'tasks': 'tasks',
       'user_favorites': 'user_favorites',
       'quiz_leaderboard': 'quiz_attempts'
@@ -3053,7 +3227,11 @@ app.get("/api/:table", async (req, res, next) => {
     const tableExists = await ensureTableExists(actualTable);
     
     // Try to create table if it doesn't exist and is one of our supported tables
+<<<<<<< HEAD
     if (!tableExists && ['rewards', 'products', 'chat_rooms', 'notifications', 'tasks', 'expenses'].includes(actualTable)) {
+=======
+    if (!tableExists && ['rewards', 'products', 'chat_rooms', 'notifications', 'tasks'].includes(actualTable)) {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       console.log(`⚠️ Table ${actualTable} not found, attempting to create it...`);
       
       // Create table if it doesn't exist
@@ -3172,7 +3350,10 @@ app.put("/api/:table/:id", async (req, res) => {
       'admins': 'admins',
       'products': 'products',
       'orders': 'orders',
+<<<<<<< HEAD
       'expenses': 'expenses',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       'tasks': 'tasks',
       'user_favorites': 'user_favorites',
       'questions': 'questions',
@@ -3199,7 +3380,11 @@ app.put("/api/:table/:id", async (req, res) => {
     let tableExists = await ensureTableExists(actualTable);
     
     // Jika tabel tidak ada, coba buat tabel baru
+<<<<<<< HEAD
     if (!tableExists && ['rewards', 'products', 'chat_rooms', 'notifications', 'tasks', 'expenses'].includes(actualTable)) {
+=======
+    if (!tableExists && ['rewards', 'products', 'chat_rooms', 'notifications', 'tasks'].includes(actualTable)) {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       console.log(`Table ${actualTable} not found, attempting to create it...`);
       
       // Buat tabel jika tidak ada
@@ -3227,11 +3412,14 @@ app.put("/api/:table/:id", async (req, res) => {
     }
     
     if (actualTable === "profiles") {
+<<<<<<< HEAD
       // Map 'email' ke 'username' bila perlu, lalu hapus 'email' agar tidak error
       if (body.email && !body.username) {
         body.username = body.email;
       }
       delete body.email; // Kolom 'email' tidak ada di tabel profiles saat ini
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       body.updated_at = new Date().toISOString();
     }
 
@@ -3250,6 +3438,7 @@ app.put("/api/:table/:id", async (req, res) => {
 
     if (actualTable === "orders") {
       body.updated_at = new Date().toISOString();
+<<<<<<< HEAD
       const allowed = ['status','payment_method_name','payment_account_info','tracking_number','user_message','updated_at'];
       Object.keys(body).forEach(k => { if (!allowed.includes(k)) delete body[k]; });
     }
@@ -3278,12 +3467,33 @@ app.put("/api/:table/:id", async (req, res) => {
       Object.keys(body).forEach(k => { delete body[k]; });
       Object.assign(body, safe);
       
+=======
+    }
+    
+    if (actualTable === "tasks") {
+      // Ensure required fields are present for tasks
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       if (!body.title) {
         return res.status(400).json({ 
           error: "Missing required fields",
           details: "Tasks require at least a title field"
         });
       }
+<<<<<<< HEAD
+=======
+      
+      // Handle special fields for tasks
+      if (body.status && !['pending', 'in_progress', 'completed'].includes(body.status)) {
+        body.status = 'pending'; // Default to pending if invalid status
+      }
+      
+      // Ensure completion_date is valid
+      if (body.completion_date && isNaN(new Date(body.completion_date).getTime())) {
+        delete body.completion_date;
+      }
+      
+      // Do not set updated_at unless the column exists
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     }
     
   if (actualTable === "materi") {
@@ -3294,6 +3504,7 @@ app.put("/api/:table/:id", async (req, res) => {
     if (!body.category_id && body.id_category) body.category_id = body.id_category;
     if (!body.category_id && body.kategori_id) body.category_id = body.kategori_id;
     if (!body.image_url && body.gambar_url) body.image_url = body.gambar_url;
+<<<<<<< HEAD
     // Ensure Supabase media URLs use object/public and bucket 'cms' for videos/audios
     function normalizeSupabaseMediaUrl(url) {
       if (!url || typeof url !== 'string') return url;
@@ -3314,6 +3525,8 @@ app.put("/api/:table/:id", async (req, res) => {
     if (body.video_url) body.video_url = normalizeSupabaseMediaUrl(body.video_url);
     if (body.audio_url) body.audio_url = normalizeSupabaseMediaUrl(body.audio_url);
     // Jangan tulis video_thumbnail_url ke DB; akan ditambahkan di respons
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     // Ensure required fields are present for materi
     if (!body.title) {
       return res.status(400).json({ 
@@ -3366,6 +3579,7 @@ app.put("/api/:table/:id", async (req, res) => {
       });
     }
 
+<<<<<<< HEAD
     // Build update payload; only materi may carry video_thumbnail_url
     let updatePayload = { ...body };
     if (actualTable === 'materi') {
@@ -3396,6 +3610,14 @@ app.put("/api/:table/:id", async (req, res) => {
         .select());
     }
 
+=======
+    const { data, error } = await supabase
+      .from(actualTable)
+      .update(body)
+      .eq("id", idToUse)
+      .select();
+
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     if (error) {
       console.error(`Database error updating ${actualTable}:`, error);
       
@@ -3415,6 +3637,7 @@ app.put("/api/:table/:id", async (req, res) => {
     }
 
     console.log(`✅ Successfully updated ${actualTable}`);
+<<<<<<< HEAD
     if (actualTable === 'materi') {
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
       const normalized = (Array.isArray(data) ? data : [data]).map(it => ({
@@ -3423,6 +3646,8 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
       }));
       return res.json(normalized.length === 1 ? normalized[0] : normalized);
     }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     res.json(data);
   } catch (err) {
     console.error(`Error updating ${req.params.table}:`, err);
@@ -3452,7 +3677,10 @@ app.delete("/api/:table/:id", async (req, res) => {
       'admins': 'admins',
       'products': 'products',
       'orders': 'orders',
+<<<<<<< HEAD
       'expenses': 'expenses',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       'tasks': 'tasks',
       'user_favorites': 'user_favorites',
       'questions': 'questions',
@@ -3911,6 +4139,7 @@ app.get("/api/materi", async (req, res) => {
       .order("created_at", { ascending: false });
 
     if (error) throw error;
+<<<<<<< HEAD
 const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCBmaWxsPSIjN0Q1QTVBIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjRkZGRkZGIiBmb250LXNpemU9IjQ4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpZGVvPC90ZXh0Pjwvc3ZnPg=='
     
     // Map fields to match frontend expectations
@@ -3936,6 +4165,27 @@ const placeholderThumb = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
         created_at: item.created_at
       };
     });
+=======
+    
+    // Map fields to match frontend expectations
+    const mappedData = data.map(item => ({
+      id: item.id,
+      judul: item.title, // Map 'title' to 'judul'
+      title: item.title,
+      deskripsi: item.subtitle, // Map 'subtitle' to 'deskripsi'
+      subtitle: item.subtitle,
+      id_kelas: item.category_id, // Map 'category_id' to 'id_kelas'
+      category_id: item.category_id,
+      kategori: item.categories?.name, // Include category name
+      gambar_url: item.image_url, // Map 'image_url' to 'gambar_url'
+      image_url: item.image_url,
+      video_url: item.video_url,
+      audio_url: item.audio_url,
+      summary: item.summary,
+      likes: item.likes,
+      created_at: item.created_at
+    }));
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     
     res.json(mappedData);
   } catch (err) {

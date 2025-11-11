@@ -596,7 +596,11 @@
                 document.querySelector('#quizzes-form input[name="duration"]').value = quizzesData.duration || '';
                 
                 if (quizzesData.image_url) {
+<<<<<<< HEAD
                     document.getElementById('quizzes-image-preview').src = normalizeFileUrl(quizzesData.image_url);
+=======
+                    document.getElementById('quizzes-image-preview').src = quizzesData.image_url;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                     document.getElementById('quizzes-image-preview').style.display = 'block';
                 }
                 
@@ -1208,7 +1212,11 @@ window.editQuizzes = async function(id) {
   // Tampilkan preview gambar jika ada
   const preview = document.getElementById('quizzes-image-preview');
   if (data.image_url) {
+<<<<<<< HEAD
     preview.src = normalizeFileUrl(data.image_url);
+=======
+    preview.src = data.image_url;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     preview.style.display = 'block';
   } else {
     preview.style.display = 'none';

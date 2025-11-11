@@ -60,6 +60,7 @@ function showNotification(message, type = 'info') {
     }, 3000);
 }
 
+<<<<<<< HEAD
 // Helper untuk menormalkan URL file agar tidak mengarah ke domain salah
 function normalizeFileUrl(url) {
     if (!url) return '';
@@ -99,6 +100,8 @@ function normalizeFileUrl(url) {
     }
 }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // ========== API FUNCTIONS ==========
 async function apiRequest(endpoint, options = {}) {
     try {
@@ -221,7 +224,11 @@ function renderPenggunaTable() {
             <td>${item.nama_lengkap || item.full_name || '-'}</td>
             <td>
                 ${item.avatar_url ? 
+<<<<<<< HEAD
                     `<img src="${normalizeFileUrl(item.avatar_url)}" style="width: 30px; height: 30px; border-radius: 50%;">` :
+=======
+                    `<img src="${item.avatar_url}" style="width: 30px; height: 30px; border-radius: 50%;">` :
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                     `<div style="width: 30px; height: 30px; border-radius: 50%; background: #4361ee; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
                         ${(item.nama_lengkap || item.full_name || 'U').charAt(0)}
                     </div>`
@@ -530,4 +537,8 @@ function editItem(type, id) {
 
 function viewQuizAttemptDetails(id) {
     showNotification(`Detail attempt ${id} belum diimplementasikan`, 'warning');
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11

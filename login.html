@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
+<<<<<<< HEAD
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login Admin - Time Track</title>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+<<<<<<< HEAD
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
@@ -32,21 +36,49 @@
       box-sizing: border-box;
     }
 
+=======
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --bg1: #6a11cb;
+      --bg2: #2575fc;
+      --card-bg: rgba(255,255,255,0.18);
+      --card-border: rgba(255,255,255,0.35);
+      --text: #f8f9ff;
+      --muted: #cdd3ff;
+      --accent: #8e9afc;
+      --btn: #7b61ff;
+      --btn-hover: #6148ff;
+    }
+
+    * { box-sizing: border-box; }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       margin: 0;
       color: var(--text);
+<<<<<<< HEAD
       /* Background gradient yang konsisten; logo akan ditampilkan di kartu */
       background:
         linear-gradient(180deg, rgba(6, 26, 102, 0.395), rgba(0, 34, 118, 0.35)),
         linear-gradient(180deg, #1f2a44 0%, #a2abbe 50%, #0b1020 100%);
       display: grid;
       place-items: center;
+=======
+      /* Background dengan gambar Time Track */
+      background-image: url('/uploads/products/time-track.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      /* Overlay gradien agar teks tetap terbaca */
+      display: grid; place-items: center;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       position: relative;
       overflow: hidden;
     }
 
+<<<<<<< HEAD
     /* Overlay untuk fokus area kartu */
     body::before {
       content: "";
@@ -55,6 +87,23 @@
       background: radial-gradient(60vw 40vw at 50% 30%, rgba(1, 23, 39, 0.458), transparent 65%);
       pointer-events: none;
     }
+=======
+    /* decorative landscape silhouette */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    body::before {
+      background: radial-gradient(60vw 60vw at 80% 10%, rgba(255,255,255,0.25), transparent 60%),
+                  radial-gradient(50vw 40vw at 10% 90%, rgba(0,0,0,0.2), transparent 60%);
+      mix-blend-mode: screen;
+    }
+    body::after {
+      background: linear-gradient(135deg, rgba(106,17,203,0.7), rgba(37,117,252,0.55));
+    }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
     .container-wrap {
       width: 100%;
@@ -66,6 +115,7 @@
       position: relative;
       margin: 0 auto;
       width: 100%;
+<<<<<<< HEAD
       max-width: 560px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -86,6 +136,15 @@
       background: radial-gradient(120px 80px at 50% 50%, rgb(194, 186, 186), transparent 65%);
       filter: blur(8px);
       pointer-events: none;
+=======
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 32px 28px;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(16px);
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     }
 
     .login-title {
@@ -94,6 +153,7 @@
       letter-spacing: 0.5px;
       text-align: center;
       margin: 8px 0 24px;
+<<<<<<< HEAD
       color: #ffffff;
       text-shadow: 0 6px 24px rgba(199, 21, 21, 0.45);
     }
@@ -108,11 +168,18 @@
       font-weight: 600;
       color: rgba(255, 255, 255, 0.95);
     }
+=======
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--muted); }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
     .input-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
+<<<<<<< HEAD
       padding: 4px 0 10px;
       background: transparent;
       border: none;
@@ -124,12 +191,21 @@
       display: none;
     }
 
+=======
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.15);
+    }
+    .input-wrap i { color: var(--muted); }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     .form-control {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
       font-size: 15px;
+<<<<<<< HEAD
       color: rgba(255, 255, 255, 1);
       border-bottom: 2px solid rgba(255, 255, 255, 0.6);
       padding: 10px 4px;
@@ -334,6 +410,64 @@
       <span class="brand">
         <img src="./Logo-Timetrack-removebg-preview(1).png" alt="Time Track"
           onerror="this.style.display='none';document.getElementById('tt-login-fallback').style.display='inline'">
+=======
+      color: var(--text);
+    }
+    .toggle-pass { cursor: pointer; color: var(--muted); }
+
+    .row-between {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 8px 2px 18px;
+    }
+    .row-between label { color: var(--muted); font-size: 14px; }
+    .row-between a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px;
+      background: var(--btn);
+      color: #fff; border: none;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.25s ease;
+      box-shadow: 0 12px 24px rgba(123,97,255,0.35);
+    }
+    .btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+    .text-center { text-align: center; margin-top: 16px; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+    .brand {
+      position: absolute; top: -14px; left: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 14px; color: var(--muted);
+    }
+    .brand i { color: var(--accent); }
+    .brand img { width:20px; height:20px; border-radius:4px; object-fit:contain; box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset; }
+
+    .alt-row { display:flex; gap:12px; margin-top: 12px; }
+    .alt { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 12px; border-radius:12px; border:1px dashed rgba(255,255,255,0.28); color: var(--muted); cursor:pointer; transition:.2s ease; }
+    .alt:hover { border-color: rgba(255,255,255,0.45); color:#fff; }
+
+    /* Responsive: tablet & phone */
+    @media (max-width: 768px){
+      .login-card{ max-width: 92vw; padding: 24px; }
+      .login-title{ font-size: 24px; }
+    }
+    @media (max-width: 480px){
+      .container-wrap{ padding: 12px; }
+      .brand{ top: -12px; left: 12px; font-size: 12px; }
+      .row-between{ flex-direction: column; align-items: flex-start; gap: 8px; }
+      .btn{ font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container-wrap">
+    <div class="login-card">
+      <span class="brand">
+        <img src="/uploads/products/time-track.png" alt="Time Track" onerror="this.style.display='none';document.getElementById('tt-login-fallback').style.display='inline'">
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         <span id="tt-login-fallback" style="display:none">Time Track</span>
       </span>
       <div class="login-title">Login</div>
@@ -370,12 +504,15 @@
   <script>
     const API_BASE = '/api';
 
+<<<<<<< HEAD
     // Sinkronkan tema dari localStorage agar warna login sesuai dashboard
     (function () {
       const savedTheme = localStorage.getItem('theme') || 'light';
       document.body.classList.toggle('dark-mode', savedTheme === 'dark');
     })();
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const username = document.getElementById('login-username').value.trim();
@@ -435,7 +572,11 @@
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
 
     // Expose OAuth sign-in to window for inline handlers
+<<<<<<< HEAD
     window.oauthSignIn = async function (provider) {
+=======
+    window.oauthSignIn = async function(provider){
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
       try {
         const { error } = await supabase.auth.signInWithOAuth({
           provider,
@@ -449,5 +590,8 @@
     }
   </script>
 </body>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 </html>

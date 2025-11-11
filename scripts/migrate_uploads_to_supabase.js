@@ -7,7 +7,11 @@ dotenv.config();
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_KEY; // service role recommended
+<<<<<<< HEAD
 const BUCKET = process.env.SUPABASE_BUCKET || 'cms';
+=======
+const BUCKET = process.env.SUPABASE_BUCKET || 'educms-storage';
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 const UPLOADS_DIR = path.resolve('uploads');
 
 if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -115,3 +119,7 @@ main().catch(err => {
   console.error('❌ Migrasi gagal:', err);
   process.exit(1);
 });
+<<<<<<< HEAD
+=======
+
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11

@@ -6,24 +6,34 @@
     <title>Admin CMS - Aplikasi Pembelajaran</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<<<<<<< HEAD
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         :root{
             --primary:#4361ee; --success:#4cc9f0; --warning:#f8961e; --info:#4895ef; --danger:#f72585;
         }
         /* Light mode modern gradient */
+<<<<<<< HEAD
         body{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             background: linear-gradient(180deg,#f7fafc 0%, #eef2ff 55%, #dde7ff 100%),
                         radial-gradient(70vw 70vw at 100% -10%, #eaf0ff 0, transparent 60%);
             color:#333; display:flex; min-height:100vh; }
         .sidebar{ width:280px; background: rgba(255,255,255,0.75); backdrop-filter: blur(8px); box-shadow:2px 0 12px rgba(0,0,0,.08); padding:20px 0; }
         .logo{ padding:0 12px 25px; border-bottom:1px solid #eee; text-align:center; }
+=======
+        body{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(180deg,#f7fafc 0%, #eef2ff 60%, #e2e8f0 100%); color:#333; display:flex; min-height:100vh; }
+        .sidebar{ width:280px; background:#fff; box-shadow:2px 0 10px rgba(0,0,0,.08); padding:20px 0; }
+        .logo{ padding:0 25px 25px; border-bottom:1px solid #eee; text-align:center; }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         .logo h1{ color:var(--primary); font-size:1.5rem; margin-bottom:5px; }
         .nav-item{ padding:15px 25px; display:flex; align-items:center; color:#666; text-decoration:none; border-left:4px solid transparent; cursor:pointer; }
         .nav-item i{ margin-right:12px; width:20px; text-align:center; }
         .nav-item:hover, .nav-item.active{ background:#4361ee11; color:var(--primary); border-left-color:var(--primary); }
         .main-content{ flex:1; display:flex; flex-direction:column; overflow:auto; }
+<<<<<<< HEAD
         .top-header{ background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(245,247,255,0.75) 60%, rgba(238,242,255,0.7) 100%);
             padding:15px 30px; box-shadow:0 6px 20px rgba(67,97,238,.12); display:flex; justify-content:space-between; align-items:center; backdrop-filter: blur(8px); border-bottom:1px solid #e6eafc; }
         .user-profile{ display:flex; align-items:center; gap:15px; }
@@ -39,6 +49,20 @@
         .content-section{ background: rgba(255,255,255,0.78); border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,.08); margin-bottom:30px; overflow:hidden; display:none; backdrop-filter: blur(8px); border:1px solid #eef1ff; }
         .content-section.active{ display:block; }
         .section-header{ padding:25px 30px; border-bottom:1px solid #e9edff; display:flex; justify-content:space-between; align-items:center; background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(245,247,255,0.8)); backdrop-filter: blur(6px); }
+=======
+        .top-header{ background: linear-gradient(135deg,#ffffff 0%, #f5f7ff 60%, #eef2ff 100%); padding:15px 30px; box-shadow:0 2px 10px rgba(0,0,0,.08); display:flex; justify-content:space-between; align-items:center; }
+        .user-profile{ display:flex; align-items:center; gap:15px; }
+        .user-avatar{ width:45px; height:45px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.2rem; }
+        .content-wrapper{ padding:30px; flex:1; }
+        .page-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+        .stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; margin-bottom:30px; }
+        .stat-card{ background: linear-gradient(180deg,#ffffff 0%, #fafbff 100%); padding:25px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,.06); border-left:5px solid var(--primary); }
+        .stat-card h3{ color:#666; font-size:.9rem; margin-bottom:10px; text-transform:uppercase; }
+        .stat-card .number{ font-size:2.5rem; font-weight:700; color:var(--primary); }
+        .content-section{ background:white; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,.06); margin-bottom:30px; overflow:hidden; display:none; }
+        .content-section.active{ display:block; }
+        .section-header{ padding:25px 30px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; background:#f8f9fa; }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         .section-body{ padding:30px; }
         .table-container{ overflow-x:auto; border-radius:10px; border:1px solid #eee; }
         .table{ width:100%; border-collapse:collapse; min-width:800px; }
@@ -58,6 +82,7 @@
         @media (max-width:1024px){
             .sidebar{ width:220px }
             .content-wrapper{ padding:22px }
+<<<<<<< HEAD
             /* Tampilkan hamburger di tablet */
             #menu-toggle{ display:inline-flex }
         }
@@ -76,6 +101,10 @@
             .mobile-overlay{ display:none }
             body.menu-open .mobile-overlay{ display:block; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:1100 }
         }
+=======
+        }
+        @media (max-width:768px){ .sidebar{ width:80px } .sidebar .logo .brand-row, .sidebar .nav-item span{ display:none } .nav-item{ justify-content:center } .nav-item i{ margin-right:0 } .top-header{ padding:12px 16px } .user-profile .user-info{ display:none } }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         @media (max-width:480px){
             .stats-grid{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
             .stat-card .number{ font-size:1.8rem }
@@ -100,12 +129,15 @@
         .dark-mode .form-control{ background:#0b1220; border-color:#2a3444; color:#e5e7eb; }
         .dark-mode .user-avatar{ background:#3b82f6; }
         .dark-mode .logo small{ color:#94a3b8; }
+<<<<<<< HEAD
         /* Popup mengikuti tema */
         .dark-mode .modal{ background:rgba(0,0,0,.65) }
         .dark-mode .modal-content{ background:#151a2c; color:#e6e8f0; border:1px solid #2a3444 }
         .dark-mode .modal-header{ border-bottom-color:#2a3444 }
         .dark-mode .modal-footer{ border-top-color:#2a3444 }
         .dark-mode .file-upload{ border-color:#2a3444; background:#0b1220; color:#cbd5e1 }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     </style>
 </head>
 <body>
@@ -113,10 +145,17 @@
     <div class="sidebar">
         <div class="logo">
             <div class="brand-row" style="display:flex;align-items:center;justify-content:center;gap:10px;">
+<<<<<<< HEAD
 <img src="./Logo-Timetrack-removebg-preview(1).png" alt="Time Track" style="width:256px;height:44px;border-radius:12px;object-fit:contain" onerror="this.style.display='none';document.getElementById('tt-logo-fallback').style.display='inline'">
                 <h1 id="tt-logo-fallback" style="display:none;background:linear-gradient(135deg,#7c3aed,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0;font-size:1.5rem">Time Track</h1>
             </div>
             
+=======
+                <img src="/uploads/products/time-track.png" alt="Time Track" style="width:32px;height:32px;border-radius:6px;object-fit:contain" onerror="this.style.display='none';document.getElementById('tt-logo-fallback').style.display='inline'">
+                <h1 id="tt-logo-fallback" style="display:none;background:linear-gradient(135deg,#7c3aed,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0;font-size:1.5rem">Time Track</h1>
+            </div>
+            <small>Panel Admin</small>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         </div>
         <nav>
             <a class="nav-item active" data-target="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
@@ -130,11 +169,17 @@
             <a class="nav-item" data-target="rewards"><i class="fas fa-gift"></i><span>Rewards</span></a>
             <a class="nav-item" data-target="products"><i class="fas fa-shopping-bag"></i><span>Produk</span></a>
             <a class="nav-item" data-target="orders"><i class="fas fa-shopping-cart"></i><span>Pesanan</span></a>
+<<<<<<< HEAD
             <a class="nav-item" data-target="expenses"><i class="fas fa-wallet"></i><span>Pengeluaran & Laba Rugi</span></a>
             <a class="nav-item" data-target="user-tasks"><i class="fas fa-tasks"></i><span>Tugas User</span></a>
             <a class="nav-item" data-target="user-favorites"><i class="fas fa-heart"></i><span>Favorit</span></a>
             <a class="nav-item" data-target="chat-rooms"><i class="fas fa-comments"></i><span>Forum Chat</span></a>
             <a class="nav-item" data-target="support"><i class="fas fa-headset"></i><span>Support Chat</span></a>
+=======
+            <a class="nav-item" data-target="user-tasks"><i class="fas fa-tasks"></i><span>Tugas User</span></a>
+            <a class="nav-item" data-target="user-favorites"><i class="fas fa-heart"></i><span>Favorit</span></a>
+            <a class="nav-item" data-target="chat-rooms"><i class="fas fa-comments"></i><span>Forum Chat</span></a>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <a class="nav-item" data-target="notifications"><i class="fas fa-bell"></i><span>Notifikasi</span></a>
             <a class="nav-item" data-target="settings"><i class="fas fa-cog"></i><span>Pengaturan</span></a>
         </nav>
@@ -143,12 +188,18 @@
     <!-- Main Content Area -->
     <div class="main-content">
         <div class="top-header">
+<<<<<<< HEAD
             <div style="display:flex;align-items:center;gap:10px;">
                 <button class="btn btn-outline" id="menu-toggle" title="Menu"><i class="fas fa-bars"></i></button>
                 <div>
                     <h2 id="page-title">Dashboard</h2>
                     <small id="page-subtitle">Ringkasan dan statistik sistem</small>
                 </div>
+=======
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <small id="page-subtitle">Ringkasan dan statistik sistem</small>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             </div>
             <div class="user-profile">
                 <div class="user-avatar" id="user-avatar">A</div>
@@ -161,8 +212,11 @@
             </div>
         </div>
 
+<<<<<<< HEAD
         <div id="mobile-overlay" class="mobile-overlay" onclick="toggleMenu(false)"></div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         <div class="content-wrapper">
             <!-- Dashboard -->
             <div id="dashboard" class="content-section active">
@@ -198,6 +252,7 @@
                         <div class="trend">--</div>
                     </div>
                 </div>
+<<<<<<< HEAD
                 <!-- Grafik Pendapatan -->
                 <div class="content-section" style="display:block;">
                     <div class="section-header">
@@ -234,6 +289,8 @@
                         </div>
                     </div>
                 </div>
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
                 <div style="display:grid;grid-template-columns:2fr 1fr;gap:30px;">
                     <div class="content-section" style="display:block;">
@@ -337,6 +394,7 @@
                 </div>
             </div>
 
+<<<<<<< HEAD
             <!-- Support Chat -->
             <style>
             @media (max-width: 768px){
@@ -393,6 +451,8 @@
                 </div>
             </div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <!-- Quiz Attempts -->
             <div id="quiz-attempts" class="content-section">
                 <div class="section-header">
@@ -452,7 +512,11 @@
                 <div class="section-body">
                     <div class="table-container">
                         <table class="table">
+<<<<<<< HEAD
                             <thead><tr><th>Nama Produk</th><th>Deskripsi</th><th>Harga Jual</th><th>Harga Modal</th><th>Stok</th><th>Kategori</th><th>Gambar</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+=======
+                            <thead><tr><th>Nama Produk</th><th>Deskripsi</th><th>Harga</th><th>Stok</th><th>Kategori</th><th>Gambar</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                             <tbody id="products-table"></tbody>
                         </table>
                     </div>
@@ -463,11 +527,15 @@
             <div id="orders" class="content-section">
                 <div class="section-header">
                     <h3><i class="fas fa-shopping-cart"></i> Manajemen Pesanan</h3>
+<<<<<<< HEAD
                     <div style="display:flex;align-items:center;gap:14px;margin-left:auto">
                         <div><small>Rata-rata nilai</small> <strong id="avg-order-amount">Rp 0</strong></div>
                         <div><small>Rata-rata item</small> <strong id="avg-items-per-order">0</strong></div>
                         <input id="search-orders" class="form-control" placeholder="Cari pesanan..." oninput="renderOrdersTable()" style="max-width:240px">
                     </div>
+=======
+                    <input id="search-orders" class="form-control" placeholder="Cari pesanan..." oninput="renderOrdersTable()" style="margin-left:auto;max-width:240px">
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                 </div>
                 <div class="section-body">
                     <div class="table-container">
@@ -479,6 +547,7 @@
                 </div>
             </div>
 
+<<<<<<< HEAD
             <!-- Expenses & Profit/Loss -->
             <div id="expenses" class="content-section">
                 <div class="section-header">
@@ -541,6 +610,8 @@
                 </div>
             </div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <!-- User Tasks -->
             <div id="user-tasks" class="content-section">
                 <div class="section-header">
@@ -644,6 +715,7 @@
         <div class="modal-footer"><button class="btn btn-primary" onclick="saveAdmins()"><i class="fas fa-save"></i> Simpan Admin</button><button class="btn btn-outline" onclick="closeAdminsModal()">Batal</button></div>
     </div></div>
 
+<<<<<<< HEAD
     <!-- Support Chat Modal -->
     <div id="support-chat-modal" class="modal"><div class="modal-content" style="max-width:760px">
         <div class="modal-header"><h3>Support Chat</h3><button class="btn btn-outline btn-sm" onclick="closeSupportChatModal()"><i class="fas fa-times"></i></button></div>
@@ -671,6 +743,8 @@
         <div class="modal-footer"><button class="btn btn-outline" onclick="closeSupportChatModal()">Tutup</button></div>
     </div></div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     <!-- Categories Modal -->
     <div id="categories-modal" class="modal"><div class="modal-content">
         <div class="modal-header"><h3 id="categories-modal-title">Tambah Kategori Baru</h3><button class="btn btn-outline btn-sm" onclick="closeCategoriesModal()"><i class="fas fa-times"></i></button></div>
@@ -694,6 +768,7 @@
                     <div><label>Kategori *</label><select class="form-control" name="category_id" required><option value="">Pilih Kategori</option></select></div>
                 </div>
                 <div style="margin-top:8px"><label>Subtitle</label><input class="form-control" name="subtitle"></div>
+<<<<<<< HEAD
                 <div style="margin-top:8px">
                     <label>Summary</label>
                     <div style="display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap">
@@ -738,6 +813,12 @@
                         <input id="materi-video-upload" type="file" accept="video/*" style="display:none" onchange="previewVideo(this,'materi-video-preview')">
                         <input id="materi-video-link" type="url" class="form-control" placeholder="atau link video (YouTube/MP4)" style="margin-top:6px" oninput="previewVideoLink(this.value)">
                     </div>
+=======
+                <div style="margin-top:8px"><label>Summary</label><textarea class="form-control" name="summary" rows="3"></textarea></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+                    <div><label>Gambar</label><div class="file-upload" onclick="document.getElementById('materi-image-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload</p><img id="materi-image-preview" class="preview-image"></div><input id="materi-image-upload" type="file" accept="image/*" style="display:none" onchange="previewImage(this,'materi-image-preview')"></div>
+                    <div><label>Video</label><div class="file-upload" onclick="document.getElementById('materi-video-upload').click()"><i class="fas fa-cloud-upload-alt"></i><p>Klik untuk upload</p><video id="materi-video-preview" class="preview-image" controls style="display:none"></video></div><input id="materi-video-upload" type="file" accept="video/*" style="display:none" onchange="previewVideo(this,'materi-video-preview')"></div>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                 </div>
                                 <div style="margin-top:8px">
                     <label>Audio</label>
@@ -797,8 +878,12 @@
                 <input type="hidden" id="products-id" name="id">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
                     <div><label>Nama Produk *</label><input class="form-control" name="name" required></div>
+<<<<<<< HEAD
                     <div><label>Harga Jual *</label><input class="form-control" name="price" type="number" step="0.01" required></div>
                     <div><label>Harga Modal</label><input class="form-control" name="buy_price" type="number" step="0.01" value="0"></div>
+=======
+                    <div><label>Harga *</label><input class="form-control" name="price" type="number" step="0.01" required></div>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
                 </div>
                 <div style="margin-top:8px"><label>Deskripsi</label><textarea class="form-control" name="description" rows="3"></textarea></div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
@@ -821,6 +906,7 @@
         </div>
     </div></div>
 
+<<<<<<< HEAD
     <!-- Content Preview Modal -->
     <div id="content-preview-modal" class="modal"><div class="modal-content" style="max-width:800px">
         <div class="modal-header"><h3>Pratinjau Konten</h3><button class="btn btn-outline btn-sm" onclick="closePreviewModal()"><i class="fas fa-times"></i></button></div>
@@ -830,6 +916,8 @@
         <div class="modal-footer"><button class="btn btn-outline" onclick="closePreviewModal()">Tutup</button></div>
     </div></div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     <!-- User Tasks Modal -->
     <div id="user-tasks-modal" class="modal"><div class="modal-content">
         <div class="modal-header"><h3 id="user-tasks-modal-title">Tambah Tugas Baru</h3><button class="btn btn-outline btn-sm" onclick="closeUserTasksModal()"><i class="fas fa-times"></i></button></div>
@@ -908,6 +996,7 @@
         <div class="modal-footer"><button class="btn btn-outline" onclick="closeUserProgressModal()">Tutup</button></div>
     </div></div>
 
+<<<<<<< HEAD
     <!-- Order Detail Modal -->
     <div id="order-detail-modal" class="modal"><div class="modal-content" style="max-width:700px;">
         <div class="modal-header"><h3>Detail Pesanan</h3><button class="btn btn-outline btn-sm" onclick="closeOrderDetailModal()"><i class="fas fa-times"></i></button></div>
@@ -923,6 +1012,8 @@
         <div class="modal-footer"><button class="btn btn-outline" onclick="closeOrderDetailModal()">Tutup</button></div>
     </div></div>
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     <!-- Confirm Delete -->
     <div id="confirm-modal" class="modal"><div class="modal-content" style="max-width:400px"><div class="modal-header"><h3>Konfirmasi Hapus</h3></div><div class="modal-body"><p id="confirm-message">Apakah Anda yakin ingin menghapus item ini?</p></div><div class="modal-footer"><button class="btn btn-danger" id="confirm-delete-btn"><i class="fas fa-trash"></i> Ya, Hapus</button><button class="btn btn-outline" onclick="closeConfirmModal()">Batal</button></div></div></div>
 
@@ -947,6 +1038,7 @@ const API_BASE = '/api';
     applyTheme(savedTheme);
 
     document.addEventListener('click', function(e){
+<<<<<<< HEAD
         const themeBtn = e.target.closest('#theme-toggle');
         if (themeBtn){
             const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
@@ -969,13 +1061,26 @@ function toggleMenu(force){
     document.body.classList.toggle('menu-open', shouldOpen);
 }
 
+=======
+        const toggle = e.target.closest('#theme-toggle');
+        if (!toggle) return;
+        const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+    });
+})();
+
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // Helper untuk menormalkan URL file agar tidak mengarah ke domain salah
 function normalizeFileUrl(url) {
     if (!url) return '';
     try {
+<<<<<<< HEAD
         // Placeholder inline untuk mengganti via.placeholder.com agar tidak memicu DNS error
         const PLACEHOLDER_THUMB = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect fill="%23cccccc" width="600" height="400"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23333" font-size="28">Placeholder</text></svg>';
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         // Tangani path relatif ke /uploads/: double-encode '%' agar cocok dengan nama file lama yang sudah di-encode
         if (typeof url === 'string' && url.startsWith('/uploads/')) {
             const [pathOnly, query = ''] = url.split('?');
@@ -986,6 +1091,7 @@ function normalizeFileUrl(url) {
         // Bangun URL absolut berdasarkan origin saat ini
         const u = new URL(url, window.location.origin);
 
+<<<<<<< HEAD
         // Jika URL mengarah ke Supabase Storage (render/object), arahkan ke proxy lokal /uploads untuk menghindari ORB
         if (/\.supabase\.co$/.test(u.hostname) && /\/storage\/v1\//.test(u.pathname)) {
             // Dukungan untuk:
@@ -999,6 +1105,8 @@ function normalizeFileUrl(url) {
             }
         }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         // Jika menuju folder uploads, pastikan '%' di path di-double-encode
         if (u.pathname.startsWith('/uploads/')) {
             const safePath = u.pathname.replace(/%/g, '%25');
@@ -1011,11 +1119,14 @@ function normalizeFileUrl(url) {
             return `${window.location.origin}${safePath}${u.search || ''}`;
         }
 
+<<<<<<< HEAD
         // Ganti placeholder eksternal dengan data URL inline untuk mencegah ERR_NAME_NOT_RESOLVED
         if (u.hostname === 'via.placeholder.com') {
             return PLACEHOLDER_THUMB;
         }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         return u.href;
     } catch (e) {
         return url;
@@ -1024,7 +1135,11 @@ function normalizeFileUrl(url) {
 
 // ----------------- STATE -----------------
 let admins = [], categories = [], profiles = [], materi = [], quizzes = [], questions = [], options = [], quiz_attempts = [], rewards = [], chat_rooms = [], notifications = [];
+<<<<<<< HEAD
 let products = [], orders = [], user_tasks = [], user_favorites = [], order_items = [], expenses = [];
+=======
+let products = [], orders = [], user_tasks = [], user_favorites = [];
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 // Global variables for editing
 // Variabel ini sudah dideklarasikan di tempat lain, jadi tidak perlu dideklarasikan ulang
 // let currentEditingItem = null, currentEditingType = null;
@@ -1068,6 +1183,7 @@ function previewAudio(input, previewId) {
     }
 }
 
+<<<<<<< HEAD
 // ---- Generic content preview modal ----
 function openPreview(kind, src) {
     const modal = document.getElementById('content-preview-modal');
@@ -1405,6 +1521,8 @@ function insertImageIntoEditor(url, alt){
     renderMateriSummaryPreview();
 }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 function formatDate(d){
     if(!d) return '-';
     try {
@@ -1507,7 +1625,11 @@ async function safeUpload(table, file) {
     const fd = new FormData();
     fd.append('file', file);
     try {
+<<<<<<< HEAD
         const response = await fetch(`${API_BASE}/upload/${table}`, {
+=======
+        const response = await fetch(`${API_BASE.replace('/api','')}/upload/${table}`, {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             method: 'POST',
             body: fd
         });
@@ -1551,7 +1673,10 @@ function showSection(id){
         'user-tasks':'Tugas Pengguna',
         'user-favorites':'Favorit Pengguna',
         'chat-rooms':'Forum Chat',
+<<<<<<< HEAD
         'support':'Support Chat',
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         'notifications':'Notifikasi',
         'settings':'Pengaturan Sistem'
     };
@@ -1569,6 +1694,7 @@ function closeCategoriesModal() { document.getElementById('categories-modal').st
 
 function showMateriModal() { 
     populateCategoriesDropdown();
+<<<<<<< HEAD
     // reset form fields and previews for new entry
     const form = document.getElementById('materi-form');
     if (form) form.reset();
@@ -1581,6 +1707,8 @@ function showMateriModal() {
     if (editor) { editor.innerHTML = ''; }
     syncEditorToTextarea();
     renderMateriSummaryPreview();
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     document.getElementById('materi-modal').style.display = 'flex'; 
 }
 function closeMateriModal() { document.getElementById('materi-modal').style.display = 'none'; }
@@ -1608,6 +1736,7 @@ function showNotificationsModal() {
     populateNotificationsUsersDropdown();
     document.getElementById('notifications-modal').style.display = 'flex'; 
 }
+<<<<<<< HEAD
 
 function showSupportChatModal(){
     // Isi dropdown pengguna terlebih dahulu
@@ -1617,6 +1746,8 @@ function showSupportChatModal(){
     loadSupportMessages();
 }
 function closeSupportChatModal(){ document.getElementById('support-chat-modal').style.display = 'none'; }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 function closeNotificationsModal() { document.getElementById('notifications-modal').style.display = 'none'; }
 
 function showProfileModal() { document.getElementById('profile-modal').style.display = 'flex'; }
@@ -1715,7 +1846,11 @@ function editAdmins(id){
     
     if (admin.avatar_url) {
         const preview = document.getElementById('admins-avatar-preview');
+<<<<<<< HEAD
         preview.src = normalizeFileUrl(admin.avatar_url);
+=======
+        preview.src = admin.avatar_url;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         preview.style.display = 'block';
     }
     
@@ -1785,13 +1920,18 @@ async function saveMateri(){
     const materiData = {
         title: formData.get('title'),
         subtitle: formData.get('subtitle'),
+<<<<<<< HEAD
         // prefer HTML from editor (already sanitized and synced to textarea)
         summary: (formData.get('summary') || '').trim(),
+=======
+        summary: formData.get('summary'),
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         category_id: formData.get('category_id'),
         created_at: new Date().toISOString()
     };
     
     try {
+<<<<<<< HEAD
         // Handle links first
         const imageLink = (document.getElementById('materi-image-link')?.value || '').trim();
         const videoLink = (document.getElementById('materi-video-link')?.value || '').trim();
@@ -1809,11 +1949,18 @@ async function saveMateri(){
         }
 
         // If no links, fallback to uploads
+=======
+        // Handle file uploads
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         const imageFile = document.getElementById('materi-image-upload').files[0];
         const videoFile = document.getElementById('materi-video-upload').files[0];
         const audioFile = document.getElementById('materi-audio-upload').files[0];
         
+<<<<<<< HEAD
         if (!materiData.image_url && imageFile) {
+=======
+        if (imageFile) {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             try {
                 const uploadResult = await safeUpload('materi', imageFile);
                 materiData.image_url = uploadResult.url;
@@ -1822,7 +1969,11 @@ async function saveMateri(){
             }
         }
         
+<<<<<<< HEAD
         if (!materiData.video_url && videoFile) {
+=======
+        if (videoFile) {
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             try {
                 const uploadResult = await safeUpload('materi', videoFile);
                 materiData.video_url = uploadResult.url;
@@ -1865,6 +2016,7 @@ function editMateri(id){
     document.getElementById('materi-id').value = item.id;
     document.querySelector('#materi-form [name="title"]').value = item.title || '';
     document.querySelector('#materi-form [name="subtitle"]').value = item.subtitle || '';
+<<<<<<< HEAD
     const editor = document.getElementById('materi-summary-editor');
     if (editor){
         // load existing HTML as-is; if plain text, wrap into paragraph
@@ -1877,12 +2029,16 @@ function editMateri(id){
     }
     const ta = document.querySelector('#materi-form [name="summary"]');
     if (ta){ ta.value = sanitizeHtml(editor?.innerHTML || (item.summary || '')); }
+=======
+    document.querySelector('#materi-form [name="summary"]').value = item.summary || '';
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     document.querySelector('#materi-form [name="category_id"]').value = item.category_id || '';
     
     if (item.image_url) {
         const preview = document.getElementById('materi-image-preview');
         preview.src = normalizeFileUrl(item.image_url);
         preview.style.display = 'block';
+<<<<<<< HEAD
         const il = document.getElementById('materi-image-link');
         if (il) { il.value = item.image_url; }
     }
@@ -1901,13 +2057,18 @@ function editMateri(id){
             const thumb = document.getElementById('materi-video-thumb-preview');
             if (thumb) { thumb.style.display = 'none'; thumb.src=''; }
         }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     }
     
     currentEditingItem = item;
     currentEditingType = 'materi';
     populateCategoriesDropdown();
     document.getElementById('materi-modal').style.display = 'flex';
+<<<<<<< HEAD
     renderMateriSummaryPreview();
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 }
 
 // Rewards CRUD
@@ -1987,7 +2148,10 @@ async function saveProducts(){
         name: formData.get('name'),
         description: formData.get('description'),
         price: parseFloat(formData.get('price')) || 0,
+<<<<<<< HEAD
         buy_price: parseFloat(formData.get('buy_price')) || 0,
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         stock: parseInt(formData.get('stock')) || 0,
         category: formData.get('category'),
         created_at: new Date().toISOString()
@@ -2030,7 +2194,10 @@ function editProducts(id){
     document.querySelector('#products-form [name="name"]').value = item.name || '';
     document.querySelector('#products-form [name="description"]').value = item.description || '';
     document.querySelector('#products-form [name="price"]').value = item.price || 0;
+<<<<<<< HEAD
     document.querySelector('#products-form [name="buy_price"]').value = item.buy_price || 0;
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     document.querySelector('#products-form [name="stock"]').value = item.stock || 0;
     document.querySelector('#products-form [name="category"]').value = item.category || '';
     
@@ -2341,19 +2508,28 @@ function renderMateriTable(){
 
     data.forEach(m => {
         const category = categories.find(c => c.id === m.category_id) || { name: '-' };
+<<<<<<< HEAD
         const imgCell = m.image_url ? `<img src="${normalizeFileUrl(m.image_url)}" style="width:60px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="openPreview('image','${m.image_url}')">` : '-';
         const vidCell = m.video_url ? (isYouTubeUrl(m.video_url)
             ? `<img src="${getYouTubeThumbnail(m.video_url)}" style="width:60px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="openPreview('video','${m.video_url}')">`
             : `<button class="btn btn-outline btn-sm" onclick="openPreview('video','${m.video_url}')"><i class="fas fa-play"></i> Preview</button>`) : '-';
         const audCell = m.audio_url ? `<button class="btn btn-outline btn-sm" onclick="openPreview('audio','${m.audio_url}')"><i class="fas fa-play"></i></button>` : '-';
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${m.title}</td>
             <td>${m.subtitle || '-'}</td>
             <td>${category.name}</td>
+<<<<<<< HEAD
             <td>${imgCell}</td>
             <td>${vidCell}</td>
             <td>${audCell}</td>
+=======
+            <td>${m.image_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+            <td>${m.video_url ? '<i class="fas fa-video text-success"></i>' : '-'}</td>
+            <td>${m.audio_url ? '<i class="fas fa-volume-up text-success"></i>' : '-'}</td>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <td>${m.likes || 0}</td>
             <td>${formatDate(m.created_at)}</td>
             <td>
@@ -2474,13 +2650,20 @@ function renderRewardsTable(){
     }) : rewards;
 
     data.forEach(r => {
+<<<<<<< HEAD
         const logoCell = r.logo_url ? `<img src="${normalizeFileUrl(r.logo_url)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="openPreview('image','${r.logo_url}')">` : '-';
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${r.title}</td>
             <td>${r.subtitle}</td>
             <td>${r.points_cost}</td>
+<<<<<<< HEAD
             <td>${logoCell}</td>
+=======
+            <td>${r.logo_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <td><div style="width:20px;height:20px;background:${r.bg_color || '#eee'};border-radius:4px"></div></td>
             <td><div style="width:20px;height:20px;background:${r.button_color || '#aaa'};border-radius:4px"></div></td>
             <td>${r.type}</td>
@@ -2508,16 +2691,25 @@ function renderProductsTable(){
     }) : products;
 
     data.forEach(p => {
+<<<<<<< HEAD
         const imgCell = p.image_url ? `<img src="${normalizeFileUrl(p.image_url)}" style="width:60px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer" onclick="openPreview('image','${p.image_url}')">` : '-';
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${p.name || '-'}</td>
             <td>${p.description || '-'}</td>
             <td>Rp ${(p.price || 0).toLocaleString('id-ID')}</td>
+<<<<<<< HEAD
             <td>Rp ${(p.buy_price || 0).toLocaleString('id-ID')}</td>
             <td>${p.stock || 0}</td>
             <td>${p.category || '-'}</td>
             <td>${imgCell}</td>
+=======
+            <td>${p.stock || 0}</td>
+            <td>${p.category || '-'}</td>
+            <td>${p.image_url ? '<i class="fas fa-image text-success"></i>' : '-'}</td>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <td>${formatDate(p.created_at)}</td>
             <td>
                 <button class="btn btn-outline btn-sm" onclick="editProducts(${p.id})">
@@ -2549,6 +2741,7 @@ function renderOrdersTable(){
             <td>${(o.id || '').toString().substring(0,8)}...</td>
             <td>${user.full_name}</td>
             <td>Rp ${(o.total_amount || 0).toLocaleString('id-ID')}</td>
+<<<<<<< HEAD
             <td>
                 <select class="form-control" style="min-width:150px" onchange="updateOrderField('${o.id}','status',this.value)">
                     ${renderStatusOptions(o.status)}
@@ -2559,6 +2752,10 @@ function renderOrdersTable(){
                     ${renderPaymentMethodOptions(o.payment_method_name)}
                 </select>
             </td>
+=======
+            <td><span class="badge badge-${getOrderStatusBadge(o.status)}">${o.status || '-'}</span></td>
+            <td>${o.payment_method_name || '-'}</td>
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
             <td>${formatDate(o.created_at)}</td>
             <td>
                 <button class="btn btn-outline btn-sm" onclick="viewOrderDetails('${o.id}')">
@@ -2573,6 +2770,7 @@ function renderOrdersTable(){
     });
 }
 
+<<<<<<< HEAD
 function renderStatusOptions(curr){
     const statuses = ['pending_payment','paid','processing','shipped','delivered','cancelled'];
     const labels = {
@@ -2697,6 +2895,8 @@ async function saveExpense(){
     }
 }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 function renderUserTasksTable(){
     const tbody = document.getElementById('user-tasks-table');
     tbody.innerHTML = '';
@@ -2946,6 +3146,7 @@ function populateNotificationsUsersDropdown(){
 }
 
 // ----------------- HELPER FUNCTIONS -----------------
+<<<<<<< HEAD
 
 // Support Chat helpers
 function populateSupportUsersDropdown(){
@@ -3310,6 +3511,8 @@ async function initSupportRealtime(){
         console.warn('Init Realtime failed, fallback to polling:', e);
     }
 }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 function getOrderStatusBadge(status) {
     const statusMap = {
         'pending_payment': 'warning',
@@ -3374,6 +3577,7 @@ async function updateDashboardStats(){
     }
 }
 
+<<<<<<< HEAD
 // ----------------- REVENUE CHART -----------------
 function formatRupiah(n){
     try{
@@ -3714,6 +3918,8 @@ document.addEventListener('click', (e)=>{
     }
 });
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 function updateDashboardStatsFromState(){
     document.getElementById('stat-categories').textContent = categories.length;
     document.getElementById('stat-profiles').textContent = profiles.length;
@@ -3742,10 +3948,15 @@ async function loadAllData(){
             adminsData,
             productsData,
             ordersData,
+<<<<<<< HEAD
             orderItemsData,
             userTasksData,
             userFavoritesData,
             expensesData
+=======
+            userTasksData,
+            userFavoritesData
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         ] = await Promise.all([
             safeGet('categories'),
             safeGet('profiles'),
@@ -3760,10 +3971,15 @@ async function loadAllData(){
             safeGet('admins'),
             safeGet('products'),
             safeGet('orders'),
+<<<<<<< HEAD
             safeGet('order_items'),
             safeGet('tasks'),
             safeGet('user_favorites'),
             safeGet('expenses')
+=======
+            safeGet('tasks'),
+            safeGet('user_favorites')
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         ]);
 
         categories = categoriesData;
@@ -3779,10 +3995,15 @@ async function loadAllData(){
         admins = adminsData;
         products = productsData;
         orders = ordersData;
+<<<<<<< HEAD
         order_items = orderItemsData;
         user_tasks = userTasksData;
         user_favorites = userFavoritesData;
         expenses = expensesData;
+=======
+        user_tasks = userTasksData;
+        user_favorites = userFavoritesData;
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
         // Update UI
         updateDashboardStats();
@@ -3796,15 +4017,19 @@ async function loadAllData(){
         renderRewardsTable();
         renderProductsTable();
         renderOrdersTable();
+<<<<<<< HEAD
         renderExpensesTable();
         renderProfitLossSummary();
         renderExpenseProfitChart();
         renderPaymentMethodChart();
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         renderUserTasksTable();
         renderUserFavoritesTable();
         renderChatRoomsTable();
         renderNotificationsTable();
         renderRecentActivities();
+<<<<<<< HEAD
         renderRevenueChart();
         updateOrdersAverages();
         startRevenuePolling();
@@ -3812,6 +4037,8 @@ async function loadAllData(){
         loadSupportThreads();
         startSupportThreadsPolling();
         initSupportRealtime();
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         
         console.log('Data loaded successfully');
         
@@ -3842,6 +4069,7 @@ function checkAuthentication() {
 }
 
 function updateAdminProfile(admin) {
+<<<<<<< HEAD
     // Update avatar: gunakan foto bila ada, jika tidak pakai huruf/inisial
     const avatar = document.getElementById('user-avatar');
     if (avatar) {
@@ -3862,6 +4090,20 @@ function updateAdminProfile(admin) {
         adminName.textContent = admin.username || admin.full_name || 'Admin User';
     }
 
+=======
+    // Update avatar dengan inisial nama
+    const avatar = document.getElementById('user-avatar');
+    if (avatar && admin.username) {
+        avatar.textContent = admin.username.charAt(0).toUpperCase();
+    }
+    
+    // Update nama admin
+    const adminName = document.getElementById('admin-name');
+    if (adminName) {
+        adminName.textContent = admin.username || 'Admin User';
+    }
+    
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     // Update email admin (ganti role dengan email)
     const adminRole = document.getElementById('admin-role');
     if (adminRole) {
@@ -3891,9 +4133,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         .badge-danger { background: #f8d7da; color: #721c24; }
         .badge-info { background: #d1ecf1; color: #0c5460; }
         .badge-primary { background: #cce7ff; color: #004085; }
+<<<<<<< HEAD
         /* Perjelas kontrol di tabel agar tidak terpotong di desktop */
         .table td .form-control { min-width: 150px; }
         .table td select.form-control { padding-right: 24px; }
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
         @keyframes slideIn {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
@@ -3985,6 +4230,7 @@ function viewQuizAttemptDetails(id) {
 
 function closeAttemptModal(){ document.getElementById('attempt-modal').style.display = 'none'; }
 
+<<<<<<< HEAD
 function viewOrderDetails(id) {
     try{
         const order = (orders||[]).find(o => String(o.id) === String(id));
@@ -4051,6 +4297,9 @@ function viewOrderDetails(id) {
         showNotification('Gagal menampilkan detail pesanan', 'danger');
     }
 }
+=======
+function viewOrderDetails(id) { showNotification('Detail pesanan belum diimplementasikan', 'warning'); }
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
 
 function viewUserProgress(id) {
     const user = profiles.find(p => String(p.id) === String(id)) || { full_name: '-' };
@@ -4120,6 +4369,7 @@ async function saveQuizzes() {
 function saveQuestions() { showNotification('Simpan pertanyaan belum diimplementasikan', 'warning'); }
 function addOption() { showNotification('Tambah opsi belum diimplementasikan', 'warning'); }
 
+<<<<<<< HEAD
 // ===== Realtime revenue via polling =====
 let revenuePollHandle = null;
 async function refreshOrdersAndChart(){
@@ -4151,6 +4401,8 @@ function startRevenuePolling(intervalMs = 10000){
     revenuePollHandle = setInterval(refreshOrdersAndChart, intervalMs);
 }
 
+=======
+>>>>>>> 849f71ebd52ccf74d89e81d612a61c9f6f7e8f11
     </script>
 </body>
 </html>
