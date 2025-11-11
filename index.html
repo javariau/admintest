@@ -134,6 +134,7 @@
             <a class="nav-item" data-target="user-tasks"><i class="fas fa-tasks"></i><span>Tugas User</span></a>
             <a class="nav-item" data-target="user-favorites"><i class="fas fa-heart"></i><span>Favorit</span></a>
             <a class="nav-item" data-target="chat-rooms"><i class="fas fa-comments"></i><span>Forum Chat</span></a>
+            <a class="nav-item" data-target="support"><i class="fas fa-headset"></i><span>Support Chat</span></a>
             <a class="nav-item" data-target="notifications"><i class="fas fa-bell"></i><span>Notifikasi</span></a>
             <a class="nav-item" data-target="settings"><i class="fas fa-cog"></i><span>Pengaturan</span></a>
         </nav>
@@ -332,6 +333,62 @@
                             <thead><tr><th>Judul</th><th>Durasi</th><th>Jumlah Pertanyaan</th><th>Rating</th><th>Tanggal Dibuat</th><th>Aksi</th></tr></thead>
                             <tbody id="quizzes-table"></tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Chat -->
+            <style>
+            @media (max-width: 768px){
+              #support-split-view{ grid-template-columns: 1fr !important; height:auto !important; }
+              #support-thread-list{ height:auto !important; max-height:40vh; }
+              #support-panel-messages{ height:50vh !important; }
+            }
+            </style>
+            <div id="support" class="content-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-headset"></i> Support Chat</h3>
+                    <button class="btn btn-primary" style="margin-left:auto" onclick="showSupportChatModal()"><i class="fas fa-comment-dots"></i> Buka Chat</button>
+                </div>
+                <div class="section-body">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                        <div>
+                            <label>Pencarian Pengguna</label>
+                            <input id="support-user-search" class="form-control" placeholder="Cari pengguna..." oninput="filterSupportPreviewUsers(); renderSupportThreads()">
+                        </div>
+                        <div>
+                            <label>Pilih Pengguna</label>
+                            <select id="support-user-select" class="form-control">
+                                <option value="">Pilih Pengguna</option>
+                            </select>
+                        </div>
+                        <div style="align-self:flex-end">
+                            <button class="btn btn-outline" onclick="loadSupportPreview()"><i class="fas fa-sync"></i> Muat Percakapan</button>
+                        </div>
+                    </div>
+                    <div id="support-preview" style="margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:12px;min-height:120px">
+                        <small style="opacity:.7">Pilih pengguna lalu klik "Muat Percakapan" untuk melihat ringkasan pesan terakhir.</small>
+                    </div>
+                    <div id="support-split-view" style="display:grid;grid-template-columns:360px 1fr;gap:12px;margin-top:12px;height:70vh;border:1px solid var(--border);border-radius:10px;overflow:hidden">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:8px">
+                                <h4 style="margin:0;font-size:16px">Daftar Chat</h4>
+                                <button class="btn btn-outline btn-sm" onclick="loadSupportThreads()"><i class="fas fa-sync"></i> Muat Daftar</button>
+                            </div>
+                            <div id="support-thread-list" style="margin-top:8px;height:calc(70vh - 120px);overflow:auto;background:#111b21;color:#e9edef;border:0"></div>
+                        </div>
+                        <div>
+                            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center">
+                                <input id="support-panel-user-search" class="form-control" placeholder="Cari pengguna..." oninput="filterSupportPanelUsers()">
+                                <select id="support-panel-user" class="form-control"><option value="">Pilih Pengguna</option></select>
+                            </div>
+                            <div id="support-panel-messages" style="margin-top:10px;border:0;border-radius:8px;padding:10px;height:calc(70vh - 160px);overflow:auto;background:#0b141a;background-image:radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);background-size:8px 8px;color:#e9edef"></div>
+                            <div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:10px">
+                                <textarea id="support-panel-input" class="form-control" rows="2" placeholder="Tulis pesan..."></textarea>
+                                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="support-panel-as-admin" checked> Sebagai Admin</label>
+                                <button class="btn btn-primary" onclick="sendSupportMessagePanel()"><i class="fas fa-paper-plane"></i> Kirim</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -587,6 +644,33 @@
         <div class="modal-footer"><button class="btn btn-primary" onclick="saveAdmins()"><i class="fas fa-save"></i> Simpan Admin</button><button class="btn btn-outline" onclick="closeAdminsModal()">Batal</button></div>
     </div></div>
 
+    <!-- Support Chat Modal -->
+    <div id="support-chat-modal" class="modal"><div class="modal-content" style="max-width:760px">
+        <div class="modal-header"><h3>Support Chat</h3><button class="btn btn-outline btn-sm" onclick="closeSupportChatModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+                <div>
+                    <label>Pencarian Pengguna</label>
+                    <input id="support-chat-user-search" class="form-control" placeholder="Cari pengguna..." oninput="filterSupportUsers()">
+                </div>
+                <div>
+                    <label>Pengguna</label>
+                    <select id="support-chat-user" class="form-control"><option value="">Pilih Pengguna</option></select>
+                </div>
+                <div style="align-self:flex-end">
+                    <button class="btn btn-outline" onclick="loadSupportMessages()"><i class="fas fa-sync"></i> Muat</button>
+                </div>
+            </div>
+            <div id="support-chat-messages" style="margin-top:10px; border:1px solid var(--border); border-radius:8px; padding:10px; height:300px; overflow:auto; background:rgba(0,0,0,0.02)"></div>
+            <div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:10px">
+                <textarea id="support-chat-input" class="form-control" rows="2" placeholder="Tulis pesan..."></textarea>
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="support-chat-as-admin" checked> Sebagai Admin</label>
+                <button class="btn btn-primary" onclick="sendSupportMessage()"><i class="fas fa-paper-plane"></i> Kirim</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeSupportChatModal()">Tutup</button></div>
+    </div></div>
+
     <!-- Categories Modal -->
     <div id="categories-modal" class="modal"><div class="modal-content">
         <div class="modal-header"><h3 id="categories-modal-title">Tambah Kategori Baru</h3><button class="btn btn-outline btn-sm" onclick="closeCategoriesModal()"><i class="fas fa-times"></i></button></div>
@@ -610,7 +694,28 @@
                     <div><label>Kategori *</label><select class="form-control" name="category_id" required><option value="">Pilih Kategori</option></select></div>
                 </div>
                 <div style="margin-top:8px"><label>Subtitle</label><input class="form-control" name="subtitle"></div>
-                <div style="margin-top:8px"><label>Summary</label><textarea class="form-control" name="summary" rows="3" oninput="renderMateriSummaryPreview()"></textarea><div id="materi-summary-preview" style="margin-top:6px;border:1px dashed var(--border);padding:8px;border-radius:8px;min-height:50px;font-size:13px"></div></div>
+                <div style="margin-top:8px">
+                    <label>Summary</label>
+                    <div style="display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap">
+                        <div id="materi-rte-toolbar" style="display:flex;gap:6px;flex-wrap:wrap">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('bold')"><i class="fas fa-bold"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('italic')"><i class="fas fa-italic"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('underline')"><i class="fas fa-underline"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('formatBlock','H2')">H2</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('formatBlock','H3')">H3</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('formatBlock','P')">P</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="applySummaryFormat('createLink')"><i class="fas fa-link"></i></button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('materi-summary-image-upload').click()"><i class="fas fa-image"></i></button>
+                        </div>
+                        <input id="materi-summary-image-upload" type="file" accept="image/*" style="display:none" onchange="handleSummaryImageUpload(this)">
+                        <small style="opacity:.7">Editor kaya: Bold/Italic/Underline, Heading, List. Paste mempertahankan format.</small>
+                    </div>
+                    <div id="materi-summary-editor" contenteditable="true" class="form-control" style="min-height:90px;max-height:260px;overflow:auto;line-height:1.6;padding:8px"></div>
+                    <textarea class="form-control" name="summary" rows="3" style="display:none"></textarea>
+                    <div id="materi-summary-preview" style="margin-top:6px;border:1px dashed var(--border);padding:8px;border-radius:8px;min-height:50px;font-size:13px;line-height:1.7"></div>
+                </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
                     <div>
                         <label>Gambar</label>
@@ -1083,18 +1188,221 @@ function previewVideoLink(url) {
     }
 }
 
+// Global Markdown inline parser untuk digunakan di berbagai konteks (materi & support chat)
+function mdInline(text){
+    let html = String(text || '')
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;');
+    // Gambar ![alt](url)
+    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, alt, url) => {
+        try {
+            const normalized = normalizeFileUrl(url);
+            return `<img alt="${alt}" src="${normalized}" style="max-width:100%;border-radius:6px;margin:6px 0" loading="lazy">`;
+        } catch (_) {
+            return `<img alt="${alt}" src="${url}" style="max-width:100%;border-radius:6px;margin:6px 0" loading="lazy">`;
+        }
+    });
+    // Link [text](url)
+    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    // Bold/Italic
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return html;
+}
+
+// --- Rich text editor helpers for Materi summary ---
+function sanitizeHtml(html){
+    // Very small sanitizer: allow only a limited set of tags and attributes
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const ALLOWED_TAGS = ['B','STRONG','I','EM','U','P','BR','H2','H3','UL','OL','LI','A','IMG','BLOCKQUOTE'];
+    const ALLOWED_ATTRS = { 'A': ['href','target','rel'], 'IMG': ['src','alt','loading','style'] };
+
+    function clean(node){
+        if (node.nodeType === Node.TEXT_NODE) return node.cloneNode();
+        if (node.nodeType !== Node.ELEMENT_NODE) return document.createTextNode('');
+        const tag = node.tagName.toUpperCase();
+        if (!ALLOWED_TAGS.includes(tag)){
+            // unwrap children
+            const frag = document.createDocumentFragment();
+            node.childNodes.forEach(ch => frag.appendChild(clean(ch)));
+            return frag;
+        }
+        const el = document.createElement(tag);
+        // copy allowed attributes
+        (ALLOWED_ATTRS[tag] || []).forEach(attr => {
+            if (node.hasAttribute && node.hasAttribute(attr)) el.setAttribute(attr, node.getAttribute(attr));
+        });
+        // special: ensure links open safely
+        if (tag === 'A') { el.setAttribute('target','_blank'); el.setAttribute('rel','noopener'); }
+        node.childNodes.forEach(ch => el.appendChild(clean(ch)));
+        return el;
+    }
+
+    const out = document.createDocumentFragment();
+    template.content.childNodes.forEach(n => out.appendChild(clean(n)));
+    const wrapper = document.createElement('div');
+    wrapper.appendChild(out);
+    return wrapper.innerHTML;
+}
+
+function applySummaryFormat(cmd, value){
+    const editor = document.getElementById('materi-summary-editor');
+    if (!editor) return;
+    editor.focus();
+    if (cmd === 'createLink'){
+        const url = prompt('Masukkan URL (https://...):');
+        if (!url) return;
+        document.execCommand('createLink', false, url);
+    } else if (cmd === 'formatBlock'){
+        document.execCommand('formatBlock', false, value);
+    } else {
+        document.execCommand(cmd, false, value || null);
+    }
+    syncEditorToTextarea();
+    renderMateriSummaryPreview();
+}
+
+function syncEditorToTextarea(){
+    const editor = document.getElementById('materi-summary-editor');
+    const ta = document.querySelector('#materi-form [name="summary"]');
+    if (!editor || !ta) return;
+    // sanitize and store HTML
+    const html = sanitizeHtml(editor.innerHTML || '');
+    ta.value = html;
+}
+
+// handle paste: prefer pasted HTML but strip harmful tags
+document.addEventListener('paste', function(e){
+    const editor = document.getElementById('materi-summary-editor');
+    if (!editor) return;
+    if (!editor.contains(document.activeElement)) return;
+    e.preventDefault();
+    const clipboardData = (e.clipboardData || window.clipboardData);
+    const html = clipboardData.getData('text/html');
+    const text = clipboardData.getData('text/plain');
+    if (html) {
+        const clean = sanitizeHtml(html);
+        document.execCommand('insertHTML', false, clean);
+    } else if (text) {
+        // preserve line breaks
+        const escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+        document.execCommand('insertHTML', false, escaped);
+    }
+    syncEditorToTextarea();
+    renderMateriSummaryPreview();
+});
+
+// when editor content changes via typing
+document.addEventListener('input', function(e){
+    if (e.target && e.target.id === 'materi-summary-editor'){
+        syncEditorToTextarea();
+        renderMateriSummaryPreview();
+    }
+});
+
 function renderMateriSummaryPreview() {
     const src = (document.querySelector('#materi-form [name="summary"]')?.value || '').trim();
     const out = document.getElementById('materi-summary-preview');
-    // Minimal markdown: images ![alt](url), links [text](url), **bold**, *italic*, line breaks
-    let html = src
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    html = html.replace(/!\[([^\]]*)\]\(([^\)]+)\)/g, '<img alt="$1" src="$2" style="max-width:100%">');
-    html = html.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    html = html.replace(/\n/g, '<br>');
-    out.innerHTML = html;
+
+    // Normalisasi spasi: hapus spasi di awal/akhir dan kurangi baris kosong berturut-turut
+    const normalized = src.replace(/\s+$/,'').replace(/\n{3,}/g,'\n\n');
+    const lines = normalized.split(/\r?\n/);
+    let i = 0; let html = '';
+    while (i < lines.length){
+        const line = lines[i];
+        // Lewati baris kosong
+        if (!line.trim()) { i++; continue; }
+        // Heading # / ## / ###
+        let m;
+        if ((m = line.match(/^\s*###\s+(.+)/))) { html += `<h4>${mdInline(m[1])}</h4>`; i++; continue; }
+        if ((m = line.match(/^\s*##\s+(.+)/))) { html += `<h3>${mdInline(m[1])}</h3>`; i++; continue; }
+        if ((m = line.match(/^\s*#\s+(.+)/))) { html += `<h2>${mdInline(m[1])}</h2>`; i++; continue; }
+        // Blockquote
+        if ((m = line.match(/^\s*>\s+(.+)/))) { html += `<blockquote>${mdInline(m[1])}</blockquote>`; i++; continue; }
+        // Unordered list
+        if (/^\s*[-*]\s+/.test(line)){
+            let items = [];
+            while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])){
+                items.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+                i++;
+            }
+            html += '<ul>' + items.map(it => `<li>${mdInline(it)}</li>`).join('') + '</ul>';
+            continue;
+        }
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)){
+            let items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])){
+                items.push(lines[i].replace(/^\s*\d+\.\s+/, ''));
+                i++;
+            }
+            html += '<ol>' + items.map(it => `<li>${mdInline(it)}</li>`).join('') + '</ol>';
+            continue;
+        }
+        // Paragraph: kumpulkan sampai baris kosong berikutnya
+        let paragraph = [line]; i++;
+        while (i < lines.length && lines[i].trim()) { paragraph.push(lines[i]); i++; }
+        html += `<p>${mdInline(paragraph.join(' '))}</p>`;
+    }
+    // jika src tampaknya adalah HTML (mengandung '<'), gunakan langsung setelah sanitasi
+    if (/<[a-z][\s\S]*>/i.test(src)){
+        out.innerHTML = src ? sanitizeHtml(src) : '<span style="opacity:.6">Tulis ringkasan materi di sini…</span>';
+    } else {
+        out.innerHTML = html || '<span style="opacity:.6">Tulis ringkasan materi di sini…</span>';
+    }
+}
+
+function insertTextAtSummary(text) {
+    const ta = document.querySelector('#materi-form [name="summary"]');
+    if (!ta) return;
+    const start = (typeof ta.selectionStart === 'number') ? ta.selectionStart : ta.value.length;
+    const end = (typeof ta.selectionEnd === 'number') ? ta.selectionEnd : ta.value.length;
+    const before = ta.value.slice(0, start);
+    const after = ta.value.slice(end);
+    ta.value = before + text + after;
+    ta.focus();
+    try { ta.selectionStart = ta.selectionEnd = start + text.length; } catch (_) {}
+    renderMateriSummaryPreview();
+}
+
+async function handleSummaryImageUpload(input){
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+        const result = await safeUpload('materi', file);
+        const url = normalizeFileUrl(result.url);
+        const alt = (file.name || 'Gambar').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+        insertImageIntoEditor(url, alt);
+        showNotification('Gambar ditambahkan ke summary', 'success');
+    } catch (err) {
+        console.error('Summary image upload failed', err);
+        showNotification('Gagal menambahkan gambar ke summary', 'danger');
+    } finally {
+        input.value = '';
+    }
+}
+
+function insertImageIntoEditor(url, alt){
+    const editor = document.getElementById('materi-summary-editor');
+    if (!editor){ return insertTextAtSummary(`![${alt}](${url})`); }
+    editor.focus();
+    try {
+        // insert via execCommand for caret position
+        document.execCommand('insertImage', false, url);
+        // set attributes on the last inserted image
+        const imgs = editor.querySelectorAll('img');
+        const img = imgs[imgs.length-1];
+        if (img){ img.alt = alt; img.style.maxWidth = '100%'; img.style.borderRadius = '6px'; img.style.margin = '6px 0'; img.loading = 'lazy'; }
+    } catch(_) {
+        // fallback: append at end
+        const img = document.createElement('img');
+        img.src = url; img.alt = alt; img.style.maxWidth='100%'; img.style.borderRadius='6px'; img.style.margin='6px 0'; img.loading='lazy';
+        editor.appendChild(img);
+    }
+    syncEditorToTextarea();
+    renderMateriSummaryPreview();
 }
 
 function formatDate(d){
@@ -1243,6 +1551,7 @@ function showSection(id){
         'user-tasks':'Tugas Pengguna',
         'user-favorites':'Favorit Pengguna',
         'chat-rooms':'Forum Chat',
+        'support':'Support Chat',
         'notifications':'Notifikasi',
         'settings':'Pengaturan Sistem'
     };
@@ -1267,6 +1576,10 @@ function showMateriModal() {
         .forEach(id => { const el = document.getElementById(id); if (el) { el.style.display='none'; if (el.tagName==='VIDEO'){ el.removeAttribute('src'); el.load?.(); } else { el.removeAttribute('src'); } }});
     const il = document.getElementById('materi-image-link'); if (il) il.value='';
     const vl = document.getElementById('materi-video-link'); if (vl) vl.value='';
+    // reset editor
+    const editor = document.getElementById('materi-summary-editor');
+    if (editor) { editor.innerHTML = ''; }
+    syncEditorToTextarea();
     renderMateriSummaryPreview();
     document.getElementById('materi-modal').style.display = 'flex'; 
 }
@@ -1295,6 +1608,15 @@ function showNotificationsModal() {
     populateNotificationsUsersDropdown();
     document.getElementById('notifications-modal').style.display = 'flex'; 
 }
+
+function showSupportChatModal(){
+    // Isi dropdown pengguna terlebih dahulu
+    populateSupportUsersDropdown();
+    document.getElementById('support-chat-modal').style.display = 'flex';
+    // Muat pesan jika user sudah dipilih
+    loadSupportMessages();
+}
+function closeSupportChatModal(){ document.getElementById('support-chat-modal').style.display = 'none'; }
 function closeNotificationsModal() { document.getElementById('notifications-modal').style.display = 'none'; }
 
 function showProfileModal() { document.getElementById('profile-modal').style.display = 'flex'; }
@@ -1463,7 +1785,8 @@ async function saveMateri(){
     const materiData = {
         title: formData.get('title'),
         subtitle: formData.get('subtitle'),
-        summary: formData.get('summary'),
+        // prefer HTML from editor (already sanitized and synced to textarea)
+        summary: (formData.get('summary') || '').trim(),
         category_id: formData.get('category_id'),
         created_at: new Date().toISOString()
     };
@@ -1542,7 +1865,18 @@ function editMateri(id){
     document.getElementById('materi-id').value = item.id;
     document.querySelector('#materi-form [name="title"]').value = item.title || '';
     document.querySelector('#materi-form [name="subtitle"]').value = item.subtitle || '';
-    document.querySelector('#materi-form [name="summary"]').value = item.summary || '';
+    const editor = document.getElementById('materi-summary-editor');
+    if (editor){
+        // load existing HTML as-is; if plain text, wrap into paragraph
+        const sum = item.summary || '';
+        if (/<[a-z][\s\S]*>/i.test(sum)){
+            editor.innerHTML = sanitizeHtml(sum);
+        } else {
+            editor.innerHTML = sum ? `<p>${mdInline(sum)}</p>` : '';
+        }
+    }
+    const ta = document.querySelector('#materi-form [name="summary"]');
+    if (ta){ ta.value = sanitizeHtml(editor?.innerHTML || (item.summary || '')); }
     document.querySelector('#materi-form [name="category_id"]').value = item.category_id || '';
     
     if (item.image_url) {
@@ -1573,6 +1907,7 @@ function editMateri(id){
     currentEditingType = 'materi';
     populateCategoriesDropdown();
     document.getElementById('materi-modal').style.display = 'flex';
+    renderMateriSummaryPreview();
 }
 
 // Rewards CRUD
@@ -2611,6 +2946,370 @@ function populateNotificationsUsersDropdown(){
 }
 
 // ----------------- HELPER FUNCTIONS -----------------
+
+// Support Chat helpers
+function populateSupportUsersDropdown(){
+    const sel1 = document.getElementById('support-user-select');
+    const sel2 = document.getElementById('support-chat-user');
+    const sel3 = document.getElementById('support-panel-user');
+    const fill = (selectEl) => {
+        if (!selectEl) return;
+        selectEl.innerHTML = '<option value="">Pilih Pengguna</option>';
+        (profiles || []).forEach(user => {
+            const opt = document.createElement('option');
+            opt.value = user.id;
+            opt.textContent = user.full_name || user.username || user.email || 'Tanpa Nama';
+            selectEl.appendChild(opt);
+        });
+    };
+    if (Array.isArray(profiles) && profiles.length > 0){
+        window.supportUsersCache = profiles.slice();
+        fill(sel1); fill(sel2); fill(sel3);
+        return;
+    }
+    handleFetch(`${API_BASE}/users`).then(users => { profiles = users; window.supportUsersCache = users.slice(); fill(sel1); fill(sel2); fill(sel3); }).catch(()=>{ fill(sel1); fill(sel2); fill(sel3); });
+}
+
+// Filter dropdown pengguna di modal Support Chat
+function filterSupportUsers(){
+    const term = (document.getElementById('support-chat-user-search')?.value || '').toLowerCase().trim();
+    const selectEl = document.getElementById('support-chat-user');
+    if (!selectEl) return;
+    const source = Array.isArray(window.supportUsersCache) && window.supportUsersCache.length ? window.supportUsersCache : (profiles || []);
+    const filtered = term ? source.filter(u => {
+        const name = (u.full_name || u.username || u.email || '').toLowerCase();
+        return name.includes(term);
+    }) : source;
+    selectEl.innerHTML = '<option value="">Pilih Pengguna</option>';
+    filtered.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.full_name || u.username || u.email || 'Tanpa Nama';
+        selectEl.appendChild(opt);
+    });
+}
+
+// Filter untuk dropdown di section Support (preview)
+function filterSupportPreviewUsers(){
+    const term = (document.getElementById('support-user-search')?.value || '').toLowerCase().trim();
+    const selectEl = document.getElementById('support-user-select');
+    if (!selectEl) return;
+    const source = Array.isArray(window.supportUsersCache) && window.supportUsersCache.length ? window.supportUsersCache : (profiles || []);
+    const filtered = term ? source.filter(u => {
+        const name = (u.full_name || u.username || u.email || '').toLowerCase();
+        return name.includes(term);
+    }) : source;
+    selectEl.innerHTML = '<option value="">Pilih Pengguna</option>';
+    filtered.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.full_name || u.username || u.email || 'Tanpa Nama';
+        selectEl.appendChild(opt);
+    });
+}
+
+function loadSupportPreview(){
+    const userId = document.getElementById('support-user-select')?.value;
+    const preview = document.getElementById('support-preview');
+    if (!userId){ preview.innerHTML = '<small style="opacity:.7">Pilih pengguna terlebih dahulu.</small>'; return; }
+    handleFetch(`${API_BASE}/support_messages?user_id=${encodeURIComponent(userId)}`)
+        .then(msgs => {
+            if (!Array.isArray(msgs) || msgs.length===0){ preview.innerHTML = '<small>Tidak ada pesan.</small>'; return; }
+            const last = msgs.slice(-5);
+            preview.innerHTML = last.map(m => `<div style="margin:6px 0"><strong>${m.is_from_admin? 'Admin':'User'}:</strong> ${mdInline(m.content)} <small style="opacity:.6">${new Date(m.created_at).toLocaleString()}</small></div>`).join('');
+        })
+        .catch(err => { preview.innerHTML = `<small class="text-danger">Gagal memuat: ${err.message}</small>`; });
+}
+
+function loadSupportMessages(){
+    const userId = document.getElementById('support-chat-user')?.value;
+    const box = document.getElementById('support-chat-messages');
+    if (!userId || !box){ return; }
+    // Tandai sebagai dibaca ketika percakapan dimuat
+    try { markSupportThreadRead(userId); } catch {}
+    handleFetch(`${API_BASE}/support_messages?user_id=${encodeURIComponent(userId)}`)
+        .then(msgs => {
+            box.innerHTML = '';
+            const adminTimes = (msgs||[]).filter(x => !!x.is_from_admin).map(x => new Date(x.created_at).getTime());
+            (msgs||[]).forEach(m => {
+                const isAdmin = !!m.is_from_admin;
+                const wrap = document.createElement('div');
+                wrap.style.display = 'flex';
+                wrap.style.justifyContent = isAdmin ? 'flex-end' : 'flex-start';
+                wrap.style.margin = '8px 0';
+
+                const bubble = document.createElement('div');
+                bubble.style.maxWidth = '80%';
+                bubble.style.padding = '8px 10px';
+                bubble.style.borderRadius = '12px';
+                bubble.style.background = isAdmin ? '#005c4b' : '#202c33';
+                bubble.style.color = '#e9edef';
+                bubble.style.border = '0';
+                bubble.style.boxShadow = '0 1px 1px rgba(0,0,0,0.08)';
+
+                const header = document.createElement('div');
+                const roleLabel = `<small style="font-weight:600;opacity:.8">${isAdmin ? 'Admin' : 'User'}</small>`;
+                let statusLabel = '';
+                if (!isAdmin) {
+                    const t = new Date(m.created_at).getTime();
+                    const replied = adminTimes.some(ts => ts > t);
+                    if (replied) {
+                        statusLabel = `<small style="margin-left:8px;background:#e7f8e7;border:1px solid #b9e3b9;border-radius:6px;padding:2px 6px;color:#1e6f1e">Dibalas</small>`;
+                    } else {
+                        statusLabel = `<small style="margin-left:8px;background:#fff6e5;border:1px solid #f3d59b;border-radius:6px;padding:2px 6px;color:#7a5a1a">Belum dibalas</small>`;
+                    }
+                }
+                header.innerHTML = roleLabel + statusLabel;
+
+                const body = document.createElement('div');
+                body.innerHTML = mdInline(m.content);
+                body.style.marginTop = '4px';
+
+                const ts = document.createElement('div');
+                ts.innerHTML = `<small style="opacity:.65">${new Date(m.created_at).toLocaleString()}</small>`;
+                ts.style.textAlign = 'right';
+                ts.style.marginTop = '6px';
+
+                bubble.appendChild(header);
+                bubble.appendChild(body);
+                bubble.appendChild(ts);
+                wrap.appendChild(bubble);
+                box.appendChild(wrap);
+            });
+            box.scrollTop = box.scrollHeight;
+        })
+        .catch(err => { box.innerHTML = `<small class="text-danger">Gagal memuat: ${err.message}</small>`; });
+}
+
+// ======= Panel percakapan di halaman (split-view) =======
+function filterSupportPanelUsers(){
+    const term = (document.getElementById('support-panel-user-search')?.value || '').toLowerCase().trim();
+    const selectEl = document.getElementById('support-panel-user');
+    if (!selectEl) return;
+    const source = Array.isArray(window.supportUsersCache) && window.supportUsersCache.length ? window.supportUsersCache : (profiles || []);
+    const filtered = term ? source.filter(u => {
+        const name = (u.full_name || u.username || u.email || '').toLowerCase();
+        return name.includes(term);
+    }) : source;
+    selectEl.innerHTML = '<option value="">Pilih Pengguna</option>';
+    filtered.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.full_name || u.username || u.email || 'Tanpa Nama';
+        selectEl.appendChild(opt);
+    });
+}
+
+function openSupportThreadPanel(userId){
+    const sel = document.getElementById('support-panel-user');
+    if (sel){ sel.value = userId; }
+    markSupportThreadRead(userId);
+    loadSupportMessagesPanel();
+}
+
+function loadSupportMessagesPanel(){
+    const userId = document.getElementById('support-panel-user')?.value;
+    const box = document.getElementById('support-panel-messages');
+    if (!userId || !box){ return; }
+    try { markSupportThreadRead(userId); } catch {}
+    handleFetch(`${API_BASE}/support_messages?user_id=${encodeURIComponent(userId)}`)
+        .then(msgs => {
+            box.innerHTML = '';
+            const adminTimes = (msgs||[]).filter(x => !!x.is_from_admin).map(x => new Date(x.created_at).getTime());
+            (msgs||[]).forEach(m => {
+                const isAdmin = !!m.is_from_admin;
+                const wrap = document.createElement('div');
+                wrap.style.display = 'flex';
+                wrap.style.justifyContent = isAdmin ? 'flex-end' : 'flex-start';
+                wrap.style.margin = '8px 0';
+
+                const bubble = document.createElement('div');
+                bubble.style.maxWidth = '80%';
+                bubble.style.padding = '8px 10px';
+                bubble.style.borderRadius = '12px';
+                bubble.style.background = isAdmin ? '#005c4b' : '#202c33';
+                bubble.style.color = '#e9edef';
+                bubble.style.border = '0';
+                bubble.style.boxShadow = '0 1px 1px rgba(0,0,0,0.08)';
+
+                const header = document.createElement('div');
+                const roleLabel = `<small style="font-weight:600;opacity:.8">${isAdmin ? 'Admin' : 'User'}</small>`;
+                let statusLabel = '';
+                if (!isAdmin) {
+                    const t = new Date(m.created_at).getTime();
+                    const replied = adminTimes.some(ts => ts > t);
+                    if (replied) {
+                        statusLabel = `<small style="margin-left:8px;background:#e7f8e7;border:1px solid #b9e3b9;border-radius:6px;padding:2px 6px;color:#1e6f1e">Dibalas</small>`;
+                    } else {
+                        statusLabel = `<small style="margin-left:8px;background:#fff6e5;border:1px solid #f3d59b;border-radius:6px;padding:2px 6px;color:#7a5a1a">Belum dibalas</small>`;
+                    }
+                }
+                header.innerHTML = roleLabel + statusLabel;
+
+                const body = document.createElement('div');
+                body.innerHTML = mdInline(m.content || '');
+                body.style.marginTop = '4px';
+
+                const footer = document.createElement('div');
+                footer.innerHTML = `<small style="opacity:.65">${new Date(m.created_at).toLocaleString()}</small>`;
+                footer.style.marginTop = '6px';
+
+                bubble.appendChild(header);
+                bubble.appendChild(body);
+                bubble.appendChild(footer);
+                wrap.appendChild(bubble);
+                box.appendChild(wrap);
+            });
+            box.scrollTop = box.scrollHeight;
+        })
+        .catch(err => { box.innerHTML = `<small class="text-danger">Gagal memuat: ${err.message}</small>`; });
+}
+
+function sendSupportMessagePanel(){
+    const userId = document.getElementById('support-panel-user')?.value;
+    const input = document.getElementById('support-panel-input');
+    const isAdmin = document.getElementById('support-panel-as-admin')?.checked;
+    const content = (input?.value || '').trim();
+    if (!userId){ showNotification('Pilih pengguna terlebih dahulu','warning'); return; }
+    if (!content){ showNotification('Isi pesan tidak boleh kosong','warning'); return; }
+    handleFetch(`${API_BASE}/support_messages`, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ user_id: userId, content, is_from_admin: !!isAdmin })
+    }).then(() => { input.value=''; loadSupportMessagesPanel(); }).catch(err => { showNotification('Gagal mengirim: '+err.message, 'danger'); });
+}
+
+function sendSupportMessage(){
+    const userId = document.getElementById('support-chat-user')?.value;
+    const input = document.getElementById('support-chat-input');
+    const isAdmin = document.getElementById('support-chat-as-admin')?.checked;
+    const content = (input?.value || '').trim();
+    if (!userId){ showNotification('Pilih pengguna terlebih dahulu','warning'); return; }
+    if (!content){ showNotification('Isi pesan tidak boleh kosong','warning'); return; }
+    handleFetch(`${API_BASE}/support_messages`, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ user_id: userId, content, is_from_admin: !!isAdmin })
+    }).then(() => { input.value=''; loadSupportMessages(); }).catch(err => { showNotification('Gagal mengirim: '+err.message, 'danger'); });
+}
+
+// ======= Daftar thread Support (seperti WhatsApp) =======
+function loadSupportThreads(){
+    const list = document.getElementById('support-thread-list');
+    if (!list) return;
+    handleFetch(`${API_BASE}/support_threads`)
+        .then(threads => {
+            window.supportThreads = Array.isArray(threads) ? threads : [];
+            renderSupportThreads();
+        })
+        .catch(err => {
+            list.innerHTML = `<small class="text-danger">Gagal memuat daftar chat: ${err.message}</small>`;
+        });
+}
+
+function renderSupportThreads(){
+    const list = document.getElementById('support-thread-list');
+    if (!list) return;
+    const term = (document.getElementById('support-user-search')?.value || '').toLowerCase().trim();
+    const threads = (window.supportThreads || []).filter(t => {
+        const name = (t.full_name || t.username || t.email || '').toLowerCase();
+        return !term || name.includes(term);
+    });
+    if (!threads.length){
+        list.innerHTML = '<div style="padding:12px;opacity:.7">Belum ada percakapan.</div>';
+        return;
+    }
+    const html = threads.map(t => {
+        const name = t.full_name || t.username || t.email || 'Tanpa Nama';
+        const letter = name.trim().charAt(0).toUpperCase();
+        const time = t.last_message_at ? new Date(t.last_message_at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
+        const preview = t.last_message_content ? mdInline(t.last_message_content).slice(0, 60) + (t.last_message_content.length>60?'…':'') : '<em style="opacity:.6">(Belum ada pesan)</em>';
+        const unread = Number(t.unread_count||0);
+        return `
+        <div class="thread-item" onclick="openSupportThreadPanel('${t.user_id}')" style="display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #2a3942;cursor:pointer;background:${unread>0?'#1f2c34':'#111b21'}">
+            <div style="width:36px;height:36px;border-radius:50%;background:#233138;color:#e9edef;display:flex;align-items:center;justify-content:center;font-weight:600">${letter||'?'}
+            </div>
+            <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="color:#e9edef">${name}</strong>
+                    <small style="color:#8696a0">${time}</small>
+                </div>
+                <div style="font-size:13px;color:#c4c7c5">${preview}</div>
+            </div>
+            ${unread>0?`<div style="min-width:24px;height:24px;border-radius:12px;background:#25D366;color:#0b141a;display:flex;align-items:center;justify-content:center;font-size:12px">${unread}</div>`:''}
+        </div>`;
+    }).join('');
+    list.innerHTML = html;
+}
+
+function openSupportThread(userId){
+    const sel = document.getElementById('support-chat-user');
+    if (sel){ sel.value = userId; }
+    markSupportThreadRead(userId);
+    showSupportChatModal();
+    loadSupportMessages();
+}
+
+function startSupportThreadsPolling(){
+    try { if (window.__supportThreadsTimer) clearInterval(window.__supportThreadsTimer); } catch {}
+    window.__supportThreadsTimer = setInterval(() => { loadSupportThreads(); }, 12000);
+}
+
+function markSupportThreadRead(userId){
+    if (!userId) return;
+    handleFetch(`${API_BASE}/support_reads/mark_read`, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ user_id: userId })
+    }).then(() => { try { loadSupportThreads(); } catch {} }).catch(() => {});
+}
+
+// ======= Supabase Realtime untuk Support =======
+async function ensureSupabaseJS(){
+    if (window.supabase && typeof window.supabase.createClient === 'function') return true;
+    return await new Promise(resolve => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+        s.onload = () => resolve(true);
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+    });
+}
+
+async function initSupportRealtime(){
+    try {
+        const ok = await ensureSupabaseJS();
+        if (!ok || !(window.supabase)) return; // fallback ke polling
+        const env = await handleFetch(`${API_BASE}/env/public`).catch(()=>null);
+        const url = env?.supabase_url; const key = env?.supabase_anon_key;
+        if (!url || !key) return; // fallback ke polling
+        window.__supClient = window.supabase.createClient(url, key);
+        const ch = window.__supClient.channel('support-realtime')
+            // Pesan baru masuk
+            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'support_messages' }, payload => {
+                try { loadSupportThreads(); } catch {}
+                const currentUserIdModal = document.getElementById('support-chat-user')?.value;
+                if (currentUserIdModal && payload?.new?.user_id === currentUserIdModal){
+                    loadSupportMessages();
+                }
+                const currentUserIdPanel = document.getElementById('support-panel-user')?.value;
+                if (currentUserIdPanel && payload?.new?.user_id === currentUserIdPanel){
+                    loadSupportMessagesPanel();
+                }
+            })
+            // Perubahan status baca (insert/update) mempengaruhi badge unread
+            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'support_reads' }, () => {
+                try { loadSupportThreads(); } catch {}
+                try { loadSupportMessagesPanel(); } catch {}
+            })
+            .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'support_reads' }, () => {
+                try { loadSupportThreads(); } catch {}
+                try { loadSupportMessagesPanel(); } catch {}
+            })
+            .subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                    console.log('Supabase Realtime: subscribed to support_messages');
+                }
+            });
+        window.__supportRealtimeChannel = ch;
+    } catch (e) {
+        console.warn('Init Realtime failed, fallback to polling:', e);
+    }
+}
 function getOrderStatusBadge(status) {
     const statusMap = {
         'pending_payment': 'warning',
@@ -3109,6 +3808,10 @@ async function loadAllData(){
         renderRevenueChart();
         updateOrdersAverages();
         startRevenuePolling();
+        // Support threads list
+        loadSupportThreads();
+        startSupportThreadsPolling();
+        initSupportRealtime();
         
         console.log('Data loaded successfully');
         
